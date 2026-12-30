@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "laptop": {
+    "g1_workspace": "/home/user/g1_ws",
+    "cyclonedds_xml": "/home/user/cyclonedds_ws/cyclonedds.xml",
+    "anygrasp_sdk_root": "/home/user/anygrasp_sdk/grasp_detection",
+    "anygrasp_checkpoint": "/home/user/checkpoint_detection.tar",
+    "anygrasp_python": "/home/user/.local/share/g1d-anygrasp/venv310/bin/python"
+  },
+  "onboard": {
+    "host": "unitree@192.168.123.164",
+    "ros_workspace": "/home/unitree/ros2_ws",
+    "cyclonedds_xml": "/home/unitree/cyclonedds_ws/cyclonedds.xml"
+  }
+}

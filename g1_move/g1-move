@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+G1_MOVE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export G1_MOVE_ROOT="$G1_MOVE_DIR"
+export PYTHONPATH="$G1_MOVE_DIR/src${PYTHONPATH:+:$PYTHONPATH}"
+exec "$G1_MOVE_DIR/.venv/bin/python" -m g1_move "$@"

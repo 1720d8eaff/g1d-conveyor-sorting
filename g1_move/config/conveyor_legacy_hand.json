@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "profile": "predecessor_rh56h1_50mm_cube",
+  "object_width_m": 0.05,
+  "source": {
+    "mapper": "/home/user/G1D_Grasp_Project/tracks/predecessor_anygrasp/runtime/hand/onboard/rh56h1_virtual_gripper_mapper_v5.py",
+    "controller": "/home/user/G1D_Grasp_Project/tracks/predecessor_anygrasp/runtime/hand/onboard/rh56h1_virtual_gripper_controller_v4.py",
+    "driver": "/home/user/G1D_Grasp_Project/tracks/predecessor_anygrasp/runtime/hand/onboard/rh56h1_udp_driver/rh56h1_udp_driver/driver_node.py",
+    "angle_unit_profile": "config/grasp_hand_profiles.json"
+  },
+  "angle_unit": "0.1_degree",
+  "channel_order": ["pinky", "ring", "middle", "index", "thumb_flexion", "thumb_abduction"],
+  "controlled_finger_ids": [3, 4, 5, 6],
+  "unchanged_finger_ids": [1, 2],
+  "null_means": "unchanged by the predecessor command; not zero and not open",
+  "commands": {
+    "PREOPEN": {
+      "target_width_m": 0.07,
+      "finger_ids": [3, 4, 5, 6],
+      "angles": [1491, 1491, 1350, 880],
+      "six_channel_values": [null, null, 1491, 1491, 1350, 880]
+    },
+    "CLOSE": {
+      "target_width_m": 0.045,
+      "finger_ids": [3, 4, 5, 6],
+      "angles": [1307, 1307, 1350, 880],
+      "six_channel_values": [null, null, 1307, 1307, 1350, 880]
+    },
+    "RELEASE_REFERENCE_ONLY": {
+      "target_width_m": 0.078,
+      "finger_ids": [3, 4, 5, 6],
+      "angles": [1570, 1570, 1350, 880],
+      "six_channel_values": [null, null, 1570, 1570, 1350, 880]
+    }
+  },
+  "simulation_timing": {
+    "source": "simulation_assumption",
+    "close_duration_s": 0.5,
+    "closed_hold_duration_s": 0.25,
+    "reopen_duration_s": 0.5,
+    "note": "These are scheduling assumptions, not predecessor measured finger closure times."
+  },
+  "predecessor_timing_reference": {
+    "close_lead_before_trajectory_end_s": 1.0,
+    "lift_after_arm_endpoint_m": 0.05,
+    "note": "The lead time is not hand closure duration; COMMAND_SENT is not contact confirmation."
+  },
+  "hardware_commands_sent": false,
+  "measured_device_state": false,
+  "mujoco_joint_angles": false,
+  "note": "Legacy device endpoints are provenance only. The new model's geometric joint mapping is separate; close_fraction is simulation progress, not a device protocol value."
+}

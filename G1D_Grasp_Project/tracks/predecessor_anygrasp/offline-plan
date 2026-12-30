@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+runtime="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/runtime" && pwd)"
+# Help and argument validation do not need a ROS environment.
+if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
+  exec /usr/bin/python3 "$runtime/tools/offline/run.py" "$@"
+fi
+source "$runtime/tools/ros_environment.sh" laptop
+export ROS_DOMAIN_ID=91 ROS_LOCALHOST_ONLY=1
+export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+unset CYCLONEDDS_URI
+exec /usr/bin/python3 "$runtime/tools/offline/run.py" "$@"

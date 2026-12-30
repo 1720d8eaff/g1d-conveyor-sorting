@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "profile_id": "onsite_20261012_observation_candidate_unverified",
+  "description": "立柱在2026-10-12现场约升高15cm；桌面高度由单帧D435深度估计，仅供方块观察，不得用于真机运动",
+  "column_raise_m": 0.15,
+  "verified": false,
+  "work_table": {
+    "id": "work_table",
+    "frame_id": "torso_link",
+    "size_xyz_m": [0.4, 1.0, 0.12],
+    "center_xyz_m": [0.48, 0.0, -0.194],
+    "top_z_m": -0.134
+  },
+  "verification_method": "候选值取自2026-10-12 10:34:05 D435截图中白纸和绿色桌面深度的近似中位数；尚未核实相机外参、桌面XY边界和MoveIt碰撞位置",
+  "candidate_local_time": "2026-10-12 10:34:05",
+  "canonical_manual_command": "logon_ros2; source ~/g1_ws/install/setup.bash; python3 ~/下载/add_g1_table_collision.py"
+}

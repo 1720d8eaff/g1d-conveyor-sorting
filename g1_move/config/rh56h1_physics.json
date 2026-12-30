@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "model": "RH56H1 supplied original CAD; 6-drive estimated contact model",
+  "manufacturer_joint_count": null,
+  "model_joint_count": 10,
+  "actuator_count": 6,
+  "total_hand_mass_kg": 0.47,
+  "mass_basis": "Manufacturer approximate total mass; component mass proportional to supplied CAD solid volume, not measured material density",
+  "inertia_basis": "FreeCAD STEP solid COM and volume-inertia tensor aggregated per moving link using parallel-axis theorem; uniform density scaled to 468 g plus 2 g estimated virtual thumb-abduction bearing, not manufacturer material/inertia identification",
+  "joint_axes_verified": false,
+  "coupling_verified": false,
+  "friction_verified": false,
+  "motor_model_verified": false,
+  "hand_joint_limit_basis": "Simulation bounds around CAD open pose; device-angle command limits come from official v1.2 and are separate",
+  "cube_mass_kg": 0.05,
+  "friction": [
+    1.2,
+    0.03,
+    0.003
+  ],
+  "joint_damping": 0.02,
+  "joint_armature": 1e-05,
+  "servo_kp": 10,
+  "servo_kv": 0.08,
+  "force_lever_arm_m": 0.06,
+  "physics_timestep_s": 0.001,
+  "joints": [
+    {
+      "name": "index_proximal",
+      "parent": null,
+      "pivot": [
+        0.02578,
+        -0.16638,
+        -0.00527
+      ],
+      "axis": [
+        0.999390827,
+        0.0,
+        -0.034899497
+      ],
+      "solids": [
+        8,
+        17
+      ],
+      "closed": 0.4685128540468647,
+      "range": [
+        -0.7,
+        1.5
+      ]
+    },
+    {
+      "name": "index_distal",
+      "parent": "index_proximal",
+      "pivot": [
+        0.0258,
+        -0.16183,
+        -0.0324
+      ],
+      "axis": [
+        0.999390827,
+        0.0,
+        -0.034899497
+      ],
+      "solids": [
+        14
+      ],
+      "closed": 1.0948745883268762,
+      "range": [
+        -0.7,
+        1.5
+      ]
+    },
+    {
+      "name": "middle_proximal",
+      "parent": null,
+      "pivot": [
+        0.04457,
+        -0.16638,
+        -0.00592
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "solids": [
+        10,
+        16
+      ],
+      "closed": 0.345318604227427,
+      "range": [
+        -0.7,
+        1.5
+      ]
+    },
+    {
+      "name": "middle_distal",
+      "parent": "middle_proximal",
+      "pivot": [
+        0.04457,
+        -0.16183,
+        -0.03304
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "solids": [
+        7
+      ],
+      "closed": 1.2201414233246746,
+      "range": [
+        -0.7,
+        1.5
+      ]
+    },
+    {
+      "name": "ring_proximal",
+      "parent": null,
+      "pivot": [
+        0.0633,
+        -0.1663842,
+        -0.00538
+      ],
+      "axis": [
+        0.999657325,
+        0,
+        0.026176948
+      ],
+      "solids": [
+        11,
+        18
+      ],
+      "closed": 0.45,
+      "range": [
+        -0.7,
+        1.5
+      ]
+    },
+    {
+      "name": "ring_distal",
+      "parent": "ring_proximal",
+      "pivot": [
+        0.0633,
+        -0.1618288,
+        -0.03243
+      ],
+      "axis": [
+        0.999657325,
+        0,
+        0.026176948
+      ],
+      "solids": [
+        15
+      ],
+      "closed": 1.05,
+      "range": [
+        -0.7,
+        1.5
+      ]
+    },
+    {
+      "name": "little_proximal",
+      "parent": null,
+      "pivot": [
+        0.0817,
+        -0.1663842,
+        -0.004566
+      ],
+      "axis": [
+        0.999048222,
+        0,
+        0.043619387
+      ],
+      "solids": [
+        12,
+        19
+      ],
+      "closed": 0.4,
+      "range": [
+        -0.7,
+        1.5
+      ]
+    },
+    {
+      "name": "little_distal",
+      "parent": "little_proximal",
+      "pivot": [
+        0.0817,
+        -0.1618288,
+        -0.03163
+      ],
+      "axis": [
+        0.999048222,
+        0,
+        0.043619387
+      ],
+      "solids": [
+        1,
+        2
+      ],
+      "closed": 0.95,
+      "range": [
+        -0.7,
+        1.5
+      ]
+    },
+    {
+      "name": "thumb_abduction",
+      "parent": null,
+      "pivot": [
+        0.019,
+        -0.16769,
+        0.04817
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "solids": [],
+      "closed": 0,
+      "range": [
+        -1.8,
+        1.8
+      ]
+    },
+    {
+      "name": "thumb_flexion",
+      "parent": "thumb_abduction",
+      "pivot": [
+        0.019,
+        -0.1325,
+        0.059
+      ],
+      "axis": [
+        0.8899,
+        0.4562,
+        0
+      ],
+      "solids": [
+        5,
+        6
+      ],
+      "closed": -0.2,
+      "range": [
+        -1.0,
+        0.1
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "index": 0,
+      "volume_mm3": 20.102800920684327,
+      "center_of_mass_mm": [
+        19.125855586624315,
+        -167.69310070618528,
+        48.16607194334103
+      ],
+      "inertia_volume_mm5": [
+        22.738684856417027,
+        50.029192213063105,
+        50.02919221306316,
+        3.884396468234328e-14,
+        -2.585900031498411e-15,
+        2.5637706197374558e-15
+      ]
+    },
+    {
+      "index": 1,
+      "volume_mm3": 0.19146841143622886,
+      "center_of_mass_mm": [
+        83.8351136162692,
+        -158.83071181614997,
+        -63.765757674300346
+      ],
+      "inertia_volume_mm5": [
+        0.012961461921577211,
+        0.02566792799484574,
+        0.02018405275856594,
+        0.00020382361158866047,
+        -0.00031583418025604715,
+        -0.004678653977975955
+      ]
+    },
+    {
+      "index": 2,
+      "volume_mm3": 4501.693373851058,
+      "center_of_mass_mm": [
+        83.04866287956304,
+        -164.7611856085575,
+        -45.80864123540117
+      ],
+      "inertia_volume_mm5": [
+        453520.59518866614,
+        444319.1585797295,
+        117682.25046931196,
+        -3418.139214461291,
+        14664.626178768463,
+        78479.28291786322
+      ]
+    },
+    {
+      "index": 3,
+      "volume_mm3": 8425.398648848488,
+      "center_of_mass_mm": [
+        23.882546956081658,
+        -139.64474464277401,
+        60.71496094938021
+      ],
+      "inertia_volume_mm5": [
+        3148819.9971477175,
+        3378866.1029798244,
+        3151157.537544815,
+        145177.31839365803,
+        -296556.17690528464,
+        434356.69052266923
+      ]
+    },
+    {
+      "index": 4,
+      "volume_mm3": 860.99035261825,
+      "center_of_mass_mm": [
+        39.56755427158096,
+        -153.10522020840207,
+        66.7031871703437
+      ],
+      "inertia_volume_mm5": [
+        328387.6555713165,
+        410970.3230609054,
+        279990.00722945796,
+        -116024.39012242208,
+        -30778.591679077734,
+        -9999.53078174674
+      ]
+    },
+    {
+      "index": 5,
+      "volume_mm3": 10.40955903394286,
+      "center_of_mass_mm": [
+        -4.5821449074068,
+        -85.36550693118821,
+        22.605871067201278
+      ],
+      "inertia_volume_mm5": [
+        15.743924296468322,
+        13.051026846711466,
+        10.587448771191703,
+        1.8697396941170155,
+        2.419744045651896,
+        -4.724390167219099
+      ]
+    },
+    {
+      "index": 6,
+      "volume_mm3": 10753.347397734993,
+      "center_of_mass_mm": [
+        5.178266452761786,
+        -104.3670509860172,
+        37.75038671012472
+      ],
+      "inertia_volume_mm5": [
+        6148240.69750512,
+        4524489.674113113,
+        3743507.931115646,
+        1127814.3015187904,
+        -1330566.3791680094,
+        2603294.4062234387
+      ]
+    },
+    {
+      "index": 7,
+      "volume_mm3": 5658.224571707433,
+      "center_of_mass_mm": [
+        44.57023933911227,
+        -164.87518678081943,
+        -51.4115581225485
+      ],
+      "inertia_volume_mm5": [
+        839597.223673664,
+        824894.0074933395,
+        152055.12334665458,
+        24.889660340209957,
+        -59.95664327661507,
+        130314.84232699499
+      ]
+    },
+    {
+      "index": 8,
+      "volume_mm3": 3631.465850416489,
+      "center_of_mass_mm": [
+        25.47638302641302,
+        -165.51897555006914,
+        -13.164407999776625
+      ],
+      "inertia_volume_mm5": [
+        695595.0315823406,
+        664873.3253031932,
+        167234.9176251666,
+        437.47217241965564,
+        -17806.707439627706,
+        216.9298146081237
+      ]
+    },
+    {
+      "index": 9,
+      "volume_mm3": 10653.723228580484,
+      "center_of_mass_mm": [
+        53.273275554108814,
+        -160.0608770618819,
+        92.969285418236
+      ],
+      "inertia_volume_mm5": [
+        1784094.7314917862,
+        1843933.2086251136,
+        2681568.4887020015,
+        -3417.80484836686,
+        6711.581941054498,
+        54332.44508672984
+      ]
+    },
+    {
+      "index": 10,
+      "volume_mm3": 3631.465850416495,
+      "center_of_mass_mm": [
+        44.540901422716104,
+        -165.51897555006914,
+        -13.820512625721879
+      ],
+      "inertia_volume_mm5": [
+        696193.6353611628,
+        664873.3253031938,
+        166636.31384634494,
+        429.63493484219254,
+        664.9380143529398,
+        232.0652254662673
+      ]
+    },
+    {
+      "index": 11,
+      "volume_mm3": 3631.465850416489,
+      "center_of_mass_mm": [
+        63.38735847177354,
+        -165.51897555006914,
+        -13.1133166568037
+      ],
+      "inertia_volume_mm5": [
+        695795.9652420189,
+        664873.3253031925,
+        167033.98396548635,
+        423.41295026914094,
+        14521.471143734476,
+        243.23223399012568
+      ]
+    },
+    {
+      "index": 12,
+      "volume_mm3": 3631.46585041649,
+      "center_of_mass_mm": [
+        81.55096410592567,
+        -165.51897555006914,
+        -12.183935849123944
+      ],
+      "inertia_volume_mm5": [
+        695128.1194516278,
+        664873.3253031928,
+        167701.82975587956,
+        419.1034746200546,
+        23739.38856613285,
+        250.5847634414058
+      ]
+    },
+    {
+      "index": 13,
+      "volume_mm3": 49444.63186021128,
+      "center_of_mass_mm": [
+        55.76195070231727,
+        -158.60418811324365,
+        42.00257360342287
+      ],
+      "inertia_volume_mm5": [
+        26351806.130061567,
+        44376790.17755675,
+        21420680.099447936,
+        -726747.898336018,
+        -2787634.545672737,
+        1442846.3945552483
+      ]
+    },
+    {
+      "index": 14,
+      "volume_mm3": 5410.561832029317,
+      "center_of_mass_mm": [
+        24.227096716461887,
+        -164.8724205301035,
+        -49.787634131634256
+      ],
+      "inertia_volume_mm5": [
+        731900.0380051062,
+        718964.281872414,
+        145434.517693287,
+        4047.4906884978063,
+        -20548.105368069402,
+        115773.29418015294
+      ]
+    },
+    {
+      "index": 15,
+      "volume_mm3": 5410.561832029325,
+      "center_of_mass_mm": [
+        64.3761968011366,
+        -164.87242053010337,
+        -49.74450019416459
+      ],
+      "inertia_volume_mm5": [
+        732218.5095863976,
+        718964.281872388,
+        145116.04611195833,
+        -3027.849224716425,
+        15341.14104028605,
+        115804.447044448
+      ]
+    },
+    {
+      "index": 16,
+      "volume_mm3": 3700.0270054883977,
+      "center_of_mass_mm": [
+        44.56582360155591,
+        -165.46971315527378,
+        -13.832554663918383
+      ],
+      "inertia_volume_mm5": [
+        701625.3060773164,
+        668835.0924493782,
+        170029.1051379852,
+        528.730422428227,
+        -26.252413269103272,
+        1223.081656770315
+      ]
+    },
+    {
+      "index": 17,
+      "volume_mm3": 3700.027005488406,
+      "center_of_mass_mm": [
+        25.500869762262493,
+        -165.46971315527364,
+        -13.1773124737871
+      ],
+      "inertia_volume_mm5": [
+        700976.0039876895,
+        668835.0924493788,
+        170678.40722763818,
+        571.0932683881838,
+        -18567.326681633975,
+        1203.8841628350783
+      ]
+    },
+    {
+      "index": 18,
+      "volume_mm3": 3700.0270054884095,
+      "center_of_mass_mm": [
+        63.41258733421652,
+        -165.46971315527367,
+        -13.12470218190722
+      ],
+      "inertia_volume_mm5": [
+        701262.4129634816,
+        668835.0924493795,
+        170391.9982518712,
+        496.53269440942677,
+        13884.58132074574,
+        1236.5030861686682
+      ]
+    },
+    {
+      "index": 19,
+      "volume_mm3": 3700.0270054884004,
+      "center_of_mass_mm": [
+        81.57638783070232,
+        -165.4697131552737,
+        -12.194879335795587
+      ],
+      "inertia_volume_mm5": [
+        700616.1521070115,
+        668835.0924493779,
+        171038.25910830963,
+        474.87711565732025,
+        23139.678352070783,
+        1244.9804511525435
+      ]
+    },
+    {
+      "index": 20,
+      "volume_mm3": 5870.183717439862,
+      "center_of_mass_mm": [
+        54.09718850242174,
+        -173.560397601264,
+        41.5249353866215
+      ],
+      "inertia_volume_mm5": [
+        5075628.530229162,
+        9279192.854377143,
+        4346192.021822237,
+        -8459.150012310693,
+        -204415.65698092658,
+        235292.5962722993
+      ]
+    },
+    {
+      "index": 21,
+      "volume_mm3": 8196.202729056857,
+      "center_of_mass_mm": [
+        53.31762287441242,
+        -178.90494666720264,
+        35.494751805601275
+      ],
+      "inertia_volume_mm5": [
+        5396813.956770517,
+        7660615.710849982,
+        2331249.2287091156,
+        13837.75718625007,
+        -41794.20484699574,
+        206278.80444286996
+      ]
+    }
+  ],
+  "channel_order": [
+    "pinky",
+    "ring",
+    "middle",
+    "index",
+    "thumb_flexion",
+    "thumb_abduction"
+  ],
+  "device_min": [
+    870,
+    870,
+    870,
+    870,
+    950,
+    700
+  ],
+  "device_max": [
+    1690,
+    1690,
+    1690,
+    1690,
+    1350,
+    1700
+  ],
+  "cad_open_angles": [
+    1491,
+    1491,
+    1491,
+    1491,
+    1350,
+    880
+  ],
+  "fit_closed_angles": [
+    1307,
+    1307,
+    1307,
+    1307,
+    1235,
+    880
+  ],
+  "default_open_angles": [
+    1491,
+    1491,
+    1491,
+    1491,
+    1350,
+    880
+  ],
+  "default_grasp_angles": [
+    1491,
+    1491,
+    1307,
+    1307,
+    1235,
+    880
+  ],
+  "default_speeds": [
+    2000,
+    2000,
+    2000,
+    2000,
+    2000,
+    20
+  ],
+  "default_force_g": [
+    800,
+    800,
+    800,
+    800,
+    800,
+    null
+  ],
+  "mapping_basis": "Device-angle to CAD-hinge mapping fitted to one 50 mm simulation cube, not hardware calibration; linear outside fit points with explicit joint-limit saturation",
+  "thumb_abduction_speed_basis": "0..20 command mapped linearly to assumed full-range-per-second at20; physical speed unidentified",
+  "limitations": [
+    "Manufacturer website lists 11 joints while local official v1.2 manual lists 12; unresolved source conflict. Supplied fused thumb CAD represented by 2 approximate axes and 10 visible model joints total.",
+    "No manufacturer linkage curves, segment inertia, motor transfer function, surface friction or force-sensor location calibration.",
+    "Collision meshes use one convex hull per original solid, not exact concave CAD contact.",
+    "Conveyor is a velocity boundary implemented by resetting only its slide coordinate while prescribing material surface velocity; cube is never teleported after reset.",
+    "Hand root follows external arm kinematics through a mocap-target weld; cube has only a freejoint and contact forces."
+  ],
+  "manufacturer_joint_count_sources": {
+    "website": 11,
+    "manual_v1_2": 12
+  },
+  "thumb_abduction_torque_limit_nm": 0.4707192,
+  "thumb_abduction_torque_basis": "Independent simulation assumption; manufacturer has no force_set threshold for this channel",
+  "default_force_basis": "800 g target on five supported channels is a simulation test assumption, not an approved hardware grasp profile",
+  "inertia_extraction": "FreeCAD 0.19 Part.Shape.read on user original RH56H1-Left-4.1.STEP, Solid.MatrixOfInertia about each solid COM in mm^5, scaled kg/mm^3 and 1e-6 m^2/mm^2",
+  "contact_scope": "Hand/object, hand/hand and hand/table boxes enabled. Same-body and structural parent-child pairs excluded by MuJoCo; fused thumb-flex/palm bearing excluded explicitly. Robot arm/column contacts remain checked by main kinematic clearance model."
+}

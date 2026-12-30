@@ -1,0 +1,51 @@
+// Requires the current driver recovery-required state; never issues robot commands.
+const {chromium}=require('../.tools/browser/node_modules/playwright-core');
+const fs=require('fs'),assert=require('assert/strict');
+(async()=>{
+  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-gpu']});
+  const page=await browser.newPage({viewport:{width:1500,height:1080}});
+  const checks=[],errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  await page.route('**/api/execute',route=>{throw new Error('Unexpected robot execution request');});
+  await page.route('**/api/cancel',route=>{throw new Error('Unexpected robot cancel request');});
+  try{
+    const plan='b34559d0-b76c-4220-96bb-16b3f231eb81';
+    await page.goto('http://127.0.0.1:8765/?plan='+plan);
+    await page.waitForFunction(id=>document.querySelector('#planId').textContent===id,plan);
+    await page.waitForFunction(()=>!document.querySelector('#loadPlan').disabled);
+    const bootstrap=await page.evaluate(()=>fetch('/api/bootstrap').then(r=>r.json()));
+    assert.equal(bootstrap.doctor.gpu_health.requires_system_recovery,true);
+    const origin=bootstrap.geometry.tool;
+    await page.locator('#timeline').fill('1000');
+    await page.locator('#timeline').dispatchEvent('input');
+    await page.waitForFunction(()=>document.querySelector('#viewBadge').textContent.includes('不是新规划起点'));
+    await page.locator('#useCurrent').click();
+    await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('已使用所选状态源'));
+    for(const [i,id] of ['px','py','pz'].entries())assert.ok(Math.abs(Number(await page.locator('#'+id).inputValue())-origin.position[i])<.0001);
+    assert.ok((await page.locator('#viewBadge').textContent()).includes('规划起点'));
+    checks.push({name:'replay_does_not_supply_new_planning_start',passed:true});
+    await page.locator('#px').fill(String(Number((origin.position[0]+.01).toFixed(4))));
+    await page.locator('#plan').click();
+    await page.waitForFunction(()=>document.querySelector('#planFailure').textContent.includes('重启电脑')&&!document.querySelector('#plan').disabled);
+    assert.equal(await page.locator('#planFailure').isVisible(),true);
+    assert.equal(await page.locator('#execute').isDisabled(),true);
+    const id=await page.locator('#planId').textContent();
+    const artifact=JSON.parse(fs.readFileSync('runs/'+id+'/plan.json','utf8'));
+    assert.equal(artifact.checks.category,'planner_runtime');
+    assert.equal(artifact.planning_runtime.worker_pid,null);
+    assert.equal(artifact.trajectory,undefined);
+    checks.push({name:'actual_driver_reboot_reason_visible_without_cuda_spawn',passed:true});
+    const failed='624740e9-3f9b-402a-9d0c-ae5eb4dbb2dd';
+    await page.locator('#loadPlanId').fill(failed);await page.locator('#loadPlan').click();
+    await page.waitForFunction(id=>document.querySelector('#planId').textContent===id&&!document.querySelector('#loadPlan').disabled,failed);
+    assert.ok((await page.locator('#planFailure').textContent()).includes('unspecified launch failure'));
+    checks.push({name:'historical_cuda_reason_visible_on_main_page',passed:true});
+    await page.locator('#loadPlanId').fill(id);await page.locator('#loadPlan').click();
+    await page.waitForFunction(id=>document.querySelector('#planId').textContent===id&&!document.querySelector('#loadPlan').disabled,id);
+    await page.screenshot({path:'runs/nearby-ui.png',fullPage:true});
+    assert.deepEqual(errors,[]);
+    const result={checks,errors,plan_id:id,hardware_commands_sent:0,gpu_planning_performed:false};
+    fs.writeFileSync('runs/nearby_ui_acceptance.json',JSON.stringify(result,null,2));
+    console.log(JSON.stringify(result,null,2));
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

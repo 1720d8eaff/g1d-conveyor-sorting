@@ -1,0 +1,17 @@
+{
+  "stage": "visual only; no hand articulation, mass or collision",
+  "right_mesh_parameters": {
+    "linear_deflection_mm": 1,
+    "angular_deflection_degrees": 70
+  },
+  "right_mount_center_wrist_m": [
+    0.04150000000000001,
+    -0.0030000000000000027,
+    0.0
+  ],
+  "joints": 20,
+  "mesh_count": 27,
+  "total_mass_unchanged": true,
+  "source_step": "RH56H1-Right-4.1.STEP",
+  "mount_status": "Existing project working transform; not physically calibrated"
+}

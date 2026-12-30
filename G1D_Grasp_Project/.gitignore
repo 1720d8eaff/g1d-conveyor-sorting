@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
+
+# Python tooling and local environments
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+*.egg-info/
+build/
+
+# Local credentials and overrides
+.env
+.env.*
+!.env.example
+
+# Generated packages and run artifacts
+dist/
+runs/*
+!runs/README.md
+
+# AnyGrasp authorization files are local-only
+/tracks/predecessor_anygrasp/license/
+
+# Independent predecessor generated files
+/tracks/predecessor_anygrasp/runtime/runs/*
+!/tracks/predecessor_anygrasp/runtime/runs/README.md
+/tracks/predecessor_anygrasp/runtime/dist/

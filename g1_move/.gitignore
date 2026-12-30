@@ -1,0 +1,12 @@
+.venv/
+.venv-dynamics/
+.venv-perception/
+.deps/
+.tools/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.superpowers/
+dist/
+.env
+.env.*

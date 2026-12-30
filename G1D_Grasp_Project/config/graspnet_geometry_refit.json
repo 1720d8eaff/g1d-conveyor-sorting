@@ -1,0 +1,11 @@
+{
+  "schema": "g1d_graspnet_geometry_refit_policy_v1",
+  "execution_allowed": false,
+  "per_side_clearance_m": 0.002,
+  "max_lateral_shift_m": 0.020,
+  "contact_band_m": 0.004,
+  "minimum_slab_points": 30,
+  "minimum_boundary_points_per_side": 10,
+  "sweep_width_step_m": 0.002,
+  "evidence": "observed point envelope only; unseen surfaces and opposing contact normals unverified"
+}

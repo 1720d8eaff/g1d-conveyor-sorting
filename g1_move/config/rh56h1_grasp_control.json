@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "RH56H1 bounded staged contact closure",
+  "active_channels": [2, 3, 4],
+  "fast_fraction": 0.45,
+  "fast_progress_tolerance": 0.025,
+  "search_speed": 900,
+  "contact_speed": 600,
+  "recovery_speed": 900,
+  "touch_force_g": 25.0,
+  "force_filter_tau_s": 0.025,
+  "touch_confirm_s": 0.03,
+  "contact_dropout_grace_s": 0.08,
+  "stable_relative_speed_m_s": 0.02,
+  "stable_contact_s": 0.25,
+  "slip_confirm_s": 0.05,
+  "recovery_clear_s": 0.10,
+  "hardware_verified": false,
+  "parameter_basis": "Simulation controller settings around existing angle endpoints and speed limits; contact-derived equivalent force is not calibrated hardware FORCE_ACT.",
+  "limits_policy": "Never increase existing force thresholds/friction, never command beyond original open/closed endpoints, preserve unused fingers and thumb abduction. Recovery only changes speed within the original limits.",
+  "pause_policy": "Only after explicit mark_captured, relative slip >0.02 m/s for 0.05s or opposed-contact loss for 0.08s requests lift pause. Initial alignment never requests pause. Clear only after 0.10s of stable opposed contact."
+}

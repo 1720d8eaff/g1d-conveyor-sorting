@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "frame_id": "AGV_link",
+  "registration_mode": "operator_approved_conservative_scene_envelope",
+  "operator_approved": true,
+  "physical_layout_verified": false,
+  "approval_source": "2026-11-16 用户明确批准：直接来，暂时不用实测，我在现场盯着不会出问题；批准按现有工位模型计算黄绿落点并以保守桌面包络上界为释放高度。",
+  "reference_source": "/home/user/g1_move/runs/sorting_deployment_20261116/approved_scene.json",
+  "measurement_source": null,
+  "collision_padding_m": 0.002,
+  "boxes": [
+    {
+      "name": "work_table",
+      "position": [
+        0.38555083534132173,
+        0.000167718,
+        0.6719999999999999
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size": [
+        0.20400000000000001,
+        1.104,
+        0.07400000000000001
+      ]
+    },
+    {
+      "name": "support_table",
+      "position": [
+        0.6055508353413217,
+        0.000167718,
+        0.622
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size": [
+        0.704,
+        1.104,
+        0.17400000000000002
+      ]
+    }
+  ],
+  "surface_height_agv_m": {
+    "work_table": 0.709,
+    "support_table": 0.709
+  },
+  "surface_height_source": "conservative_collision_envelope_upper_bound_not_measurement"
+}

@@ -1,0 +1,16 @@
+{
+  "created_date": "2026-10-19",
+  "python": "3.11.17",
+  "curobo_source": "https://github.com/NVlabs/curobo",
+  "curobo_revision": "78fd485fa82d9b9a063fb4985e371814587e666a",
+  "curobo_api": "MotionPlanner / MotionPlannerCfg (V2)",
+  "installation_extra": "cu12-torch",
+  "torch": "2.9.1+cu128",
+  "cuda_driver": "580.178.04",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "vram_mib": 6144,
+  "official_docs": "https://nvlabs.github.io/curobo/latest/getting-started/installation.html",
+  "ros_distribution": "humble",
+  "ros_python": "3.10",
+  "hardware_execution_performed_in_delivery": false
+}

@@ -1,0 +1,1161 @@
+{
+  "schema_version": 1,
+  "execution_allowed": false,
+  "provenance": "synthetic",
+  "adapted": {
+    "schema_version": 1,
+    "hand": "left_RH56H1",
+    "profile_id": "legacy_two_finger",
+    "frame": "torso_link",
+    "backend": "graspnet",
+    "grasp_frame": "graspnet_parallel_jaw",
+    "execution_allowed": false,
+    "provenance": "synthetic_fixture",
+    "input_observation": {
+      "scene_observation_id": "synthetic-task-scene",
+      "camera_serial": "synthetic-camera",
+      "T_torso_camera_used": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "object_id": "object_001"
+    },
+    "candidates": [
+      {
+        "id": 0,
+        "score": 1,
+        "width_m": 0.05,
+        "T_torso_tcp": [
+          [
+            1,
+            0,
+            0,
+            0.38
+          ],
+          [
+            0,
+            1,
+            0,
+            0.2
+          ],
+          [
+            0,
+            0,
+            1,
+            0.1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "grasp_goal": {
+          "frame": "torso_link",
+          "position": [
+            0.38,
+            0.2,
+            0.1
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "execution_allowed": false
+        },
+        "pregrasp_goal": {
+          "frame": "torso_link",
+          "position": [
+            0.38,
+            0.2,
+            0.18
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "execution_allowed": false
+        },
+        "retreat_goal": {
+          "frame": "torso_link",
+          "position": [
+            0.38,
+            0.2,
+            0.18
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "execution_allowed": false
+        },
+        "pose_preview_available": true,
+        "hand_preview_available": true,
+        "blockers": [
+          "synthetic_fixture",
+          "hand_geometry_unverified",
+          "tcp_unverified"
+        ],
+        "execution_allowed": false
+      }
+    ]
+  },
+  "scene": {
+    "schema_version": 1,
+    "frame": "torso_link",
+    "revision": 0,
+    "onsite_verified": false,
+    "observation_id": "synthetic-task-scene",
+    "T_torso_camera_used": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "boxes": [
+      {
+        "name": "table",
+        "position": [
+          0.5,
+          0,
+          0.025
+        ],
+        "size": [
+          0.8,
+          0.8,
+          0.05
+        ],
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "object_001",
+        "position": [
+          0.4,
+          0.2,
+          0.1
+        ],
+        "size": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "object_registrations": {
+      "object_001": {
+        "catalog_object_id": "object_01",
+        "pose_torso": {
+          "frame": "torso_link",
+          "position": [
+            0.4,
+            0.2,
+            0.1
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "execution_allowed": false
+        },
+        "evidence_id": "synthetic-pose-registration",
+        "provenance": "synthetic"
+      }
+    }
+  },
+  "state": {
+    "schema_version": 1,
+    "provenance": "offline",
+    "captured_at": "2026-10-19T00:00:00Z",
+    "joint_positions": {
+      "Left_Wheel_Joint": 0.0,
+      "Right_Wheel_Joint": 0.0,
+      "LZ_mt_Joint": 0.075,
+      "LZ_it_Joint": 0.075,
+      "left_shoulder_pitch_joint": -0.45,
+      "left_shoulder_roll_joint": 0.8,
+      "left_shoulder_yaw_joint": 0.0,
+      "left_elbow_joint": 0.8,
+      "left_wrist_roll_joint": 0.0,
+      "left_wrist_pitch_joint": 0.0,
+      "left_wrist_yaw_joint": 0.0,
+      "right_shoulder_pitch_joint": -0.45,
+      "right_shoulder_roll_joint": -0.8,
+      "right_shoulder_yaw_joint": 0.0,
+      "right_elbow_joint": 0.8,
+      "right_wrist_roll_joint": 0.0,
+      "right_wrist_pitch_joint": 0.0,
+      "right_wrist_yaw_joint": 0.0,
+      "Yaw_Joint": 0.0,
+      "torso_Joint": 0.0
+    },
+    "measured_joints": [],
+    "source": "Synthetic offline preview pose; arm and waist values are not robot measurements. Station joint defaults are explicit assumptions."
+  },
+  "catalog": {
+    "schema_version": 1,
+    "catalog_id": "synthetic-task-bridge-v1",
+    "objects": [
+      {
+        "id": "object_01",
+        "label": "现有方块（尺寸、质量待测）",
+        "verified": false,
+        "geometry_measured": false,
+        "reference_point_id": "center",
+        "reference_point_m": [
+          0,
+          0,
+          0
+        ],
+        "symmetry": {
+          "type": "none",
+          "declared_before_run": true
+        },
+        "payload_id": "synthetic_payload"
+      },
+      {
+        "id": "object_02",
+        "label": "日常物品 2（待选、待测）",
+        "verified": false,
+        "geometry_measured": false,
+        "reference_point_id": null,
+        "reference_point_m": null,
+        "symmetry": null,
+        "payload_id": null
+      },
+      {
+        "id": "object_03",
+        "label": "日常物品 3（待选、待测）",
+        "verified": false,
+        "geometry_measured": false,
+        "reference_point_id": null,
+        "reference_point_m": null,
+        "symmetry": null,
+        "payload_id": null
+      },
+      {
+        "id": "object_04",
+        "label": "日常物品 4（待选、待测）",
+        "verified": false,
+        "geometry_measured": false,
+        "reference_point_id": null,
+        "reference_point_m": null,
+        "symmetry": null,
+        "payload_id": null
+      }
+    ],
+    "regions": [
+      {
+        "id": "region_1",
+        "label": "待测放置区域 1",
+        "frame_id": "torso_link",
+        "target_pose": {
+          "position_m": [
+            0.6,
+            -0.1,
+            0.1
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "verified": false,
+        "table_frame_quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "region_2",
+        "label": "待测放置区域 2",
+        "frame_id": null,
+        "target_pose": null,
+        "verified": false,
+        "table_frame_quaternion_xyzw": null
+      },
+      {
+        "id": "region_3",
+        "label": "待测放置区域 3",
+        "frame_id": null,
+        "target_pose": null,
+        "verified": false,
+        "table_frame_quaternion_xyzw": null
+      }
+    ],
+    "payloads": {
+      "empty": null,
+      "synthetic_payload": {
+        "id": "synthetic_payload",
+        "attachment_link": "left_grasp_tcp",
+        "mass_kg": 0.1,
+        "com_m": [
+          0.02,
+          0,
+          0
+        ],
+        "inertia_kg_m2": [
+          0.0001,
+          0,
+          0,
+          0.0001,
+          0,
+          0.0001
+        ],
+        "collision": {
+          "center_m": [
+            0.02,
+            0,
+            0
+          ],
+          "size_m": [
+            0.05,
+            0.05,
+            0.05
+          ]
+        },
+        "verified": false,
+        "provenance": "synthetic",
+        "grasp_binding": {
+          "candidate_id": 0,
+          "scene_observation_id": "synthetic-task-scene",
+          "target_id": "object_001",
+          "grasp_frame": "graspnet_parallel_jaw",
+          "hand": "left_RH56H1",
+          "T_tcp_object": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.020000000000000018
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    "stations": {
+      "default": {
+        "station_config": "config/station.json",
+        "scene_config": "config/scene.json",
+        "verified": false
+      }
+    },
+    "note": "Registration placeholders only. No physical dimensions, mass, inertia, safe load range, symmetry or object reference point have been invented.",
+    "waist_postures": [
+      {
+        "id": "waist_pose_1",
+        "label": "待测腰姿态 1",
+        "verified": false,
+        "joint_positions": null
+      },
+      {
+        "id": "waist_pose_2",
+        "label": "待测腰姿态 2",
+        "verified": false,
+        "joint_positions": null
+      }
+    ],
+    "lift_status": "pending_native_interface"
+  },
+  "request": {
+    "candidate_id": 0,
+    "trial_id": "synthetic-task-001",
+    "object_id": "object_01",
+    "region_id": "region_1",
+    "object_width_m": 0.05,
+    "object_pose_torso": {
+      "frame": "torso_link",
+      "position": [
+        0.4,
+        0.2,
+        0.1
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "execution_allowed": false
+    },
+    "clearance_m": 0.14,
+    "width_evidence": {
+      "candidate_id": 0,
+      "scene_observation_id": "synthetic-task-scene",
+      "target_id": "object_001",
+      "grasp_frame": "graspnet_parallel_jaw",
+      "hand": "left_RH56H1",
+      "object_width_m": 0.05,
+      "T_torso_tcp": [
+        [
+          1,
+          0,
+          0,
+          0.38
+        ],
+        [
+          0,
+          1,
+          0,
+          0.2
+        ],
+        [
+          0,
+          0,
+          1,
+          0.1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "provenance": "synthetic",
+      "evidence_id": "synthetic-width-registration"
+    }
+  },
+  "simulation": {
+    "provenance": "synthetic",
+    "execution_allowed": false,
+    "motion_outcomes": {
+      "approach": {
+        "planned": true,
+        "status": "completed"
+      },
+      "grasp": {
+        "planned": true,
+        "status": "completed"
+      },
+      "transport": {
+        "planned": true,
+        "status": "completed"
+      },
+      "preplace": {
+        "planned": true,
+        "status": "completed"
+      }
+    },
+    "gripper_ack": {
+      "close": true,
+      "open": true
+    },
+    "observations": {
+      "hold": [
+        {
+          "grasp_verified": true,
+          "source_kind": "external_observation",
+          "evidence_id": "sim-hold-0",
+          "provenance": "synthetic",
+          "stage": "hold",
+          "trial_id": "synthetic-task-001",
+          "object_id": "object_01",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "clock_source": "local_monotonic_recording",
+          "captured_time_s": 0.6,
+          "receipt_time_s": 0.6
+        },
+        {
+          "grasp_verified": true,
+          "source_kind": "external_observation",
+          "evidence_id": "sim-hold-1",
+          "provenance": "synthetic",
+          "stage": "hold",
+          "trial_id": "synthetic-task-001",
+          "object_id": "object_01",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "clock_source": "local_monotonic_recording",
+          "captured_time_s": 1.0,
+          "receipt_time_s": 1.0
+        },
+        {
+          "grasp_verified": true,
+          "source_kind": "external_observation",
+          "evidence_id": "sim-hold-2",
+          "provenance": "synthetic",
+          "stage": "hold",
+          "trial_id": "synthetic-task-001",
+          "object_id": "object_01",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "clock_source": "local_monotonic_recording",
+          "captured_time_s": 1.4,
+          "receipt_time_s": 1.4
+        }
+      ],
+      "preplace": [
+        {
+          "correction_required": false,
+          "source_kind": "external_observation",
+          "evidence_id": "sim-preplace-0",
+          "provenance": "synthetic",
+          "stage": "preplace",
+          "trial_id": "synthetic-task-001",
+          "object_id": "object_01",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "clock_source": "local_monotonic_recording",
+          "captured_time_s": 1.5,
+          "receipt_time_s": 1.5
+        }
+      ],
+      "settle": [
+        {
+          "released": true,
+          "settled": true,
+          "source_kind": "external_observation",
+          "evidence_id": "sim-settle-0",
+          "provenance": "synthetic",
+          "stage": "settle",
+          "trial_id": "synthetic-task-001",
+          "object_id": "object_01",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "clock_source": "local_monotonic_recording",
+          "captured_time_s": 1.6,
+          "receipt_time_s": 1.6
+        }
+      ],
+      "measurement": [
+        {
+          "pose": {
+            "position_m": [
+              0.6,
+              -0.1,
+              0.1
+            ],
+            "quaternion_xyzw": [
+              0,
+              0,
+              0.7071067811865476,
+              0.7071067811865476
+            ]
+          },
+          "source_kind": "external_observation",
+          "evidence_id": "sim-measurement-0",
+          "provenance": "synthetic",
+          "stage": "measurement",
+          "trial_id": "synthetic-task-001",
+          "object_id": "object_01",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "clock_source": "local_monotonic_recording",
+          "captured_time_s": 1.7,
+          "receipt_time_s": 1.7
+        }
+      ]
+    },
+    "monitor_sequences": {
+      "approach": {
+        "schema_version": 1,
+        "provenance": "synthetic",
+        "clock_source": "local_monotonic_recording",
+        "plan": {
+          "plan_id": "synthetic-task-001:approach",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "events": [
+          {
+            "type": "observation",
+            "receipt_time_s": 0.0,
+            "captured_time_s": 0.0,
+            "frame_sequence": 1,
+            "binding": {
+              "scene_id": "synthetic-task-scene",
+              "camera_id": "synthetic-camera",
+              "camera_transform_id": "embedded-extrinsics",
+              "target_id": "object_001",
+              "T_torso_camera_used": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "scene_changed": false
+          },
+          {
+            "type": "completion",
+            "receipt_time_s": 0.2,
+            "plan_id": "synthetic-task-001:approach"
+          }
+        ]
+      },
+      "grasp": {
+        "schema_version": 1,
+        "provenance": "synthetic",
+        "clock_source": "local_monotonic_recording",
+        "plan": {
+          "plan_id": "synthetic-task-001:grasp",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "events": [
+          {
+            "type": "observation",
+            "receipt_time_s": 0.3,
+            "captured_time_s": 0.3,
+            "frame_sequence": 2,
+            "binding": {
+              "scene_id": "synthetic-task-scene",
+              "camera_id": "synthetic-camera",
+              "camera_transform_id": "embedded-extrinsics",
+              "target_id": "object_001",
+              "T_torso_camera_used": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "scene_changed": false
+          },
+          {
+            "type": "completion",
+            "receipt_time_s": 0.5,
+            "plan_id": "synthetic-task-001:grasp"
+          }
+        ]
+      },
+      "transport": {
+        "schema_version": 1,
+        "provenance": "synthetic",
+        "clock_source": "local_monotonic_recording",
+        "plan": {
+          "plan_id": "synthetic-task-001:transport",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "events": [
+          {
+            "type": "observation",
+            "receipt_time_s": 0.7,
+            "captured_time_s": 0.7,
+            "frame_sequence": 3,
+            "binding": {
+              "scene_id": "synthetic-task-scene",
+              "camera_id": "synthetic-camera",
+              "camera_transform_id": "embedded-extrinsics",
+              "target_id": "object_001",
+              "T_torso_camera_used": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "scene_changed": false
+          },
+          {
+            "type": "completion",
+            "receipt_time_s": 0.9,
+            "plan_id": "synthetic-task-001:transport"
+          }
+        ]
+      },
+      "preplace": {
+        "schema_version": 1,
+        "provenance": "synthetic",
+        "clock_source": "local_monotonic_recording",
+        "plan": {
+          "plan_id": "synthetic-task-001:preplace",
+          "binding": {
+            "scene_id": "synthetic-task-scene",
+            "camera_id": "synthetic-camera",
+            "camera_transform_id": "embedded-extrinsics",
+            "target_id": "object_001",
+            "T_torso_camera_used": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        "events": [
+          {
+            "type": "observation",
+            "receipt_time_s": 1.1,
+            "captured_time_s": 1.1,
+            "frame_sequence": 4,
+            "binding": {
+              "scene_id": "synthetic-task-scene",
+              "camera_id": "synthetic-camera",
+              "camera_transform_id": "embedded-extrinsics",
+              "target_id": "object_001",
+              "T_torso_camera_used": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "scene_changed": false
+          },
+          {
+            "type": "completion",
+            "receipt_time_s": 1.3,
+            "plan_id": "synthetic-task-001:preplace"
+          }
+        ]
+      }
+    }
+  }
+}

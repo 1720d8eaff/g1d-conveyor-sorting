@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "baseline_repository": "https://github.com/graspnet/graspnet-baseline.git",
+  "baseline_commit": "280c215129f759ed8649cb4e89fc5dfee55f4f80",
+  "api_repository": "https://github.com/graspnet/graspnetAPI.git",
+  "api_commit": "eb57dd2092d8dbe05312a29c3d0c22f3226efbfc",
+  "checkpoint_name": "checkpoint-rs.tar",
+  "checkpoint_source": "https://pan.baidu.com/s/1Eme60l39tTZrilF0I86R5A",
+  "checkpoint_google_drive": "https://drive.google.com/file/d/1hd0G8LN6tRpi4742XOTEisbTXNZ-1jmk/view",
+  "checkpoint_registration": "User supplies official download; SHA256 is pinned by register-graspnet-checkpoint, not inferred from a filename.",
+  "python": "3.10",
+  "torch": "2.2.2+cu121",
+  "cuda_compiler": "12.1.105",
+  "num_points": 20000,
+  "num_views": 300,
+  "collision_voxel_m": 0.005,
+  "collision_threshold": 0.01,
+  "approach_distance_m": 0.05,
+  "target_context_m": 0.12,
+  "execution_allowed": false
+}

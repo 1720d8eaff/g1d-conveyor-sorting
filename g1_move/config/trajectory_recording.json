@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "web_directory": "/home/user/20260927sorting/data/robot_trajectories",
+  "manual_directory": "/home/user/20260927sorting/data/robot_trajectories_manual"
+}

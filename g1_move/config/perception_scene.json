@@ -1,0 +1,42 @@
+{
+  "gravity_up": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "coordinate_range_m": [
+    0.05,
+    3.0
+  ],
+  "support_height_range_m": [
+    -0.6,
+    0.35
+  ],
+  "max_points": 60000,
+  "voxel_size_m": 0.004,
+  "plane_distance_m": 0.006,
+  "ransac_iterations": 500,
+  "max_planes": 8,
+  "min_plane_points": 150,
+  "min_normal_alignment": 0.94,
+  "min_support_extent_m": 0.18,
+  "min_support_area_m2": 0.04,
+  "object_height_range_m": [
+    0.015,
+    0.5
+  ],
+  "footprint_margin_m": 0.025,
+  "cluster_eps_m": 0.025,
+  "cluster_min_points": 12,
+  "min_object_points": 30,
+  "max_objects": 63,
+  "collision_padding_m": 0.01,
+  "min_box_extent_m": 0.005,
+  "table_template": {
+    "length_m": null,
+    "width_m": null,
+    "thickness_m": 0.05
+  },
+  "heading_hint_torso": null,
+  "random_seed": 0
+}

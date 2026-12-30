@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G1-D · 仿真验收</title>
+  <link rel="stylesheet" href="/conveyor.css">
+  <script src="/conveyor.js" defer></script>
+  <script src="/conveyor_hardware.js" defer></script>
+  <script src="/conveyor_recording.js" defer></script>
+  <script src="/conveyor_hardware_observation.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">G1<span>·</span>D</span><span class="brand-divider"></span><span>传送带跟踪仿真</span></div>
+    <nav class="mode-nav" aria-label="运行入口"><a href="/simulation" aria-current="page">仿真验收</a><a href="/hardware">真机联调</a></nav>
+    <div class="top-meta"><span class="local-tag">仿真环境</span><span id="connection" class="connection">连接中</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div><p class="eyebrow">SIMULATION / 两步仿真验收</p><h1 id="simulation-heading">第一步示教，第二步抓取。</h1>
+      <p id="simulation-intro" class="lede">第一步示教与转腰按 5× 播放；相机确认目标并完成抓取候选准备后，批准一次即可连续完成第二步的跟踪、抓取与抬升 5 cm。相机窗口显示仿真机器人视角，当前无需连接真机。</p></div>
+      <div class="hero-status"><span class="status-dot" id="status-dot"></span><span id="status-text">模型准备中</span><small id="time-label">t = 0.00 s</small></div>
+    </section>
+
+    <section id="hardware-context" class="metrics-card hardware-context" aria-label="真机两步操作、状态与相机" hidden>
+      <div class="card-head"><div><span class="section-index">REAL HARDWARE / 现场观察</span><h2>真机状态与 D435 画面</h2></div><span id="hardware-connection" class="subtle-tag" role="status">读取现场状态…</span></div>
+      <p id="hardware-demo-banner" class="hardware-demo-banner" role="status" hidden><strong>离线演示 · 不连接机器人</strong><span>本页复用正式工作台；设备与相机均为演示数据。首次第二步演示规划失败并恢复预动作，再次点击演示抓取与抬升。</span></p>
+      <div class="hardware-stop-bar"><button id="hardware-stop" type="button">■ 一键停止真机</button><span id="hardware-stop-result" role="status" aria-live="assertive">停止当前真机轨迹并交还控制。</span></div>
+      <p class="card-copy hardware-boundary"><strong>这里的两步按钮控制真实机器人。</strong>第一步完成预动作并保持观察；第二步点击后倒计时 2 秒，请放好方块并移开手，随后等待视觉定位、自动抓取并抬升 5 cm。第二步内部无需再次批准。</p>
+      <section class="hardware-equipment" aria-label="设备准备">
+        <div class="hardware-equipment-heading"><strong>设备准备</strong><span class="subtle-tag">立柱绝对高度 · 15 cm</span></div>
+        <div class="hardware-equipment-controls">
+          <button id="hardware-column-raise15" type="button" disabled>立柱升至 15 cm</button>
+          <div><strong id="hardware-column-height">当前高度待反馈</strong><span id="hardware-column-zero-status">零位状态待读取</span></div>
+          <button id="hardware-column-zero" class="hardware-secondary-button" type="button" hidden disabled>我已确认机械最低点 · 记录零位</button>
+        </div>
+        <p id="hardware-column-status" class="microcopy" role="status" aria-live="polite">等待立柱状态；15 cm 是相对机械零位的绝对目标，重复点击不累加。</p>
+      </section>
+      <section class="hardware-scene-settings" aria-label="机器人与桌面的模型相对位置">
+        <div class="hardware-equipment-heading"><strong>工位模型 · 机器人与桌子相对位置</strong><span>应用于下一次第一步及后续抓取规划</span></div>
+        <div class="hardware-scene-controls">
+          <label for="hardware-scene-gap">肩关节距传送带近边（cm）<input id="hardware-scene-gap" type="number" min="10" max="80" step="0.1" required></label>
+          <label for="hardware-scene-lateral">桌面左右偏移（cm，AGV +Y）<input id="hardware-scene-lateral" type="number" min="-20" max="20" step="0.1" required></label>
+          <label for="hardware-scene-height">带面模型高度修正（cm）<input id="hardware-scene-height" type="number" min="-20" max="20" step="0.1" required></label>
+          <button id="hardware-scene-apply" type="button" disabled>应用工位模型</button>
+        </div>
+        <p id="hardware-scene-readout" class="microcopy" role="status">正在读取当前模型位置…</p>
+        <p class="microcopy">左右与高度修正均相对已保存的工位基线；只移动规划中的传送带和支撑桌面，不移动实体机器人、立柱或相机外参。改完后重新执行第一步，第二步才会使用同一场景。</p>
+        <p id="hardware-scene-error" class="microcopy" role="alert" hidden></p>
+      </section>
+      <section class="hardware-motion-settings" aria-label="方块移动速度与预测设置">
+        <div class="hardware-equipment-heading"><strong>方块速度 · 预测设置</strong><span>设置预测速度，不控制传送带电机</span></div>
+        <div class="hardware-motion-controls">
+          <label for="hardware-motion-mode">预测速度来源<select id="hardware-motion-mode"><option value="manual" selected>手填基准速度</option><option value="vision">视觉自动测速</option></select></label>
+          <label for="hardware-motion-speed">方块速度（cm/s）<input id="hardware-motion-speed" type="number" min="0" max="20" step="0.1" value="4" required aria-describedby="hardware-motion-note"></label>
+          <label for="hardware-motion-direction-select">方块移动方向<select id="hardware-motion-direction-select" aria-describedby="hardware-motion-note"><option value="" selected>请选择方向（停带可留空）</option><option value="robot_left">向机器人基座左侧（+Y）</option><option value="robot_right">向机器人基座右侧（−Y）</option><option value="robot_forward">远离机器人基座（+X）</option><option value="robot_backward">靠近机器人基座（−X）</option></select></label>
+          <button id="hardware-motion-apply" type="button" disabled>应用预测设置</button>
+        </div>
+        <p id="hardware-motion-note" class="microcopy">0 表示停带。移动时填写基准速度并选择方向；左、右、前、后以固定机器人基座 AGV_link 为准，不随转腰改变。启用稳定视觉校正时，每次完整规划前依据观测选定速度（最多偏离手填值 ±25%）；若启动前发现规划期间速度明显变化，会重新检查完整路径。机械臂启动后速度固定。移动黄块和绿块可在高位按连续视觉观测向前修正一次，最多 8 mm。本轮实际采用值在下方抓取状态中显示。第二步等待入区和规划时持续更新位置，腰臂协同模式转腰面向方块；机械臂启动前用最新观测锁定轨迹，随后跟随、下降、闭手并抬升。1／3／5／8 秒图示按页面设置预测，仅供显示。</p>
+        <p id="hardware-motion-applied" class="microcopy" role="status">等待读取已应用设置。</p>
+        <p id="hardware-motion-error" class="microcopy" role="alert" hidden></p>
+        <div class="hardware-motion-readings">
+          <div><span>视觉实测速度</span><strong id="hardware-motion-visual-speed">等待连续观测</strong></div>
+          <div><span>图示预测速度</span><strong id="hardware-motion-prediction-speed">等待有效运动信息</strong></div>
+          <div><span>预测采用方向</span><strong id="hardware-motion-direction">等待方向设置与有效定位</strong></div>
+        </div>
+        <p id="hardware-motion-source" class="microcopy" role="status">等待相机观测；速度与预测可在抓取开始前显示。</p>
+        <div class="hardware-bias-heading"><strong>传送带速度 · 当前抓取偏置</strong><span>单位 cm · 下次抓取配置</span></div>
+        <p id="hardware-bias-status" class="microcopy" role="status">正在读取抓取偏置。</p>
+        <div class="hardware-motion-controls hardware-bias-controls" aria-label="固定基座抓取偏置">
+          <label>沿带左右 Y（cm）<input id="hardware-bias-left" type="number" min="-20" max="20" step="0.1" disabled><small>正数向左 · 负数向右</small></label>
+          <label>跨带宽近远 X（cm）<input id="hardware-bias-forward" type="number" min="-20" max="20" step="0.1" disabled><small>正数远离机器人 · 负数靠近</small></label>
+          <button id="hardware-bias-apply" type="button" disabled>应用两轴偏置 · 下一轮生效</button>
+        </div>
+        <p id="hardware-bias-edit-status" class="microcopy" role="status"></p>
+        <div class="hardware-bias-scroll">
+          <table class="hardware-bias-table" aria-label="各传送带速度对应的当前抓取偏置">
+            <thead><tr><th scope="col">带速 cm/s</th><th scope="col">跨带宽：远／近 X</th><th scope="col">沿带：左／右 Y</th><th scope="col">偏置参考系</th><th scope="col">最终 TCP 高度</th><th scope="col">1 秒运动预测量</th></tr></thead>
+            <tbody id="hardware-bias-rows"></tbody>
+          </table>
+        </div>
+        <p id="hardware-bias-height-note" class="microcopy"></p>
+        <p class="microcopy">各带速共用这组固定基座偏置，尚无逐档独立标定。当前工位以基座 Y 对应沿带左右、X 对应跨带宽近远；方向不随转腰变化。若移动传送带使其不再与基座轴平行，应重新核对方向。1 秒预测量只用于比较，抓点按规划到达时间计算。</p>
+      </section>
+      <div class="hardware-workflow" aria-label="真实两步流程">
+        <label id="hardware-auto-grasp-option" class="microcopy" hidden><input id="hardware-auto-grasp" type="checkbox" autocomplete="off" aria-describedby="hardware-auto-grasp-hint" disabled> 预动作完成 1 秒后自动进入第二步（单次）</label>
+        <p id="hardware-auto-grasp-hint" class="microcopy" hidden>启动第一步前请放好方块并移开手；本轮使用下方设置的第二步运动方式和分拣选项。</p>
+        <div class="hardware-workflow-actions">
+          <button id="hardware-preaction" type="button" aria-describedby="hardware-preaction-hint" disabled>第一步 · 预动作＋转腰</button>
+          <button id="hardware-preaction-no-waist" type="button" aria-describedby="hardware-preaction-hint" disabled>第一步 · 仅预动作</button>
+        </div>
+        <div class="hardware-grasp-row">
+          <label class="microcopy" for="hardware-grasp-control-mode">第二步运动方式
+            <select id="hardware-grasp-control-mode"><option id="hardware-grasp-coordinated" value="coordinated">腰臂协同（沿用仿真）</option><option value="fixed">仅左臂，保持腰角</option></select>
+          </label>
+          <button id="hardware-grasp" type="button" disabled>第二步 · 倒计时 2 秒后自动抓取</button>
+        </div>
+        <label class="microcopy"><input id="hardware-sort-after-lift" type="checkbox" autocomplete="off" disabled> 抬升后按黄色／绿色搬运，到区域上方直接张手</label>
+        <p id="hardware-sorting-readiness" class="microcopy" role="status">等待实物放置区域注册与当前工位核对。</p>
+        <p class="microcopy">每轮自动识别黄块和绿块。两色同时可识别时先抓黄块，确认后锁定本轮颜色。</p>
+        <p class="microcopy">放置区：位于传送带远离机器人一侧，均为 8 × 8 cm、离长边 4 cm。以传送带中心为参考，沿运动方向黄色中心 +2 cm、绿色中心 −7 cm；两区相隔 1 cm。</p>
+        <div class="hardware-grasp-row" aria-label="独立静态对准核对">
+          <label class="microcopy" for="hardware-static-confirmed"><input id="hardware-static-confirmed" type="checkbox" autocomplete="off" disabled> 本次已在现场手动停稳传送带，确认方块静止</label>
+          <button id="hardware-static-alignment" class="hardware-secondary-button" type="button" aria-describedby="hardware-static-alignment-hint" disabled>静态核对 · 2 秒后上方对准</button>
+        </div>
+        <p id="hardware-static-alignment-hint" class="microcopy">先完成第一步，将手填速度设为 0，并单独确认实物已停稳。此按钮仅对准并保持在方块抓点上方 8 cm，不下降、闭手或抬升；到位后请目视核对，常规抓取前需重新完成第一步。填写速度 0 不会停止传送带。</p>
+        <p id="hardware-execution-contract" class="microcopy" role="status">等待读取本次执行方式。</p>
+        <p id="hardware-preaction-hint" class="microcopy">仅预动作保持当前腰角，不自动归零。两种第一步完成后均保持姿态，供第二步继续；第二步是否腰臂协同由上方独立选择。</p>
+        <div class="hardware-workflow-heading"><strong id="hardware-workflow-stage">读取真实流程…</strong><span id="hardware-preaction-mode" class="subtle-tag" hidden></span><span id="hardware-preaction-speed" class="subtle-tag" title="只改变预动作的运动时间；每段到位保持和第二步抓取速度不变。">预动作倍率待读取</span><strong id="hardware-countdown" hidden></strong></div>
+        <p id="hardware-workflow-message" role="status" aria-live="polite">等待真实执行器状态。</p>
+        <p id="hardware-intercept-status" class="microcopy" role="status">预测抓点：等待目标定位。</p>
+        <p id="hardware-localization-status" class="microcopy" role="status"></p>
+        <p id="hardware-cube-shape-audit" class="microcopy" role="status" hidden></p>
+        <p id="hardware-cube-anchor-preview" class="microcopy" role="status" hidden></p>
+        <p id="hardware-entry-status" class="microcopy" role="status" hidden></p>
+        <p id="hardware-recovery-reason" class="hardware-recovery-reason" role="status" hidden></p>
+        <p id="hardware-inference-status" class="microcopy" role="status"></p>
+        <p id="hardware-workflow-error" role="alert" hidden></p>
+      </div>
+      <section id="hardware-recording" class="hardware-equipment hardware-recording" aria-label="实验数据记录与人工结果标注" hidden>
+        <div class="hardware-equipment-heading"><strong>实验记录 · 关节与末端轨迹</strong><span id="hardware-recording-status" class="subtle-tag" role="status">读取记录状态…</span></div>
+        <p class="microcopy">第一步开始后，轨迹只暂存在内存。动作结束后选择成功／失败、填写备注，点击“保存本轮数据到本地”才会写入文件；也可丢弃。关闭后台会丢失未保存的数据，刷新网页不会自动保存。</p>
+        <div class="hardware-equipment-controls">
+          <button id="hardware-recording-start" type="button" disabled>开始暂存</button>
+          <button id="hardware-recording-stop" type="button" disabled>结束暂存</button>
+          <span class="microcopy">结束暂存只结束数据采集，不保存文件，也不停止机器人。</span>
+        </div>
+        <p id="hardware-recording-readout" class="microcopy" role="status">等待内存暂存状态；未经点击保存，不写入轨迹文件。</p>
+        <div class="hardware-recording-fields">
+          <label class="hardware-recording-episode" for="hardware-recording-episode">选择实验记录<select id="hardware-recording-episode" disabled><option value="">尚无记录</option></select></label>
+          <label for="hardware-recording-label">人工结果<select id="hardware-recording-label" disabled><option value="unlabeled">未标注</option><option value="success">成功</option><option value="failure">失败</option></select></label>
+          <label class="hardware-recording-note" for="hardware-recording-note">失败原因／实验备注<textarea id="hardware-recording-note" rows="3" maxlength="2000" placeholder="例如：食指碰到方块上表面，方块被推开，闭手抓空。也可记录位置偏差、停带情况等。" aria-describedby="hardware-recording-note-hint" disabled></textarea></label>
+        </div>
+        <p id="hardware-recording-note-hint" class="microcopy">记录结束后可标注；失败时可在上方填写现场原因，最多 2000 字。</p>
+        <div class="hardware-recording-footer">
+          <button id="hardware-recording-save" type="button" disabled>保存本轮数据到本地</button>
+          <button id="hardware-recording-discard" type="button" hidden disabled>不保存／丢弃暂存</button>
+          <div id="hardware-recording-downloads" class="hardware-recording-downloads" hidden><a id="hardware-recording-csv" download>下载轨迹 CSV</a><a id="hardware-recording-jsonl" download>原始采样 JSONL</a><a id="hardware-recording-metadata" download>实验信息与标注</a></div>
+        </div>
+        <p id="hardware-recording-selection" class="microcopy"></p>
+        <p id="hardware-recording-message" class="microcopy" role="status" aria-live="polite"></p>
+        <p id="hardware-recording-error" class="microcopy" role="alert" hidden></p>
+        <p class="microcopy">关节角与角速度来自反馈；末端位姿由关节和模型计算。动作程序完成不代表抓取成功，结果只采用你的人工标注。</p>
+      </section>
+      <section class="hardware-equipment" aria-label="手动抓取高度示教">
+        <div class="hardware-equipment-heading"><strong>抓取高度示教 · 保持 X/Y 与手姿微调 Z</strong><span id="hardware-grasp-height-mode" class="subtle-tag">尚未记录抓取高度</span></div>
+        <div class="hardware-equipment-controls">
+          <div><span>当前 TCP 高度 · 基座 AGV_link</span><strong id="hardware-grasp-height-current">等待读取</strong></div>
+          <div><span>已记录抓取高度</span><strong id="hardware-grasp-height-recorded">尚未记录</strong></div>
+        </div>
+        <div class="hardware-equipment-controls">
+          <button id="hardware-grasp-height-up" type="button" disabled>末端上移 5 mm</button>
+          <button id="hardware-grasp-height-down" type="button" disabled>末端下移 5 mm</button>
+          <button id="hardware-grasp-height-record" type="button" disabled>记录当前高度和手姿</button>
+          <button id="hardware-grasp-height-disable" class="hardware-secondary-button" type="button" disabled>停用固定高度</button>
+        </div>
+        <p id="hardware-grasp-height-status" class="microcopy" role="status" aria-live="polite">完成预动作并保持后，可逐次调整末端高度；不会自动记录预动作高度。</p>
+        <p class="microcopy">每次点击只调整机械臂末端 5 mm；此处 TCP 高度相对机器人基座，与上方“立柱升至 15 cm”不同。调到合适抓取位置后再记录，高度和手姿固定，视觉继续确定 X/Y；闭手后仍抬升 5 cm。一键停止始终保留。</p>
+        <p id="hardware-grasp-height-error" class="microcopy" role="alert" hidden></p>
+      </section>
+      <section class="hardware-observation" aria-label="同帧真实 RGB 与彩色点云">
+        <div class="hardware-camera-title"><strong>同帧 RGB-D · 真实观测</strong><span id="hardware-observation-frame" class="subtle-tag">等待真实采样</span></div>
+        <div class="hardware-observation-grid">
+          <div class="hardware-observation-viewport"><img id="hardware-observation-rgb" alt="与右侧点云对应的同一真实 D435 采样帧" hidden><canvas id="hardware-observation-rgb-overlay" aria-hidden="true" hidden></canvas><span class="hardware-camera-label">RGB · 同帧识别框</span></div>
+          <div class="hardware-observation-viewport"><canvas id="hardware-observation-cloud" tabindex="0" aria-label="真实彩色点云，拖动旋转，滚轮缩放，Home 居中"></canvas><div id="hardware-observation-empty" class="frame-wait">等待真实点云</div><span class="hardware-camera-label">彩色点云</span></div>
+        </div>
+        <div class="hardware-coordinate-controls"><label for="hardware-coordinate-frame">画面方向轴 <select id="hardware-coordinate-frame"><option value="AGV_link">固定基座 · 远／左／上</option><option value="camera_optical_frame">相机坐标 · 对应目标 XYZ</option><option value="torso_link">随腰机身 · 前／左／上</option></select></label><span>红 X · 绿 Y · 蓝 Z</span></div>
+        <p id="hardware-coordinate-axis-status" class="microcopy" role="status">等待相机画面后显示方向轴。</p>
+        <div class="hardware-recognition-roi-controls" aria-label="识别区域设置">
+          <button id="hardware-recognition-roi-edit" type="button" aria-pressed="false" disabled>框选识别区</button>
+          <button id="hardware-recognition-roi-save" type="button" disabled>保存识别区</button>
+          <button id="hardware-recognition-roi-clear" type="button" disabled>清除识别区（恢复全图）</button>
+        </div>
+        <p id="hardware-recognition-roi-status" class="microcopy" role="status">等待新鲜的同帧 RGB 后可框选识别区。</p>
+        <div class="hardware-observation-tools"><button id="hardware-observation-fit" type="button">视图居中</button><label><input id="hardware-observation-clusters" type="checkbox">突出观测物体</label><span>拖动旋转 · 滚轮缩放 · Home 居中</span></div>
+        <div class="hardware-forecast-controls">
+          <label for="hardware-forecast-horizon">未来位置显示 <select id="hardware-forecast-horizon"><option value="1" selected>1 秒</option><option value="3">3 秒</option><option value="5">5 秒</option><option value="8">8 秒</option></select></label>
+          <span>按上方选定速度外推物体中心；数值标明自己的观测帧，点云仅叠加同帧预测。切换显示秒数不改变执行目标</span>
+        </div>
+        <p id="hardware-forecast-status" class="microcopy" role="status">无可用预测 · 等待同帧运动拟合数据。仅显示。</p>
+        <p id="hardware-observation-status" class="microcopy" role="status">等待现有相机流。识别区仅限制目标搜索范围。</p>
+        <p id="hardware-observation-detection" class="hardware-detection-status" role="status">等待目标识别；绿色实线表示定位成功，橙色虚线表示尚未完成定位的候选。</p>
+        <div id="hardware-observation-objects" class="hardware-observation-objects"></div>
+        <p id="hardware-observation-target" class="microcopy">执行目标 / 预测点 / TCP：等待执行器提供同帧数据。</p>
+        <p id="hardware-observation-coordinates" class="microcopy">坐标系待确认。观测分簇不等同于已选抓取目标。</p>
+      </section>
+      <div class="hardware-context-grid">
+        <div class="hardware-camera-panel">
+          <div class="hardware-camera-title"><strong>低延迟原始画面 · 独立刷新</strong><a id="hardware-camera-controls" href="http://127.0.0.1:8773/live" target="_blank" rel="noopener">开始 / 停止观察 ↗</a></div>
+          <div class="vision-frame-wrap hardware-camera-wrap"><img id="hardware-camera" alt="真实 D435 相机的现场画面" hidden><div id="hardware-camera-wait" class="frame-wait">第一步完成后自动启用观察；等待现有相机服务。</div><span class="hardware-camera-label">真实相机</span></div>
+          <p id="hardware-camera-status" class="microcopy" role="status">尚无当前相机状态。</p>
+          <p id="hardware-green-belt" class="microcopy" hidden></p>
+        </div>
+        <div class="hardware-readings">
+          <div class="state-row"><span>控制状态</span><strong id="hardware-backend">未知</strong></div>
+          <div class="state-row"><span>控制权释放</span><strong id="hardware-released">未知</strong></div>
+          <div class="state-row"><span>关节反馈停稳</span><strong id="hardware-stopped">未知</strong></div>
+          <div class="state-row"><span>关节反馈年龄</span><strong id="hardware-feedback-age">—</strong></div>
+          <div class="state-row"><span>立柱显示参考</span><strong id="hardware-column">— · 非实测</strong></div>
+          <p id="hardware-baseline" class="microcopy">2026-10-25 仿真基线：等待参数。</p>
+          <p id="hardware-geometry" class="microcopy">当前工位尚未核验，仿真参数不代表现场测量。</p>
+          <details class="hardware-joints"><summary>只读腰臂关节反馈</summary><p id="hardware-joints" class="microcopy">等待新鲜反馈。</p></details>
+          <p id="hardware-preaction-status" class="microcopy" role="status">最近真机预动作：尚无执行记录。</p>
+          <p class="hardware-execution-note">等待目标或网络候选时保持观察。页面显示后端真实进度；底部停止按钮随时中止本次流程并交还控制。</p>
+          <ul id="hardware-blockers" class="hardware-blockers" aria-label="当前真机执行阻碍"></ul>
+          <details class="hardware-joints hardware-differences"><summary>抓取模块：真机与仿真的具体差异</summary>
+            <dl>
+              <div><dt>抓取姿态</dt><dd>真机将网络输出的完整抓取位姿，相对单个示教参考做 SE(3) 映射；仿真在虚拟 CAD 与手模型中校验。该参考不等于全工作空间已标定。</dd></div>
+              <div><dt>腰臂控制</dt><dd>协同模式均使用 8 自由度，手臂与腰部限速均为 0.75 rad/s。真机还受实际加速度、关节反馈、时延及跟踪误差影响。</dd></div>
+              <div><dt>运行时间</dt><dd>真机和传送带按现实时间继续运行；仿真可冻结或调整播放时间。显示外推不修改真实执行的预测时限。</dd></div>
+              <div><dt>手部与抓持</dt><dd>真机需读取手部实际反馈并核对物体抓持；仿真接触由模型计算。闭手命令成功、仿真接触或离线回放均不证明实体抓牢。</dd></div>
+              <div><dt>目标朝向</dt><dd>仿真可随视觉估计更新方块 yaw；当前真机选定网络候选后持续更新位置，未持续更新物体 yaw。</dd></div>
+            </dl>
+          </details>
+          <details class="hardware-joints"><summary>与仿真共用的保护规则</summary>
+            <p id="hardware-protection-summary" class="microcopy">正在读取保护配置…</p>
+            <p id="hardware-protection-stage" class="microcopy">正在检查阶段条件…</p>
+            <ul id="hardware-protection-blockers" class="hardware-blockers"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="primary">
+        <section class="metrics-card sequence-card" aria-label="抓取流程阶段">
+          <div class="card-head"><div><span class="section-index">TASK / 两步动作的阶段诊断</span><h2 id="stage-title">双臂自然下垂</h2></div><span class="subtle-tag">仅左手执行</span></div>
+          <div id="run-reason" class="run-reason info" role="status" aria-live="polite"><strong id="reason-title">第一步：示教准备与转腰观察</strong><p id="reason-detail">仿真相机确认目标并完成抓取候选准备后，才开放第二步批准。</p><button id="approve-tracking" class="approval-button" type="button" hidden disabled>批准第二步：跟踪、抓取并抬升 5 cm</button></div>
+          <ol class="sequence-strip"><li data-stage="preparing">① 预动作与转腰</li><li data-stage="watching">② 相机搜索</li><li data-stage="tracking">③ 跟踪并抓取</li><li data-stage="lifting">④ 抬升 5 cm</li></ol>
+          <p id="stage-description" class="card-copy">物体投放与机器人准备独立；视觉尚未确认时，目标跟踪保持关闭。</p>
+          <div id="sorting-status" class="hand-geometry" hidden aria-label="颜色分拣">
+            <strong>⑤ 按颜色搬运 → ⑥ 到位张手</strong>
+            <p id="sorting-message" role="status"></p>
+            <div class="state-row"><span>视觉锁定颜色 / 区域</span><strong id="sorting-color">等待视觉确认</strong></div>
+            <p class="microcopy">黄色与绿色区域各 8 × 8 cm，距带边 4 cm，区域间隔 1 cm。保持抬升高度搬运，到上方直接张手；动作完成不表示抓稳或落区成功。</p>
+          </div>
+          <div class="state-row"><span>环境 / 物体投放</span><strong id="cube-state">未出场</strong></div>
+          <div class="state-row"><span>目标跟踪计时</span><strong id="tracking-clock">0.00 s</strong></div>
+          <div class="state-row"><span id="capture-label">左手 / 几何捕获</span><strong id="capture-state">待开始</strong></div>
+          <div class="hand-geometry" id="closure-gate" aria-label="闭手门槛诊断">
+            <strong>闭手门槛检查</strong>
+            <p id="closure-gate-sample" class="microcopy">尚无闭手门槛采样</p>
+            <div class="state-row"><span>位置误差 / 上限</span><strong id="closure-gate-position">—</strong></div>
+            <div class="state-row"><span>姿态误差 / 上限</span><strong id="closure-gate-angle">—</strong></div>
+            <div class="state-row"><span id="closure-gate-speed-label">控制相对速度 / 上限</span><strong id="closure-gate-speed">—</strong></div>
+            <div class="state-row"><span>连续对准 / 要求</span><strong id="closure-gate-duration">—</strong></div>
+            <p id="closure-gate-reason" class="microcopy" role="status">等待跟踪阶段的实际检查。</p>
+          </div>
+          <div class="state-row"><span>实际物体抬升 / 目标</span><strong id="lift-state">0.0 / 50.0 mm</strong></div>
+          <div class="state-row"><span>正面朝向误差</span><strong id="facing-state">—</strong></div>
+        </section>
+        <section class="viewport-card" aria-label="MuJoCo 仿真画面">
+          <div class="card-head"><div><span class="section-index">01 / SCENE</span><h2 id="hand-model">G1-D + RH56H1</h2></div><div class="camera-tools"><button type="button" data-camera="front" title="前视角">前视</button><button type="button" data-camera="side" title="侧视角">侧视</button><button type="button" data-camera="top" title="俯视角">俯视</button><button type="button" data-camera="hand" title="以当前左手 TCP 为观察点，仅改变视角" disabled>左手近景</button><button type="button" data-camera="reset" title="恢复默认观察点和距离">↺ 视角</button></div></div>
+          <p id="hand-model-note" class="card-copy">等待手部模型信息 · 手部运动学未验证 · 接触抓持未验证</p>
+          <div id="camera-viewport" class="frame-wrap" tabindex="0" aria-label="自由视角控制" aria-describedby="camera-help"><img id="frame" draggable="false" alt="G1-D 机器人、传送带和跟踪方块的 MuJoCo 实时画面"><div class="frame-overlay"><span class="live-dot"></span><span>MUJOCO · LOCAL RENDER</span></div><div id="frame-wait" class="frame-wait">等待场景渲染…</div></div>
+          <p id="camera-help" class="microcopy">自由视角：左键拖动旋转 · 右键或 Shift 拖动平移 · 滚轮缩放。触屏单指旋转、双指平移/缩放；聚焦画面后方向键旋转、Home 复位。</p>
+          <div class="hand-action" aria-label="左手动作状态">
+            <div class="hand-action-head"><strong id="hand-phase">等待手部数据</strong><span>左手关节动作</span></div>
+            <div class="hand-action-values"><div><span>闭合进度</span><strong id="hand-progress">—</strong><progress id="hand-closure" max="100" aria-label="左手模型闭合进度"></progress></div><div><span>目标开口</span><strong id="hand-target-width">—</strong><small id="hand-target-note">命令目标，不代表实测开口。</small></div></div>
+            <div class="hand-action-foot"><span>保持计时 <strong id="hand-hold">—</strong></span><span id="hand-ready">闭合保持：等待数据</span></div>
+            <div class="hand-geometry"><strong id="hand-geometry-state">指间几何：等待数据</strong><p id="hand-geometry-distances" hidden></p><small id="hand-geometry-note">模型距离检查，仍需全局捕获判据；接触抓持未验证。</small></div>
+          </div>
+          <section id="hand-interface" class="hand-interface" aria-label="RH56H1 六通道接口与仿真反馈">
+            <div class="hand-interface-head"><div><span class="section-index">RH56H1 / 六通道接口</span><h3>命令与反馈</h3></div><span id="hand-feedback-state" class="feedback-badge" role="status" aria-live="polite">等待接口数据</span></div>
+            <p id="hand-interface-meta" class="hand-interface-meta">接口配置：等待数据</p>
+            <p id="hand-grasp-action" class="hand-interface-meta">抓取动作：等待第二步</p>
+            <p id="hand-finger-actions" class="hand-interface-note"></p>
+            <p id="hand-interface-note" class="hand-interface-note">只读仿真反馈；未知值以 — 显示。</p>
+            <div class="hand-channel-scroll" tabindex="0" role="region" aria-label="六通道数据表，可横向滚动">
+              <table class="hand-channel-table"><thead><tr><th scope="col">通道</th><th scope="col">目标角度</th><th scope="col">反馈角度</th><th scope="col">速度设定</th><th scope="col">目标力阈值 g</th><th scope="col">反馈接触等效 gf</th><th scope="col">状态</th><th scope="col">错误码</th></tr></thead><tbody id="hand-channel-rows"></tbody></table>
+            </div>
+            <div class="hand-interface-foot"><span>反馈年龄 <strong id="hand-feedback-age">—</strong></span><span id="hand-hardware-state">硬件连接：等待数据</span></div>
+            <div id="hand-physics" class="hand-physics" hidden>
+              <div class="hand-physics-head"><strong>物理接触反馈</strong><span id="hand-physics-model">—</span></div>
+              <div class="hand-physics-grid"><div><span>方块接触</span><strong id="hand-contact-state">—</strong></div><div><span>总法向接触力</span><strong id="hand-contact-force">—</strong></div><div><span>接触物理相对速度（手 / 方块）</span><strong id="hand-contact-speed">—</strong></div><div><span>滑移检测</span><strong id="hand-slip-state">—</strong></div></div>
+              <p id="hand-object-constraint" class="hand-interface-note">—</p><p id="hand-physics-note" class="hand-interface-note">动力学参数尚未由真机辨识验证。</p>
+            </div>
+          </section>
+          <div class="viewport-foot"><span id="geometry-line">场景尺寸载入中</span><span id="simulation-mode-note">几何捕获代理 · 无手指接触动力学</span></div>
+        </section>
+
+        <section class="metrics-card">
+          <div class="card-head"><div><span class="section-index">02 / TELEMETRY</span><h2>实时状态</h2></div><span id="playback-tag" class="subtle-tag">已暂停</span></div>
+          <div class="metrics-grid">
+            <div class="metric"><span>位置误差</span><strong id="metric-position">—</strong><small>TCP → 当前目标</small></div>
+            <div class="metric"><span>姿态误差</span><strong id="metric-orientation">—</strong><small>世界坐标系</small></div>
+            <div class="metric"><span>腰部角度</span><strong id="metric-waist">—</strong><small>模型关节位置</small></div>
+            <div class="metric"><span>当前阶段进度</span><strong id="metric-progress">—</strong><small>预抓取 / 跟踪 / 抬升</small></div>
+          </div>
+          <div class="state-row"><span>约束 / 饱和</span><strong id="limit-state">等待数据</strong></div>
+          <div class="state-row"><span>碰撞 / 阻断</span><strong id="collision-state">等待数据</strong></div>
+          <div class="state-row"><span>准备阶段</span><strong id="preparation-state">等待数据</strong></div>
+        </section>
+
+        <section class="metrics-card diagnostic-card" aria-label="仿真诊断与日志">
+          <div class="card-head"><div><span class="section-index">03 / DIAGNOSTICS</span><h2>跟踪曲线与事件日志</h2></div><span id="telemetry-count" class="subtle-tag">0 个采样点</span></div>
+          <p class="card-copy">横轴为仿真总时间。腰角期望与实际值可结合限幅和碰撞事件查看；曲线保留最近 600 个采样点。</p>
+          <div class="diagnostic-plots">
+            <figure><figcaption>TCP 位置误差 <span>mm</span></figcaption><canvas id="position-chart" role="img" aria-label="TCP 位置误差随仿真时间曲线"></canvas></figure>
+            <figure><figcaption>腰部角度 <span>°</span></figcaption><div class="plot-legend"><span class="actual">实际腰角</span><span class="desired">期望腰角</span></div><canvas id="waist-chart" role="img" aria-label="期望与实际腰部角度随仿真时间曲线"></canvas></figure>
+          </div>
+          <div class="diagnostic-event-head"><strong>事件记录</strong><span id="event-count">0 条事件</span><a href="/api/logs" download>下载诊断 JSON ↗</a></div>
+          <div id="diagnostic-empty" class="card-copy">等待阶段、批准、限幅或碰撞事件。</div>
+          <ol id="diagnostic-events" class="diagnostic-events"></ol>
+        </section>
+
+        <section class="compare-card">
+          <div class="card-head"><div><span class="section-index">04 / COMPARISON</span><h2>同条件对照</h2></div><span id="compare-state" class="subtle-tag">未运行</span></div>
+          <p class="card-copy">两种模式都执行示教、转腰和视觉搜索，相机确认目标后分别停在批准关口。此批准只用于对照计算。固定腰部指跟踪阶段保持观察后的腰角。</p>
+          <div id="comparison-approval" class="comparison-approval" hidden><p>可继续的对照回合已通过视觉确认关口。批准后分别推进跟踪与抓取尝试，当前画面回合仍保留自己的批准状态。</p><button id="approve-comparison" class="approval-button" type="button" disabled>批准对照的第二步</button></div>
+          <div id="comparison" class="comparison-empty">点击“运行对照”，计算固定腰部与腰臂协同的完整回合。</div>
+          <div class="export-links"><a href="/api/report" download>下载完整 JSON 报告 ↗</a><a href="/api/report.csv" download>下载逐步 CSV ↗</a></div>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="control-card">
+          <div class="card-head"><div><span class="section-index">CONTROL / 运行</span><h2>回合控制</h2></div></div>
+          <div class="button-grid"><button id="start" class="button-primary" type="button">▶ 第一步：示教准备</button><button id="pause" type="button">Ⅱ 暂停</button><button id="step" type="button">单步 +0.01 s</button><button id="reset" type="button">↺ 重置</button></div>
+          <p id="playback-speed-note" class="microcopy" role="status">第一步播放 5×；等待来料与第二步播放 1×。播放倍率与控制限速独立。</p>
+          <button id="spawn-object" class="button-wide spawn-button" type="button">向环境投放物体</button>
+          <p class="microcopy">投放按钮只改变环境，保持当前暂停和批准状态。相机确认目标并完成候选准备后才开放抓取批准；重置或改变参数会取消批准。仿真步长为 0.01 s。</p>
+        </section>
+
+        <section class="metrics-card vision-card" aria-label="仿真机器人相机视角">
+          <div class="card-head"><div><span class="section-index">SIMULATED CAMERA / 仿真传感器</span><h2>仿真机器人相机</h2></div><span id="vision-status" class="subtle-tag">等待相机</span></div>
+          <div class="vision-tabs" role="group" aria-label="当前传感器观测视图"><button id="view-algorithm" type="button" aria-pressed="true" aria-controls="algorithm-panel">算法点云</button><button id="view-rgb" type="button" aria-pressed="false" aria-controls="rgb-panel">机器人 RGB</button></div>
+          <div class="vision-layout"><div class="sensor-views">
+            <div id="algorithm-panel">
+              <div class="algorithm-viewport"><canvas id="algorithm-cloud" tabindex="0" aria-label="当前观测点云，拖动旋转，滚轮缩放，Home 键重新居中"></canvas><div id="algorithm-empty" class="frame-wait">等待有效深度观测…</div></div>
+              <div class="algorithm-tools"><button id="algorithm-fit" type="button">重新居中</button><label><input id="algorithm-context" type="checkbox">显示环境点</label></div>
+              <p id="algorithm-status" class="algorithm-status" role="status">等待当前 RGB-D 观测</p>
+              <p id="algorithm-counts" class="algorithm-details">有效深度 — · 目标点 — · 展示 —</p>
+              <p id="algorithm-centers" class="algorithm-details">测量中心 — · 当前估计 —</p>
+              <p id="algorithm-sensor" class="algorithm-details">传感器扰动尚未报告</p>
+              <div class="algorithm-legend"><span class="measured">＋ 测量拟合中心</span><span class="predicted">◇ 预测 / 接触估计</span></div>
+              <p class="algorithm-help">拖动旋转 · 滚轮缩放 · 方向键旋转 · Home 居中。只显示有效可见点，不补齐缺面；中心标记不是物体网格。</p>
+              <p id="algorithm-limitations" class="algorithm-details"></p>
+            </div>
+            <div id="rgb-panel" hidden><div class="vision-frame-wrap"><img id="vision-frame" alt="MuJoCo 渲染的仿真机器人 RGB-D 相机视角"><div id="vision-frame-wait" class="frame-wait">等待仿真相机采样…</div></div><p class="algorithm-help">当前机器人 RGB 预览；与点云独立刷新，不保证是同一采样帧。</p></div>
+          </div><div class="vision-readings">
+            <div class="state-row"><span>预观察策略</span><strong id="observation-state">—</strong></div>
+            <div class="state-row"><span>实际视觉检测 / 轨迹确认</span><strong id="vision-detection">—</strong></div>
+            <div class="state-row"><span>观测年龄</span><strong id="vision-age">—</strong></div>
+            <div class="state-row"><span>实测视觉位置 / m</span><strong id="vision-position">—</strong></div>
+            <div class="state-row"><span>实测视觉速度 / m/s</span><strong id="vision-velocity">—</strong></div>
+          </div></div>
+          <p id="perception-gate" class="perception-gate" role="status">目标跟踪关闭：等待视觉确认</p>
+          <section id="network-grasp" class="network-grasp" aria-label="抓取候选生成状态">
+            <div class="network-grasp-heading"><h3>抓取候选</h3><span id="network-grasp-status" class="subtle-tag" role="status">等待后端状态</span></div>
+            <div class="state-row"><span>已应用来源</span><strong id="network-grasp-backend">—</strong></div>
+            <p id="network-grasp-message" class="network-grasp-message">等待本回合的候选生成结果。</p>
+            <div id="network-grasp-readings">
+              <div class="state-row"><span>输入帧采样时刻（仿真）</span><strong id="network-grasp-capture">—</strong></div>
+              <div class="state-row"><span>实际推理耗时</span><strong id="network-grasp-inference">—</strong></div>
+              <div class="state-row"><span>候选数量 / 选中编号</span><strong id="network-grasp-candidates">— / —</strong></div>
+            </div>
+            <p id="network-grasp-boundary" class="network-grasp-note">实际运行网络，输入来自仿真 RGB-D。候选就绪后仍需视觉确认与人工批准；抓稳和抬升由后续接触反馈验证。</p>
+          </section>
+          <section id="occlusion-prediction" class="occlusion-prediction" aria-label="末段遮挡预测状态" hidden>
+            <h3 id="prediction-status" role="status">预测未启用</h3>
+            <div class="state-row"><span>预测已用 / 上限</span><strong id="prediction-time">—</strong></div>
+            <div class="state-row"><span>误差估计 / 上限</span><strong id="prediction-uncertainty">—</strong></div>
+            <div class="state-row"><span>预测位置 / m</span><strong id="prediction-position">—</strong></div>
+            <p id="prediction-reason" class="prediction-reason">—</p>
+            <p class="prediction-note">仅用于接近末段的预期手部遮挡。时间从最后确认实测帧的采集时刻计算，包含相机延迟；误差为估计值。</p>
+          </section>
+          <p class="microcopy">此窗口展示仿真相机当前观测，不是实体摄像头，也不是某次网络任务的冻结输入。网络实际输入时刻见候选卡。主场景保留物理方块；这里显示深度反投影点和视觉估计。</p>
+          <details class="environment-debug"><summary>环境诊断（不作为规划目标输入）</summary><p id="environment-state" class="microcopy">等待环境状态</p></details>
+        </section>
+
+        <section class="settings-card">
+          <div class="card-head"><div><span class="section-index">SETUP / 场景</span><h2>实验参数</h2></div></div>
+          <form id="config-form">
+            <div class="field"><label for="cube_color">环境投放方块颜色</label><select id="cube_color" name="cube_color"><option value="yellow">黄色方块</option><option value="green">绿色方块</option></select><small class="microcopy">此项仅设置仿真物体，机器人仍须从 RGB-D 识别颜色。</small></div>
+            <div class="field"><label for="grasp_backend">抓取候选来源</label><select id="grasp_backend" name="grasp_backend" aria-describedby="grasp-backend-note"><option value="anygrasp">AnyGrasp · 实际网络推理</option><option value="graspnet">GraspNet · 实际网络推理</option><option value="geometric">几何参考 · 不运行抓取网络</option></select><small id="grasp-backend-note" class="microcopy">应用参数并重置后生效。网络候选通过筛选后才开放第二步批准；失败原因显示在相机卡内，不自动切换来源。</small></div>
+            <div class="field"><label for="mode">跟踪阶段腰部策略</label><select id="mode" name="mode"><option value="coordinated">腰臂协同</option><option value="fixed">保持观察后的腰角</option></select></div>
+            <div class="field"><label for="profile">关节范围策略</label><select id="profile" name="profile"><option value="constrained">约束预览 · 受限关节范围</option><option value="geometric">模型几何可达范围（仅仿真）</option></select></div>
+            <div class="field"><label for="motion_speed_scale">跟踪关节速度上限</label><select id="motion_speed_scale" name="motion_speed_scale" aria-describedby="motion-speed-note motion-speed-applied motion-speed-stage"><option value="1">档位 1 · 等待限速配置</option><option value="3">档位 3 · 等待限速配置</option><option value="5">档位 5 · 等待限速配置</option></select><small id="motion-speed-note" class="microcopy">档位设置转腰观察的腰部限速及第二步跟踪、抬升的关节限速，应用参数并重置后生效，并取消已有批准。动画播放独立为第一步 5×、第二步 1×。</small><p id="motion-speed-applied" class="microcopy" role="status">等待已应用的关节限速与腰部独立倍率</p><small id="motion-speed-stage" class="microcopy">等待当前阶段限速</small></div>
+            <div class="field"><label for="grasp_tcp_height_m">模拟捕获点高度 <span>m，相对方块中心</span></label><input id="grasp_tcp_height_m" name="grasp_tcp_height_m" type="number" min="0.02" max="0.20" step="0.001" value="0.08"><small class="microcopy">几何流程的假设参数，不是前任 AnyGrasp 的标定偏移。</small></div>
+            <div class="field two"><label for="shoulder_gap_m">肩关节距近边 <span>m</span></label><input id="shoulder_gap_m" name="shoulder_gap_m" type="number" min="0.1" max="0.8" step="0.001" value="0.25"></div>
+            <div class="field two"><label for="column_raise_m">立柱升高 <span>m</span></label><input id="column_raise_m" name="column_raise_m" type="number" min="0" max="0.30" step="0.01" value="0.15"></div>
+            <div class="field two"><label for="belt_height_offset_m">桌面高度调整 <span>m</span></label><input id="belt_height_offset_m" name="belt_height_offset_m" type="number" min="-0.20" max="0.20" step="0.005" value="0"></div>
+            <div class="field two"><label for="belt_speed_cm_s">方块速度 <span>cm/s</span></label><input id="belt_speed_cm_s" name="belt_speed_cm_s" type="number" min="2" max="20" step="0.1" value="4" required aria-describedby="belt-speed-note"><small id="belt-speed-note" class="microcopy">2～20 cm/s；应用参数并重置后生效，本回合保持所选速度。</small></div>
+            <div class="field two"><label for="lane_offset_m">带面横向 y 中心 <span>m</span></label><input id="lane_offset_m" name="lane_offset_m" type="number" min="-0.075" max="0.075" step="0.001" value="0" aria-describedby="spawn-mode-note"></div>
+            <div class="field"><label for="observation_side">机器人预观察方向</label><select id="observation_side" name="observation_side"><option value="left">先看机器人左端</option><option value="right">先看机器人右端</option><option value="scan">方向未知 · 左右搜索</option></select><small class="microcopy">只指定搜索策略，不向规划器提供物体位置或出现时刻。</small></div>
+            <div class="field"><label for="spawn_mode">物体初始位置</label><select id="spawn_mode" name="spawn_mode" aria-describedby="spawn-mode-note"><option value="random_left">最左端投放 · 横向 y 随机</option><option value="fixed_legacy">固定位置 · 原实验</option></select><small id="spawn-mode-note" class="microcopy">沿传送方向的入口固定在最左端：方块中心距左端 3 cm（半块 2.5 cm + 边缘余量 5 mm）。仅带面局部横向 y 在通道中心 ±4 cm 内随机；这里的 y 不是世界坐标 y，通道中心限 ±3 cm。最早投放时刻与第一步准备完成都满足才自动投放；方向不改变投放侧。每轮重新抽样，具体坐标只供环境诊断，规划器仍需相机检测。单轮成功不代表随机场景成功率。</small></div>
+            <div class="field"><label for="sensor_profile">RGB-D 传感器条件</label><select id="sensor_profile" name="sensor_profile" aria-describedby="sensor-profile-note"><option value="stereo_mild">轻度双目深度噪声与缺失</option><option value="ideal">理想深度 · 对照</option><option value="reflection_stress">反光压力 · 局部缺失</option></select><small id="sensor-profile-note" class="microcopy">扰动用于检验缺点与失视处理，未按实体 D435 标定。反光压力档包含 1–2 s 局部缺失，不代表真实反光概率；所有模式都保留失败与拒绝。</small></div>
+            <div class="field"><label for="direction">环境来料方向（独立于观察方向）</label><select id="direction" name="direction"><option value="1">机器人左 → 右</option><option value="-1">机器人右 → 左</option></select></div>
+            <div class="field"><label for="automatic_spawn">环境投放方式</label><select id="automatic_spawn" name="automatic_spawn"><option value="true">环境时钟自动投放</option><option value="false">仅手动投放</option></select></div>
+            <div class="field two"><label for="arrival_delay_s">最早自动投放时刻 <span>仿真秒</span></label><input id="arrival_delay_s" name="arrival_delay_s" type="number" min="0" max="120" step="0.1" value="12"><small class="microcopy">从回合开始计时，暂停期间冻结；随机模式还须等待第一步准备完成。</small></div>
+            <div class="field"><label for="occlusion_prediction_max_s">预测最长时限 <span>s</span></label><input id="occlusion_prediction_max_s" name="occlusion_prediction_max_s" type="number" min="0.1" max="60" step="0.1" value="20" required aria-describedby="prediction-limit-note" title="时限包含相机延迟；误差预算、异常失视或出界可能提前停止。20 s 不保证能持续预测。"><small id="prediction-limit-note" class="microcopy">仅接近末段的预期手部遮挡可预测跟随。时限包含相机延迟；误差预算、异常失视或出界可能提前停止。20 s 不保证能持续预测。应用参数并重置后生效。</small></div>
+            <button class="button-wide" type="submit">应用参数并重置</button>
+          </form>
+        </section>
+
+        <section class="compare-action"><div><strong>固定 vs 协同</strong><p>先完成准备与视觉确认，再等待批准。</p></div><button id="compare" type="button">准备对照 →</button></section>
+        <section class="notice"><strong id="simulation-notice-title">近似关节动作与几何捕获模拟</strong><p id="simulation-notice-copy">模型手指开合用于观察动作顺序，目标开口是命令值。几何判据与闭合保持条件满足后，才模拟附着并抬升；闭指画面不验证摩擦抓持，详情保留在报告中。</p><span id="simulation-notice-boundary">硬件连接：关闭　·　手部运动学：未验证　·　接触抓持：未验证</span></section>
+        <div id="error" class="error" role="alert" hidden></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

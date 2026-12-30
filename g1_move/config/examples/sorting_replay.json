@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic",
+  "trial": {
+    "trial_id": "left-object_01-region_1-r01",
+    "arm": "left",
+    "object_id": "object_01",
+    "region_id": "region_1",
+    "repeat": 1,
+    "waist_posture_id": "waist_pose_1"
+  },
+  "catalog": {
+    "schema_version": 1,
+    "catalog_id": "synthetic-replay-only-v1",
+    "objects": [
+      {
+        "id": "object_01",
+        "label": "Synthetic item 1",
+        "verified": false,
+        "geometry_measured": false,
+        "reference_point_id": "center",
+        "reference_point_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "symmetry": {
+          "type": "none",
+          "declared_before_run": true
+        },
+        "payload_id": null
+      },
+      {
+        "id": "object_02",
+        "label": "Synthetic item 2",
+        "verified": false,
+        "geometry_measured": false,
+        "reference_point_id": "center",
+        "reference_point_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "symmetry": {
+          "type": "none",
+          "declared_before_run": true
+        },
+        "payload_id": null
+      },
+      {
+        "id": "object_03",
+        "label": "Synthetic item 3",
+        "verified": false,
+        "geometry_measured": false,
+        "reference_point_id": "center",
+        "reference_point_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "symmetry": {
+          "type": "none",
+          "declared_before_run": true
+        },
+        "payload_id": null
+      },
+      {
+        "id": "object_04",
+        "label": "Synthetic item 4",
+        "verified": false,
+        "geometry_measured": false,
+        "reference_point_id": "center",
+        "reference_point_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "symmetry": {
+          "type": "none",
+          "declared_before_run": true
+        },
+        "payload_id": null
+      }
+    ],
+    "regions": [
+      {
+        "id": "region_1",
+        "frame_id": "measurement_world",
+        "verified": false,
+        "target_pose": {
+          "position_m": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "table_frame_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "region_2",
+        "frame_id": "measurement_world",
+        "verified": false,
+        "target_pose": {
+          "position_m": [
+            0.2,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "table_frame_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "region_3",
+        "frame_id": "measurement_world",
+        "verified": false,
+        "target_pose": {
+          "position_m": [
+            0.3,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "table_frame_quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "payloads": {
+      "empty": null
+    },
+    "stations": {
+      "default": {
+        "verified": false
+      }
+    },
+    "note": "These poses and declarations are synthetic fixtures, not physical object measurements.",
+    "waist_postures": [
+      {
+        "id": "waist_pose_1",
+        "verified": false,
+        "joint_positions": {
+          "torso_Joint": 0.0,
+          "Yaw_Joint": 0.0
+        },
+        "provenance": "synthetic"
+      },
+      {
+        "id": "waist_pose_2",
+        "verified": false,
+        "joint_positions": {
+          "torso_Joint": 0.05,
+          "Yaw_Joint": 0.0
+        },
+        "provenance": "synthetic"
+      }
+    ],
+    "lift_status": "pending_native_interface"
+  },
+  "external_validation": {
+    "schema_version": 1,
+    "validation_id": "synthetic-holdout-v1",
+    "provenance": "synthetic",
+    "frame_id": "measurement_world",
+    "independent_of_robot_fk": true,
+    "source": {
+      "kind": "external_metrology",
+      "device_id": "synthetic-fixture",
+      "calibration_id": "synthetic-calibration",
+      "verified": false,
+      "robot_fk_used": false
+    },
+    "fit_point_ids": [
+      "fit-a",
+      "fit-b",
+      "fit-c"
+    ],
+    "checks": [
+      {
+        "point_id": "holdout-0",
+        "used_in_fit": false,
+        "reference_pose": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "measured_pose": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "point_id": "holdout-1",
+        "used_in_fit": false,
+        "reference_pose": {
+          "position_m": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "measured_pose": {
+          "position_m": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "point_id": "holdout-2",
+        "used_in_fit": false,
+        "reference_pose": {
+          "position_m": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "measured_pose": {
+          "position_m": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ]
+  },
+  "observations_file": "sorting_observations.synthetic.json",
+  "motion_records": {
+    "approach": {
+      "planned": true,
+      "status": "completed"
+    },
+    "grasp": {
+      "planned": true,
+      "status": "completed"
+    },
+    "transport": {
+      "planned": true,
+      "status": "completed"
+    },
+    "preplace": {
+      "planned": true,
+      "status": "completed"
+    },
+    "correction": {
+      "planned": true,
+      "status": "completed"
+    }
+  },
+  "gripper_records": {
+    "close_ack": {
+      "ack": true,
+      "source": "recorded-synthetic-ack"
+    },
+    "open_ack": {
+      "ack": true,
+      "source": "recorded-synthetic-ack"
+    }
+  },
+  "note": "Offline state-machine replay only. Recorded phase outcomes are not a native planner, hardware executor or sensor.",
+  "initial_failed_attempt_observations_file": "sorting_observations.failed.synthetic.json"
+}

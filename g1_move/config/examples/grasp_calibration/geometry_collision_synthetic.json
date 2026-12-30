@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "execution_allowed": false,
+  "frame": "torso_link",
+  "hand": "left_RH56H1",
+  "hand_frame": "left_rh56h1_raw_cad",
+  "target_id": "synthetic_object",
+  "provenance": "synthetic_scene_fixture",
+  "description": "Synthetic scene in torso-labelled coordinates with explicit raw CAD poses; no TCP/physical registration implied.",
+  "poses": [
+    {
+      "id": "pregrasp",
+      "T_scene_hand": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.05
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "grasp",
+      "T_scene_hand": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "scene_boxes": [
+    {
+      "id": "synthetic_table",
+      "role": "environment",
+      "min_m": [
+        -0.2,
+        -0.3,
+        -0.12
+      ],
+      "max_m": [
+        0.2,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "id": "synthetic_obstacle",
+      "role": "environment",
+      "min_m": [
+        0.04,
+        -0.15,
+        0.03
+      ],
+      "max_m": [
+        0.06,
+        -0.13,
+        0.06
+      ]
+    }
+  ],
+  "point_clouds": [
+    {
+      "id": "synthetic_object",
+      "role": "target",
+      "points_scene": [
+        [
+          0.05,
+          -0.167,
+          -0.04
+        ]
+      ]
+    }
+  ],
+  "contact_policy": {
+    "target_id": "synthetic_object",
+    "allowed_component_ids": [
+      "distal_fingers_envelope"
+    ],
+    "allowed_pose_ids": [
+      "pregrasp",
+      "grasp"
+    ],
+    "regions_scene": [
+      {
+        "min_m": [
+          0.045,
+          -0.172,
+          -0.045
+        ],
+        "max_m": [
+          0.055,
+          -0.162,
+          -0.035
+        ]
+      }
+    ]
+  },
+  "units": "metres"
+}

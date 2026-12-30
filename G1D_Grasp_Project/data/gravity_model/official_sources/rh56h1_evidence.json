@@ -1,0 +1,89 @@
+{
+  "checked_at_utc": "2026-10-13T14:49:46.532260+00:00",
+  "research_scope": "RH56H1 exact model, official sources only. Complete snapshots stored alongside this evidence file. Generic unverified CAD archives are excluded.",
+  "sources": [
+    {
+      "url": "https://inspire-robots.com/dexterous%20hands/RH56H1/",
+      "local_path": "product_cn.html",
+      "sha256": "0240b761e82a820c464dbe2608ef897deba464c9b21b5fda46e05e10348be3a6",
+      "bytes": 23620
+    },
+    {
+      "url": "https://inspire-robots.com/support/download/dexterous%20hands/",
+      "local_path": "download_hands_cn.html",
+      "sha256": "7a623283e344b1516ed555e8c7e4c60792b5e39dfcffd510baeda941b13a61bb",
+      "bytes": 22236
+    },
+    {
+      "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/RH56H1-User-Manual-V1.2.pdf",
+      "local_path": "RH56H1-User-Manual-V1.2.pdf",
+      "sha256": "e89dec7ccd3e33b7f5ee9d75c9d1a875806176a5ad8dc36007d288d44360b031",
+      "bytes": 971420
+    }
+  ],
+  "product": {
+    "family": "RH56H1",
+    "nominal_mass_kg": 0.47,
+    "mass_tolerance_kg": 0.01,
+    "mass_is_per_hand": true,
+    "active_dof": 6,
+    "joint_count_product_page": 11,
+    "variants_listed_cn": [
+      "RH56H1-42L-T2",
+      "RH56H1-42R-T2",
+      "RH56H1-E6L-T2",
+      "RH56H1-E6R-T2"
+    ]
+  },
+  "manual": {
+    "version": "V1.2",
+    "revision_record": "2026-06",
+    "first_release_record": "2026-01",
+    "physical_pdf_page_for_dimensions": 9,
+    "printed_page_for_dimensions": 1,
+    "dimension_figure": 1,
+    "visually_verified_dimensions_mm": {
+      "hand_height_excluding_bottom_interface": 159.7,
+      "hand_width": 75.2,
+      "bottom_interface_protrusion": 17.8,
+      "bottom_interface_diameter": 38.0,
+      "radial_mounting_hole_center_from_bottom": 9.5
+    },
+    "mount_hole_note": "4xM3-6H THRU, evenly spaced circumferentially",
+    "copy_or_version_inconsistencies": [
+      "Basic Instructions says RH56F1 although cover/body say RH56H1",
+      "manual table total joints=12 vs product page=11",
+      "manual inner document ID PRJ-02-TS-U-015 vs cover PRJ-02-TS-U-031"
+    ],
+    "license": "Manual explicitly reserves all rights and requires prior written permission; no open source model license observed"
+  },
+  "not_found_in_checked_official_sources": [
+    "RH56H1-specific URDF",
+    "RH56H1-specific CAD/STEP",
+    "hand center of mass",
+    "hand inertia tensor",
+    "per-finger/link mass and inertia",
+    "model base coordinate axes",
+    "Unitree G1-D wrist-to-hand mounting transform",
+    "open license for RH56H1 model"
+  ],
+  "generic_cad_rejection": {
+    "download_page_only_lists_generic_left_right_hands": true,
+    "archive_url_date": "2024-03-08",
+    "http_last_modified_date": "2024-03-08",
+    "left_archive_first_filename": "仿人五指灵巧手-左.STEP",
+    "exact_RH56H1_identification": false,
+    "full_download": "timed out; first 16 KiB inspected by HTTP Range only",
+    "left_archive_content_length": 8825544,
+    "right_archive_content_length": 8841228
+  },
+  "recommended_generator_gate": {
+    "allow_mass_metadata_only": true,
+    "direct_mount_does_not_imply_identity_transform": true,
+    "unknown_com_m": null,
+    "unknown_inertia_kg_m2": null,
+    "unknown_T_wrist_hand_base": null,
+    "reject_complete_gravity_candidate_if_com_or_mount_transform_missing": true,
+    "reject_dynamic_candidate_if_inertia_missing": true
+  }
+}

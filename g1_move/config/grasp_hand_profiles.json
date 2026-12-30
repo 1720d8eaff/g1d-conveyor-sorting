@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "hand": "left_RH56H1",
+  "execution_allowed": false,
+  "angle_unit": "0.1_degree",
+  "channel_order": ["pinky", "ring", "middle", "index", "thumb_flexion", "thumb_abduction"],
+  "source_limits": {
+    "legacy_driver": [[850, 1600], [850, 1600], [850, 1600], [850, 1600], [950, 1350], [670, 1700]],
+    "manual_v1_2": [[870, 1690], [870, 1690], [870, 1690], [870, 1690], [950, 1350], [700, 1700]],
+    "preview_intersection": [[870, 1600], [870, 1600], [870, 1600], [870, 1600], [950, 1350], [700, 1700]]
+  },
+  "sources": {
+    "legacy_mapper": "/home/user/G1D_Grasp_Project/hand/onboard/rh56h1_virtual_gripper_mapper_v5.py:13",
+    "legacy_controller": "/home/user/G1D_Grasp_Project/hand/onboard/rh56h1_virtual_gripper_controller_v4.py:44",
+    "legacy_driver": "/home/user/G1D_Grasp_Project/hand/onboard/rh56h1_udp_driver/rh56h1_udp_driver/driver_node.py:19",
+    "manual": "/home/user/G1D_Grasp_Project/data/gravity_model/official_sources/RH56H1-User-Manual-V1.2.pdf",
+    "manual_pages": [27, 28, 29],
+    "anydex_grasp_types": "https://github.com/graspnet/AnyDexGrasp/blob/main/ur_toolbox/ur_toolbox/robot/Inspire/InspireHandR_grasp.py#L8-L15",
+    "anydex_width_map": "https://github.com/graspnet/AnyDexGrasp/blob/main/generate_mesh_and_pointcloud/inspire_urdf/width_12Dangle_6Dangle.json"
+  },
+  "profiles": {
+    "legacy_two_finger": {
+      "display_name": "旧方块手形：拇指对食指和中指",
+      "active_for_offline_preview": true,
+      "execution_allowed": false,
+      "evidence_status": "inherited_real_object_calibration_unverified_current_hardware",
+      "command_domain": "rh56h1_angle_0_1_degree",
+      "object_width_range_m": [0.025, 0.078],
+      "sample_widths_m": [0.025, 0.060, 0.080],
+      "index_commands": [1194, 1392, 1590],
+      "middle_raw_commands": [1216, 1414, 1612],
+      "middle_contact_offset": -22,
+      "thumb_flexion": 1350,
+      "thumb_abduction": 880,
+      "preopen_width_m": 0.070,
+      "close_margin_m": 0.005,
+      "release_width_m": 0.078,
+      "unchanged_channels": [1, 2],
+      "anydex_semantic_analogue": "Prismatic_2_Finger",
+      "limitations": [
+        "小指和无名指未由旧映射器设置；必须显示为unchanged，不能推断已伸直。",
+        "旧50mm方块采样不能证明其他物体材质、接触点、力和保持效果。",
+        "70mm固定预张开是旧策略；物体大于70mm需显式审阅，不自动扩大。",
+        "不包含当前GraspNet或GraspGenX到RH56H1 TCP标定。"
+      ]
+    },
+    "anydex_ring": {
+      "display_name": "AnyDex Ring参考：拇指和食指",
+      "active_for_offline_preview": false,
+      "execution_allowed": false,
+      "command_domain": "anydex_normalized_0_1000_reference_only",
+      "anydex_type": "Ring",
+      "reference_width_m": 0.05,
+      "reference_6d_normalized": [1000, 1000, 1000, 695, 830, 87],
+      "rh56h1_commands": null,
+      "reason": "仅保留手型语义；当前RH56H1指令域、接触几何和TCP映射未标定。"
+    },
+    "anydex_prismatic_3_finger": {
+      "display_name": "AnyDex Prismatic 3 Finger参考：拇指对三长指",
+      "active_for_offline_preview": false,
+      "execution_allowed": false,
+      "command_domain": "anydex_normalized_0_1000_reference_only",
+      "anydex_type": "Prismatic_3_Finger",
+      "reference_width_m": 0.05,
+      "reference_6d_normalized": [1000, 695, 695, 695, 830, 0],
+      "rh56h1_commands": null,
+      "reason": "增加无名指需要RH56H1实物接触证据，不能按归一化值线性换算。"
+    }
+  }
+}

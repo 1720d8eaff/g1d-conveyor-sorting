@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic",
+  "evidence_level": "offline_event_replay",
+  "clock_source": "local_monotonic_recording",
+  "plan_id": "synthetic-plan-a",
+  "binding": {
+    "scene_id": "synthetic-table-scene-a",
+    "camera_id": "synthetic-camera-a",
+    "camera_transform_id": "synthetic-extrinsics-a",
+    "target_id": "synthetic-prism-a",
+    "T_torso_camera_used": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.1
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.3
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "policy": {
+    "max_observation_age_s": 1.0,
+    "max_observation_gap_s": 1.0,
+    "stop_timeout_s": 2.0,
+    "max_stop_evidence_age_s": 1.0
+  },
+  "status": "completed_simulated",
+  "last_receipt_time_s": 0.3,
+  "old_plan_invalidated": false,
+  "simulated_cancel_count": 0,
+  "simulated_stop_confirmed": false,
+  "stop_confirmation_receipt_time_s": null,
+  "last_observation": {
+    "receipt_time_s": 0.2,
+    "captured_time_s": 0.2,
+    "frame_sequence": 2,
+    "stream_id": "default",
+    "binding": {
+      "scene_id": "synthetic-table-scene-a",
+      "camera_id": "synthetic-camera-a",
+      "camera_transform_id": "synthetic-extrinsics-a",
+      "target_id": "synthetic-prism-a",
+      "T_torso_camera_used": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.1
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.2
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.3
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "scene_changed": false,
+    "change_evidence": "recorded_change_flag"
+  },
+  "reobservation": null,
+  "actions": [],
+  "event_log": [
+    {
+      "index": 0,
+      "type": "observation",
+      "receipt_time_s": 0.0,
+      "status_before": "waiting_for_observation",
+      "status_after": "monitoring",
+      "decision": "observation_accepted",
+      "reasons_added": []
+    },
+    {
+      "index": 1,
+      "type": "observation",
+      "receipt_time_s": 0.2,
+      "status_before": "monitoring",
+      "status_after": "monitoring",
+      "decision": "observation_accepted",
+      "reasons_added": []
+    },
+    {
+      "index": 2,
+      "type": "completion",
+      "receipt_time_s": 0.3,
+      "status_before": "monitoring",
+      "status_after": "completed_simulated",
+      "decision": "simulated_completion_accepted",
+      "reasons_added": []
+    }
+  ],
+  "reasons": [],
+  "blockers": [],
+  "hardware_connected": false,
+  "automatic_resume_allowed": false,
+  "execution_allowed": false,
+  "physical_stop_verified": false,
+  "hardware_commands_sent": 0
+}

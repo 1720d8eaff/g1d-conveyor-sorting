@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "provenance": "offline_test_run",
+  "test_command": "PYTHONPATH=src .venv/bin/python -m pytest tests/test_grasp_monitor.py -q",
+  "test_exit_code": 0,
+  "test_stdout": "......................................................................   [100%]\n70 passed in 0.07s\n",
+  "test_stderr": "",
+  "example_replays": [
+    {
+      "input": "config/examples/scene_monitor/01_unchanged_completion.input.json",
+      "saved_output_matches_replay": true,
+      "status": "completed_simulated"
+    },
+    {
+      "input": "config/examples/scene_monitor/02_change_stop_reobserve.input.json",
+      "saved_output_matches_replay": true,
+      "status": "replan_required"
+    },
+    {
+      "input": "config/examples/scene_monitor/03_stale_observation.input.json",
+      "saved_output_matches_replay": true,
+      "status": "waiting_for_stop"
+    },
+    {
+      "input": "config/examples/scene_monitor/04_missing_observation.input.json",
+      "saved_output_matches_replay": true,
+      "status": "waiting_for_stop"
+    },
+    {
+      "input": "config/examples/scene_monitor/05_changed_transform_same_id.input.json",
+      "saved_output_matches_replay": true,
+      "status": "waiting_for_stop"
+    },
+    {
+      "input": "config/examples/scene_monitor/06_cancel_rejected.input.json",
+      "saved_output_matches_replay": true,
+      "status": "failure_latched"
+    },
+    {
+      "input": "config/examples/scene_monitor/07_ack_without_stop_timeout.input.json",
+      "saved_output_matches_replay": true,
+      "status": "failure_latched"
+    },
+    {
+      "input": "config/examples/scene_monitor/08_wrong_plan_stop.input.json",
+      "saved_output_matches_replay": true,
+      "status": "waiting_for_stop"
+    },
+    {
+      "input": "config/examples/scene_monitor/09_recovered_before_stop.input.json",
+      "saved_output_matches_replay": true,
+      "status": "stopped_reobserve_required"
+    },
+    {
+      "input": "config/examples/scene_monitor/10_bound_comparison_change.input.json",
+      "saved_output_matches_replay": true,
+      "status": "waiting_for_stop"
+    }
+  ],
+  "all_saved_outputs_match": true,
+  "execution_allowed": false,
+  "physical_stop_verified": false,
+  "hardware_commands_sent": 0
+}

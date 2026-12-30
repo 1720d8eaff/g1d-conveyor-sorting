@@ -1,0 +1,14 @@
+<mujoco model="RH56H1 left hand preview">
+  <asset>
+    <mesh name="left_hand"
+          file="rh56h1_left.stl"
+          scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <light pos="1 -1 2" dir="-1 1 -2"/>
+    <geom type="mesh" mesh="left_hand"
+          rgba="0.75 0.75 0.8 1"
+          contype="0" conaffinity="0"/>
+  </worldbody>
+</mujoco>

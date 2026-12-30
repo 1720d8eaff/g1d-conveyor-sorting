@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "execution_allowed": false,
+  "cases": [
+    {
+      "id": "local_recorded_clutter",
+      "source_kind": "recorded_local",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/local_recorded_clutter.npz",
+      "input_mode": "scene",
+      "geometry_family": "mixed",
+      "provenance": {
+        "origin": "/home/user/photo/d435_20261013_090348_135059_001",
+        "selection": "all_valid_depth_then_open3d",
+        "transformations": [
+          {
+            "operation": "pinhole_deprojection",
+            "depth_limits_m": [
+              0.2,
+              1.2
+            ],
+            "intrinsics_source": "/home/user/photo/d435_20261013_090348_135059_001/metadata.json",
+            "pixel_roi_ltrb": null
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "historical 2026-10-13 recording",
+          "ROI can contain support/background or occluders",
+          "semantic identity and complete surface not annotated"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/grasp_calibration.json",
+      "max_inference_objects": 3
+    },
+    {
+      "id": "local_elongated_roi",
+      "source_kind": "recorded_local",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/local_elongated_roi.npz",
+      "input_mode": "object",
+      "geometry_family": "elongated_observed_patch",
+      "provenance": {
+        "origin": "/home/user/photo/d435_20261013_090348_135059_001",
+        "selection": "manual_pixel_roi_not_instance_mask",
+        "transformations": [
+          {
+            "operation": "pinhole_deprojection",
+            "depth_limits_m": [
+              0.2,
+              1.2
+            ],
+            "intrinsics_source": "/home/user/photo/d435_20261013_090348_135059_001/metadata.json",
+            "pixel_roi_ltrb": [
+              507,
+              148,
+              619,
+              222
+            ]
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "historical 2026-10-13 recording",
+          "ROI can contain support/background or occluders",
+          "semantic identity and complete surface not annotated"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/grasp_calibration.json",
+      "max_inference_objects": 3
+    },
+    {
+      "id": "local_irregular_roi",
+      "source_kind": "recorded_local",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/local_irregular_roi.npz",
+      "input_mode": "object",
+      "geometry_family": "irregular_observed_patch",
+      "provenance": {
+        "origin": "/home/user/photo/d435_20261013_090348_135059_001",
+        "selection": "manual_pixel_roi_not_instance_mask",
+        "transformations": [
+          {
+            "operation": "pinhole_deprojection",
+            "depth_limits_m": [
+              0.2,
+              1.2
+            ],
+            "intrinsics_source": "/home/user/photo/d435_20261013_090348_135059_001/metadata.json",
+            "pixel_roi_ltrb": [
+              277,
+              189,
+              357,
+              279
+            ]
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "historical 2026-10-13 recording",
+          "ROI can contain support/background or occluders",
+          "semantic identity and complete surface not annotated"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/grasp_calibration.json",
+      "max_inference_objects": 3
+    },
+    {
+      "id": "public_1740787897_012511",
+      "source_kind": "public_recorded_geometry",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/public_1740787897_012511.npz",
+      "input_mode": "object",
+      "geometry_family": "elongated_observed_patch",
+      "provenance": {
+        "origin": "/home/user/.local/share/g1d-graspgenx/GraspGenX/assets/sample_data/object_pc/1740787897_012511.json",
+        "selection": "official_presegmented_object_pc",
+        "transformations": [
+          {
+            "operation": "translation_only",
+            "translation_m": [
+              0.02145151456197103,
+              -1.0961457316669416,
+              0.4938954430450628
+            ],
+            "scale": 1.0,
+            "original_frame": "unspecified_in_example_json",
+            "synthetic_camera_placement": true
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "public example observed geometry with artificial optical placement",
+          "no semantic label or physical outcome annotation",
+          "no automatic segmentation rerun",
+          "upstream grasp_poses and grasp_conf ignored"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3
+    },
+    {
+      "id": "public_1740788032_190651",
+      "source_kind": "public_recorded_geometry",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/public_1740788032_190651.npz",
+      "input_mode": "object",
+      "geometry_family": "flat_observed_patch",
+      "provenance": {
+        "origin": "/home/user/.local/share/g1d-graspgenx/GraspGenX/assets/sample_data/object_pc/1740788032_190651.json",
+        "selection": "official_presegmented_object_pc",
+        "transformations": [
+          {
+            "operation": "translation_only",
+            "translation_m": [
+              -0.04631433851057606,
+              -1.1487377875918228,
+              0.5831461024365503
+            ],
+            "scale": 1.0,
+            "original_frame": "unspecified_in_example_json",
+            "synthetic_camera_placement": true
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "public example observed geometry with artificial optical placement",
+          "no semantic label or physical outcome annotation",
+          "no automatic segmentation rerun",
+          "upstream grasp_poses and grasp_conf ignored"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3
+    },
+    {
+      "id": "public_1741385877_42353",
+      "source_kind": "public_recorded_geometry",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/public_1741385877_42353.npz",
+      "input_mode": "object",
+      "geometry_family": "compact_observed_patch",
+      "provenance": {
+        "origin": "/home/user/.local/share/g1d-graspgenx/GraspGenX/assets/sample_data/object_pc/1741385877_42353.json",
+        "selection": "official_presegmented_object_pc",
+        "transformations": [
+          {
+            "operation": "translation_only",
+            "translation_m": [
+              0.21464804678065022,
+              -0.7174726257827587,
+              0.6587393949035464
+            ],
+            "scale": 1.0,
+            "original_frame": "unspecified_in_example_json",
+            "synthetic_camera_placement": true
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "public example observed geometry with artificial optical placement",
+          "no semantic label or physical outcome annotation",
+          "no automatic segmentation rerun",
+          "upstream grasp_poses and grasp_conf ignored"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3
+    },
+    {
+      "id": "synthetic_box",
+      "source_kind": "synthetic",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_box.npz",
+      "input_mode": "scene",
+      "geometry_family": "box",
+      "provenance": {
+        "origin": "deterministic geometry generator in tools/evaluate_grasp_objects.py",
+        "selection": "generated_surface",
+        "transformations": [
+          {
+            "operation": "deterministic_surface_generation",
+            "seed": 20261022,
+            "generator": "tools/evaluate_grasp_objects.py",
+            "scale": 1.0
+          },
+          {
+            "operation": "synthetic_tabletop_to_virtual_camera",
+            "T_tabletop_camera": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.5
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0,
+                0.65
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "generated geometry; not a sensor observation",
+          "no material/friction/contact evidence"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3,
+      "generated_object_count": 1
+    },
+    {
+      "id": "synthetic_cylinder",
+      "source_kind": "synthetic",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_cylinder.npz",
+      "input_mode": "scene",
+      "geometry_family": "cylinder",
+      "provenance": {
+        "origin": "deterministic geometry generator in tools/evaluate_grasp_objects.py",
+        "selection": "generated_surface",
+        "transformations": [
+          {
+            "operation": "deterministic_surface_generation",
+            "seed": 20261022,
+            "generator": "tools/evaluate_grasp_objects.py",
+            "scale": 1.0
+          },
+          {
+            "operation": "synthetic_tabletop_to_virtual_camera",
+            "T_tabletop_camera": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.5
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0,
+                0.65
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "generated geometry; not a sensor observation",
+          "no material/friction/contact evidence"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3,
+      "generated_object_count": 1
+    },
+    {
+      "id": "synthetic_irregular",
+      "source_kind": "synthetic",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_irregular.npz",
+      "input_mode": "scene",
+      "geometry_family": "irregular",
+      "provenance": {
+        "origin": "deterministic geometry generator in tools/evaluate_grasp_objects.py",
+        "selection": "generated_surface",
+        "transformations": [
+          {
+            "operation": "deterministic_surface_generation",
+            "seed": 20261022,
+            "generator": "tools/evaluate_grasp_objects.py",
+            "scale": 1.0
+          },
+          {
+            "operation": "synthetic_tabletop_to_virtual_camera",
+            "T_tabletop_camera": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.5
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0,
+                0.65
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "generated geometry; not a sensor observation",
+          "no material/friction/contact evidence"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3,
+      "generated_object_count": 1
+    },
+    {
+      "id": "synthetic_tiny",
+      "source_kind": "synthetic",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_tiny.npz",
+      "input_mode": "scene",
+      "geometry_family": "box",
+      "provenance": {
+        "origin": "deterministic geometry generator in tools/evaluate_grasp_objects.py",
+        "selection": "generated_surface",
+        "transformations": [
+          {
+            "operation": "deterministic_surface_generation",
+            "seed": 20261022,
+            "generator": "tools/evaluate_grasp_objects.py",
+            "scale": 1.0
+          },
+          {
+            "operation": "synthetic_tabletop_to_virtual_camera",
+            "T_tabletop_camera": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.5
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0,
+                0.65
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "generated geometry; not a sensor observation",
+          "no material/friction/contact evidence"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3,
+      "generated_object_count": 1
+    },
+    {
+      "id": "synthetic_wide",
+      "source_kind": "synthetic",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_wide.npz",
+      "input_mode": "scene",
+      "geometry_family": "box",
+      "provenance": {
+        "origin": "deterministic geometry generator in tools/evaluate_grasp_objects.py",
+        "selection": "generated_surface",
+        "transformations": [
+          {
+            "operation": "deterministic_surface_generation",
+            "seed": 20261022,
+            "generator": "tools/evaluate_grasp_objects.py",
+            "scale": 1.0
+          },
+          {
+            "operation": "synthetic_tabletop_to_virtual_camera",
+            "T_tabletop_camera": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.5
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0,
+                0.65
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "generated geometry; not a sensor observation",
+          "no material/friction/contact evidence"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3,
+      "generated_object_count": 1
+    },
+    {
+      "id": "synthetic_occluded",
+      "source_kind": "synthetic",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_occluded.npz",
+      "input_mode": "scene",
+      "geometry_family": "cylinder",
+      "provenance": {
+        "origin": "deterministic geometry generator in tools/evaluate_grasp_objects.py",
+        "selection": "generated_surface",
+        "transformations": [
+          {
+            "operation": "deterministic_surface_generation",
+            "seed": 20261022,
+            "generator": "tools/evaluate_grasp_objects.py",
+            "scale": 1.0
+          },
+          {
+            "operation": "synthetic_tabletop_to_virtual_camera",
+            "T_tabletop_camera": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.5
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0,
+                0.65
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "operation": "remove_points_where_tabletop_x_below",
+            "threshold_m": 0.5
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "generated geometry; not a sensor observation",
+          "no material/friction/contact evidence",
+          "half-space occlusion stress fixture, not a ray-traced depth image"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3,
+      "generated_object_count": 1
+    },
+    {
+      "id": "synthetic_clutter",
+      "source_kind": "synthetic",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_clutter.npz",
+      "input_mode": "scene",
+      "geometry_family": "mixed",
+      "provenance": {
+        "origin": "deterministic geometry generator in tools/evaluate_grasp_objects.py",
+        "selection": "generated_surface",
+        "transformations": [
+          {
+            "operation": "deterministic_surface_generation",
+            "seed": 20261022,
+            "generator": "tools/evaluate_grasp_objects.py",
+            "scale": 1.0
+          },
+          {
+            "operation": "synthetic_tabletop_to_virtual_camera",
+            "T_tabletop_camera": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.5
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0,
+                0.65
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "generated geometry; not a sensor observation",
+          "no material/friction/contact evidence"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3,
+      "generated_object_count": 3
+    },
+    {
+      "id": "synthetic_sparse",
+      "source_kind": "synthetic",
+      "source": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_sparse.npz",
+      "input_mode": "object",
+      "geometry_family": "box",
+      "provenance": {
+        "origin": "deterministic geometry generator in tools/evaluate_grasp_objects.py",
+        "selection": "generated_surface",
+        "transformations": [
+          {
+            "operation": "deterministic_surface_generation",
+            "seed": 20261022,
+            "generator": "tools/evaluate_grasp_objects.py",
+            "scale": 1.0
+          },
+          {
+            "operation": "synthetic_tabletop_to_virtual_camera",
+            "T_tabletop_camera": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.5
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0,
+                0.65
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "operation": "uniform_index_subsample",
+            "retained_points": 50
+          }
+        ],
+        "partial_geometry": true,
+        "limitations": [
+          "generated geometry; not a sensor observation",
+          "no material/friction/contact evidence"
+        ]
+      },
+      "calibration": "/home/user/g1_move/config/examples/grasp_evaluation/synthetic_segmentation_calibration.json",
+      "max_inference_objects": 3,
+      "generated_object_count": 1
+    }
+  ],
+  "description": "recorded/public geometry and synthetic stress cases counted separately"
+}

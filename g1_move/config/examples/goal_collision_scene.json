@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "revision": 102,
+  "frame": "torso_link",
+  "onsite_verified": false,
+  "source": "Synthetic offline goal-only collision example; initial state remains clear",
+  "boxes": [
+    {
+      "name": "work_table",
+      "position": [
+        0.364,
+        0.0,
+        -0.169
+      ],
+      "size": [
+        0.2,
+        1.0,
+        0.07
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.057967486802534995,
+        0.9983184714677966
+      ]
+    },
+    {
+      "name": "support_table",
+      "position": [
+        0.565,
+        0.0,
+        -0.254
+      ],
+      "size": [
+        0.7,
+        1.0,
+        0.1
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.057967486802534995,
+        0.9983184714677966
+      ]
+    },
+    {
+      "name": "offline_goal_blocker",
+      "position": [
+        0.1916839778417656,
+        0.5907186912404899,
+        0.2688001845925315
+      ],
+      "size": [
+        0.065,
+        0.065,
+        0.065
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

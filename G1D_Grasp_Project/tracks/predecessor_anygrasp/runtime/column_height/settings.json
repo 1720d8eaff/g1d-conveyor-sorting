@@ -1,0 +1,5 @@
+{
+  "network_interface": "eth0",
+  "max_height_cm": 15.0,
+  "timeout_sec": 20.0
+}

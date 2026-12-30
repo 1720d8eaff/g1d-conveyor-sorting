@@ -1,0 +1,15 @@
+{
+  "camera_serial": "000000000001",
+  "width": 640,
+  "height": 480,
+  "workspace_roi": [
+    0,
+    0,
+    640,
+    480
+  ],
+  "scope": "full_frame_user_requested",
+  "reference_snapshot": "runs/vision_only_20261023_101557/snapshots/live_97b6ae3063bf4859bb49bcedbd730586",
+  "confirmed_from_current_color_image": false,
+  "camera_pose_verified": false
+}

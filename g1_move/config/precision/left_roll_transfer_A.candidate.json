@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "left_roll_partial_transfer_A_v1",
+  "profile_id": "left-roll-transfer-A-20261019-01",
+  "activation": "candidate_only",
+  "review": null,
+  "expires_at": null,
+  "model_revision": "rh56h1_mount_clocking_20261019",
+  "payload_revision": "empty_hands_operator_confirmation_required",
+  "delta_tau_nm": 0.5,
+  "ff_rate_nm_s": 0.2,
+  "raw_speed_limit_rad_s": 0.075,
+  "q_span_budget_rad": 0.001,
+  "max_actual_excursion_rad": 0.017453292519943295,
+  "max_tracking_error_rad": 0.15,
+  "max_age_s": 0.1,
+  "max_dt_s": 0.05,
+  "phase_timeout_s": 3.0,
+  "hold_timeout_s": 20.0,
+  "max_total_duration_s": 24.0
+}

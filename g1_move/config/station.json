@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "station_id": "two_tables_column_150mm_candidate",
+  "station_verified": false,
+  "column_raise_m": 0.15,
+  "joint_positions": {
+    "Left_Wheel_Joint": 0.0,
+    "Right_Wheel_Joint": 0.0,
+    "LZ_mt_Joint": 0.075,
+    "LZ_it_Joint": 0.075
+  },
+  "measured_joints": [],
+  "joint_provenance": {
+    "Left_Wheel_Joint": {
+      "source": "explicit station assumption, not encoder feedback",
+      "verified": false,
+      "unit": "rad"
+    },
+    "Right_Wheel_Joint": {
+      "source": "explicit station assumption, not encoder feedback",
+      "verified": false,
+      "unit": "rad"
+    },
+    "LZ_mt_Joint": {
+      "source": "explicit station assumption, not encoder feedback",
+      "verified": false,
+      "unit": "m"
+    },
+    "LZ_it_Joint": {
+      "source": "explicit station assumption, not encoder feedback",
+      "verified": false,
+      "unit": "m"
+    }
+  },
+  "column_note": "Total 0.15 m extension divided equally across two prismatic stages (0.075 m each); confirm onsite. Wheels set to parked reference orientation, not measured."
+}

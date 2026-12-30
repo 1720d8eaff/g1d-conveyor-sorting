@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic",
+  "clock_source": "local_monotonic_recording",
+  "description": "Change cancels once; after a matching stop, frame 1 from a replacement camera requests replanning only.",
+  "plan": {
+    "plan_id": "synthetic-plan-a",
+    "binding": {
+      "scene_id": "synthetic-table-scene-a",
+      "camera_id": "synthetic-camera-a",
+      "camera_transform_id": "synthetic-extrinsics-a",
+      "target_id": "synthetic-prism-a",
+      "T_torso_camera_used": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.1
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.2
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.3
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "events": [
+    {
+      "type": "observation",
+      "receipt_time_s": 0.0,
+      "captured_time_s": 0.0,
+      "frame_sequence": 1,
+      "binding": {
+        "scene_id": "synthetic-table-scene-a",
+        "camera_id": "synthetic-camera-a",
+        "camera_transform_id": "synthetic-extrinsics-a",
+        "target_id": "synthetic-prism-a",
+        "T_torso_camera_used": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.1
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "scene_changed": false
+    },
+    {
+      "type": "observation",
+      "receipt_time_s": 0.1,
+      "captured_time_s": 0.1,
+      "frame_sequence": 2,
+      "binding": {
+        "scene_id": "synthetic-table-scene-a",
+        "camera_id": "synthetic-camera-a",
+        "camera_transform_id": "synthetic-extrinsics-a",
+        "target_id": "synthetic-prism-a",
+        "T_torso_camera_used": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.1
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "scene_changed": true
+    },
+    {
+      "type": "cancel_ack",
+      "receipt_time_s": 0.2,
+      "plan_id": "synthetic-plan-a",
+      "accepted": true
+    },
+    {
+      "type": "stop_evidence",
+      "receipt_time_s": 0.3,
+      "captured_time_s": 0.3,
+      "stop_sequence": 1,
+      "plan_id": "synthetic-plan-a",
+      "stopped": true
+    },
+    {
+      "type": "observation",
+      "receipt_time_s": 0.4,
+      "captured_time_s": 0.4,
+      "frame_sequence": 1,
+      "binding": {
+        "scene_id": "synthetic-table-scene-b",
+        "camera_id": "synthetic-camera-b",
+        "camera_transform_id": "synthetic-extrinsics-a",
+        "target_id": "synthetic-prism-a",
+        "T_torso_camera_used": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.1
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "scene_changed": false
+    }
+  ],
+  "expected": {
+    "status": "replan_required",
+    "simulated_cancel_count": 1,
+    "simulated_stop_confirmed": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "g1d_rh56h1_load_audit/v1",
+  "status": "offline_candidate",
+  "source": {
+    "local_path": "/home/user/G1D_Grasp_Project/data/gravity_model/official_sources/g1_d.urdf",
+    "repository": "unitreerobotics/unitree_ros",
+    "commit": "5994d4faef0a9cadd3287f8de0199a67eeb2a259",
+    "url": "https://github.com/unitreerobotics/unitree_ros/blob/5994d4faef0a9cadd3287f8de0199a67eeb2a259/robots/g1_d_description/g1_d.urdf",
+    "sha256": "46527573a7140c7129c3587ba5591f269974deb893a0b095ebca500028b8bf40",
+    "license": "BSD-3-Clause"
+  },
+  "source_sha256": "46527573a7140c7129c3587ba5591f269974deb893a0b095ebca500028b8bf40",
+  "source_link_count": 41,
+  "source_joint_count": 40,
+  "source_mass_kg": 70.72323399999995,
+  "removed_links": {
+    "left": [
+      "left_hand_index_0_link",
+      "left_hand_index_1_link",
+      "left_hand_middle_0_link",
+      "left_hand_middle_1_link",
+      "left_hand_palm_link",
+      "left_hand_thumb_0_link",
+      "left_hand_thumb_1_link",
+      "left_hand_thumb_2_link"
+    ],
+    "right": [
+      "right_hand_index_0_link",
+      "right_hand_index_1_link",
+      "right_hand_middle_0_link",
+      "right_hand_middle_1_link",
+      "right_hand_palm_link",
+      "right_hand_thumb_0_link",
+      "right_hand_thumb_1_link",
+      "right_hand_thumb_2_link"
+    ]
+  },
+  "removed_mass_kg": {
+    "left": 0.6965459900000001,
+    "right": 0.6965459900000001
+  },
+  "robot_without_hands_mass_kg": 69.33014201999995,
+  "candidate_mass_kg": 70.27334001999999,
+  "additional_mount_mass_kg": 0.0,
+  "missing_fields": [],
+  "static_gravity_inputs_complete": true,
+  "dynamic_inputs_complete": true,
+  "model_verified": false,
+  "gravity_frame_verified": false,
+  "execution_allowed": false,
+  "warnings": [
+    "Numeric input completeness does not verify physical parameters or installed mounting.",
+    "The no-hand file is an incomplete assembly and underestimates installed arm load.",
+    "Static gravity requires mass, COM and mounting transform; inertia is additionally needed for a full URDF.",
+    "Equivalent rigid hand parameters apply only to their documented finger posture and payload.",
+    "Torso gravity direction, TCP, collision geometry and motor limits are not calibrated here.",
+    "Complete numeric fields include assumed mounting; they do not establish physical alignment."
+  ],
+  "candidate_sha256": "958e2303cfa5c196429e1f52ef3f34f7372c88a0b56c67779f156ff06825264a",
+  "arm_only_sha256": "0abbfb29d958cfb23336713bd94723871088b43af70e1c570350e3bd617f9b33",
+  "mounting_status": "assumption_based_offline_candidate",
+  "alignment_assumptions": [
+    "The production-V5 mass-report default frame is assumed identical to the right 4.1 STEP root frame; not established by the supplied files.",
+    "The selected hand terminal plane is assumed coincident with the G1-D wrist disk plane, with zero insertion overlap. Direct attachment does not prove this depth.",
+    "STEP finger extension is approximately -Z and thumb side -X. Left orientation follows historical approach +X / thumb -Y; right thumb +Y uses a bilateral orientation hypothesis.",
+    "Both hands use the right report mass, COM and inertia without handedness changes, as requested; per-side proper rotations position that shared payload template."
+  ]
+}

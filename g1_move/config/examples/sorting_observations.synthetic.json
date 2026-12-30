@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic",
+  "snapshots": {
+    "approach": [
+      {
+        "state_revision": "approach-recorded-state",
+        "load_revision": "empty",
+        "provenance": "synthetic",
+        "payload_id": "empty"
+      },
+      {
+        "state_revision": "approach-recorded-state",
+        "load_revision": "empty",
+        "provenance": "synthetic",
+        "payload_id": "empty"
+      }
+    ],
+    "grasp": [
+      {
+        "state_revision": "grasp-recorded-state",
+        "load_revision": "empty",
+        "provenance": "synthetic",
+        "payload_id": "empty"
+      },
+      {
+        "state_revision": "grasp-recorded-state",
+        "load_revision": "empty",
+        "provenance": "synthetic",
+        "payload_id": "empty"
+      }
+    ],
+    "transport": [
+      {
+        "state_revision": "transport-recorded-state",
+        "load_revision": "object_01",
+        "provenance": "synthetic",
+        "payload_id": "object_01"
+      },
+      {
+        "state_revision": "transport-recorded-state",
+        "load_revision": "object_01",
+        "provenance": "synthetic",
+        "payload_id": "object_01"
+      }
+    ],
+    "preplace": [
+      {
+        "state_revision": "preplace-recorded-state",
+        "load_revision": "object_01",
+        "provenance": "synthetic",
+        "payload_id": "object_01"
+      },
+      {
+        "state_revision": "preplace-recorded-state",
+        "load_revision": "object_01",
+        "provenance": "synthetic",
+        "payload_id": "object_01"
+      }
+    ],
+    "correction": [
+      {
+        "state_revision": "correction-recorded-state",
+        "load_revision": "object_01",
+        "provenance": "synthetic",
+        "payload_id": "object_01"
+      },
+      {
+        "state_revision": "correction-recorded-state",
+        "load_revision": "object_01",
+        "provenance": "synthetic",
+        "payload_id": "object_01"
+      }
+    ]
+  },
+  "observations": {
+    "hold": [
+      {
+        "provenance": "synthetic",
+        "source_kind": "external_metrology",
+        "evidence_id": "synthetic-hold-1",
+        "trial_id": "left-object_01-region_1-r01",
+        "grasp_verified": true
+      },
+      {
+        "provenance": "synthetic",
+        "source_kind": "external_metrology",
+        "evidence_id": "synthetic-hold-2",
+        "trial_id": "left-object_01-region_1-r01",
+        "grasp_verified": true
+      },
+      {
+        "provenance": "synthetic",
+        "source_kind": "external_metrology",
+        "evidence_id": "synthetic-hold-3",
+        "trial_id": "left-object_01-region_1-r01",
+        "grasp_verified": true
+      },
+      {
+        "provenance": "synthetic",
+        "source_kind": "external_metrology",
+        "evidence_id": "synthetic-hold-4",
+        "trial_id": "left-object_01-region_1-r01",
+        "grasp_verified": true
+      }
+    ],
+    "preplace": [
+      {
+        "provenance": "synthetic",
+        "source_kind": "external_metrology",
+        "evidence_id": "synthetic-preplace-1",
+        "trial_id": "left-object_01-region_1-r01",
+        "correction_required": true,
+        "position_delta_m": [
+          0.004,
+          0.0,
+          0.0
+        ],
+        "orientation_delta_deg": 0.0
+      },
+      {
+        "provenance": "synthetic",
+        "source_kind": "external_metrology",
+        "evidence_id": "synthetic-preplace-2",
+        "trial_id": "left-object_01-region_1-r01",
+        "correction_required": false
+      }
+    ],
+    "settle": [
+      {
+        "provenance": "synthetic",
+        "source_kind": "external_metrology",
+        "evidence_id": "synthetic-settle-1",
+        "trial_id": "left-object_01-region_1-r01",
+        "released": true,
+        "settled": true
+      }
+    ],
+    "measurement": [
+      {
+        "provenance": "synthetic",
+        "source_kind": "external_metrology",
+        "evidence_id": "synthetic-measurement-1",
+        "trial_id": "left-object_01-region_1-r01",
+        "schema_version": 1,
+        "object_id": "object_01",
+        "reference_point_id": "center",
+        "frame_id": "measurement_world",
+        "validation_id": "synthetic-holdout-v1",
+        "captured_at": "2026-10-19T00:00:00+00:00",
+        "robot_fk_used": false,
+        "pose": {
+          "position_m": [
+            0.102,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ]
+  }
+}

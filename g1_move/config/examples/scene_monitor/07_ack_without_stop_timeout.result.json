@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic",
+  "evidence_level": "offline_event_replay",
+  "clock_source": "local_monotonic_recording",
+  "plan_id": "synthetic-plan-a",
+  "binding": {
+    "scene_id": "synthetic-table-scene-a",
+    "camera_id": "synthetic-camera-a",
+    "camera_transform_id": "synthetic-extrinsics-a",
+    "target_id": "synthetic-prism-a",
+    "T_torso_camera_used": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.1
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.3
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "policy": {
+    "max_observation_age_s": 1.0,
+    "max_observation_gap_s": 1.0,
+    "stop_timeout_s": 2.0,
+    "max_stop_evidence_age_s": 1.0
+  },
+  "status": "failure_latched",
+  "last_receipt_time_s": 2.1,
+  "old_plan_invalidated": true,
+  "simulated_cancel_count": 1,
+  "simulated_stop_confirmed": false,
+  "stop_confirmation_receipt_time_s": null,
+  "last_observation": {
+    "receipt_time_s": 0.0,
+    "captured_time_s": 0.0,
+    "frame_sequence": 1,
+    "stream_id": "default",
+    "binding": {
+      "scene_id": "synthetic-table-scene-a",
+      "camera_id": "synthetic-camera-a",
+      "camera_transform_id": "synthetic-extrinsics-a",
+      "target_id": "synthetic-prism-a",
+      "T_torso_camera_used": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.1
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.2
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.3
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "scene_changed": false,
+    "change_evidence": "recorded_change_flag"
+  },
+  "reobservation": null,
+  "actions": [
+    {
+      "kind": "simulated_cancel",
+      "plan_id": "synthetic-plan-a",
+      "at_s": 0.1,
+      "simulated": true,
+      "reason": "scene_changed",
+      "execution_allowed": false,
+      "physical_stop_verified": false,
+      "hardware_commands_sent": 0
+    }
+  ],
+  "event_log": [
+    {
+      "index": 0,
+      "type": "observation",
+      "receipt_time_s": 0.0,
+      "status_before": "waiting_for_observation",
+      "status_after": "monitoring",
+      "decision": "observation_accepted",
+      "reasons_added": []
+    },
+    {
+      "index": 1,
+      "type": "observation",
+      "receipt_time_s": 0.1,
+      "status_before": "monitoring",
+      "status_after": "waiting_for_stop",
+      "decision": "scene_changed",
+      "reasons_added": [
+        "scene_changed"
+      ]
+    },
+    {
+      "index": 2,
+      "type": "cancel_ack",
+      "receipt_time_s": 0.2,
+      "status_before": "waiting_for_stop",
+      "status_after": "waiting_for_stop",
+      "decision": "cancel_acknowledged_stop_unconfirmed",
+      "reasons_added": []
+    },
+    {
+      "index": 3,
+      "type": "tick",
+      "receipt_time_s": 2.1,
+      "status_before": "waiting_for_stop",
+      "status_after": "failure_latched",
+      "decision": "ignored_after_failure_latched",
+      "reasons_added": [
+        "stop_confirmation_timeout"
+      ]
+    }
+  ],
+  "reasons": [
+    "scene_changed",
+    "stop_confirmation_timeout"
+  ],
+  "blockers": [
+    "monitor_failure_latched"
+  ],
+  "hardware_connected": false,
+  "automatic_resume_allowed": false,
+  "execution_allowed": false,
+  "physical_stop_verified": false,
+  "hardware_commands_sent": 0
+}

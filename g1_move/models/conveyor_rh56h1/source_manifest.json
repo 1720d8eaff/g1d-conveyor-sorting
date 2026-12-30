@@ -1,0 +1,527 @@
+{
+  "name": "RH56H1 original CAD with approximate left-finger hinges",
+  "original_cad_preserved": true,
+  "kinematics_verified": false,
+  "contact_dynamics": false,
+  "source": "/home/user/Documents/RH56H1-Left-4.1.STEP",
+  "joint_axes_basis": "Index/middle: cylindrical axes extracted from source STEP; thumb: approximate base axis aligned to CAD transverse cylinders; closure angles fitted for visualisation only",
+  "physical_grasp_verified": false,
+  "offline_only": true,
+  "inertia_basis": "Small numerical placeholders on moving visual bodies; not measured segment inertia",
+  "license": "User-supplied CAD; no redistribution license found; local project use only",
+  "unused_fingers": "Ring and little finger fixed in original CAD pose; right whole hand unchanged",
+  "source_units": "mm",
+  "mesh_scale_to_m": 0.001,
+  "extraction": "FreeCAD 0.19 Part.Shape.read; each of 22 assembly solids meshed in unchanged global CAD frame; LinearDeflection=1 mm, AngularDeflection=70 degrees",
+  "parts": [
+    {
+      "solid_index": 0,
+      "file": "solid_00.stl",
+      "semantic_label_inferred": "fixed screw",
+      "bounds_mm": [
+        17.438621520996094,
+        -169.69309997558594,
+        46.166072845458984,
+        21.938621520996094,
+        -165.69309997558594,
+        50.166072845458984
+      ],
+      "triangles": 248
+    },
+    {
+      "solid_index": 1,
+      "file": "solid_01.stl",
+      "semantic_label_inferred": "little finger screw",
+      "bounds_mm": [
+        82.66331481933594,
+        -159.20774841308594,
+        -64.21853637695312,
+        85.00330352783203,
+        -158.5467529296875,
+        -63.211761474609375
+      ],
+      "triangles": 114
+    },
+    {
+      "solid_index": 2,
+      "file": "solid_02.stl",
+      "semantic_label_inferred": "little distal",
+      "bounds_mm": [
+        75.71672821044922,
+        -174.18995666503906,
+        -65.52022552490234,
+        90.37380981445312,
+        -156.96356201171875,
+        -27.394676208496094
+      ],
+      "triangles": 5637
+    },
+    {
+      "solid_index": 3,
+      "file": "solid_03.stl",
+      "semantic_label_inferred": "thumb base / palm structure",
+      "bounds_mm": [
+        -0.3634198009967804,
+        -170.4159393310547,
+        32.22435760498047,
+        59.80351257324219,
+        -109.62690734863281,
+        84.74459838867188
+      ],
+      "triangles": 8396
+    },
+    {
+      "solid_index": 4,
+      "file": "solid_04.stl",
+      "semantic_label_inferred": "thumb base cover",
+      "bounds_mm": [
+        16.96617889404297,
+        -170.49171447753906,
+        37.65388870239258,
+        61.00112533569336,
+        -139.58416748046875,
+        84.62846374511719
+      ],
+      "triangles": 2354
+    },
+    {
+      "solid_index": 5,
+      "file": "solid_05.stl",
+      "semantic_label_inferred": "thumb screw",
+      "bounds_mm": [
+        -6.2000861167907715,
+        -87.2605209350586,
+        20.45268440246582,
+        -3.186614751815796,
+        -83.54068756103516,
+        24.4702205657959
+      ],
+      "triangles": 248
+    },
+    {
+      "solid_index": 6,
+      "file": "solid_06.stl",
+      "semantic_label_inferred": "thumb fused finger CAD",
+      "bounds_mm": [
+        -12.962607383728027,
+        -137.24655151367188,
+        8.518630981445312,
+        29.16849136352539,
+        -76.95442199707031,
+        70.53631591796875
+      ],
+      "triangles": 11474
+    },
+    {
+      "solid_index": 7,
+      "file": "solid_07.stl",
+      "semantic_label_inferred": "middle distal",
+      "bounds_mm": [
+        37.55405807495117,
+        -174.19017028808594,
+        -75.1996078491211,
+        51.596309661865234,
+        -156.450439453125,
+        -29.12571907043457
+      ],
+      "triangles": 5688
+    },
+    {
+      "solid_index": 8,
+      "file": "solid_08.stl",
+      "semantic_label_inferred": "index proximal shell",
+      "bounds_mm": [
+        18.283554077148438,
+        -175.72080993652344,
+        -35.51773452758789,
+        32.90431213378906,
+        -155.61695861816406,
+        12.138787269592285
+      ],
+      "triangles": 12800
+    },
+    {
+      "solid_index": 9,
+      "file": "solid_09.stl",
+      "semantic_label_inferred": "wrist",
+      "bounds_mm": [
+        34.81499099731445,
+        -179.5842742919922,
+        81.1283950805664,
+        71.86225128173828,
+        -141.5842742919922,
+        103.32839965820312
+      ],
+      "triangles": 6412
+    },
+    {
+      "solid_index": 10,
+      "file": "solid_10.stl",
+      "semantic_label_inferred": "middle proximal shell",
+      "bounds_mm": [
+        37.54469680786133,
+        -175.72080993652344,
+        -36.01588439941406,
+        51.598541259765625,
+        -155.61695861816406,
+        11.282670021057129
+      ],
+      "triangles": 12800
+    },
+    {
+      "solid_index": 11,
+      "file": "solid_11.stl",
+      "semantic_label_inferred": "ring proximal shell",
+      "bounds_mm": [
+        56.11258316040039,
+        -175.72080993652344,
+        -35.42809295654297,
+        70.46900939941406,
+        -155.61695861816406,
+        12.144364356994629
+      ],
+      "triangles": 12800
+    },
+    {
+      "solid_index": 12,
+      "file": "solid_12.stl",
+      "semantic_label_inferred": "little proximal shell",
+      "bounds_mm": [
+        74.09323120117188,
+        -175.72080993652344,
+        -34.56982421875,
+        88.97720336914062,
+        -155.61695861816406,
+        13.167133331298828
+      ],
+      "triangles": 12800
+    },
+    {
+      "solid_index": 13,
+      "file": "solid_13.stl",
+      "semantic_label_inferred": "palm structure",
+      "bounds_mm": [
+        15.935648918151855,
+        -168.08416748046875,
+        -2.1138408184051514,
+        91.11634826660156,
+        -139.872314453125,
+        84.63016510009766
+      ],
+      "triangles": 31656
+    },
+    {
+      "solid_index": 14,
+      "file": "solid_14.stl",
+      "semantic_label_inferred": "index distal",
+      "bounds_mm": [
+        16.868356704711914,
+        -174.18948364257812,
+        -72.50818634033203,
+        31.53410530090332,
+        -156.58212280273438,
+        -28.28367042541504
+      ],
+      "triangles": 5896
+    },
+    {
+      "solid_index": 15,
+      "file": "solid_15.stl",
+      "semantic_label_inferred": "ring distal",
+      "bounds_mm": [
+        57.15516662597656,
+        -174.18948364257812,
+        -72.47108459472656,
+        71.64262390136719,
+        -156.58212280273438,
+        -28.254024505615234
+      ],
+      "triangles": 5896
+    },
+    {
+      "solid_index": 16,
+      "file": "solid_16.stl",
+      "semantic_label_inferred": "middle proximal inner shell",
+      "bounds_mm": [
+        37.54469680786133,
+        -175.72080993652344,
+        -36.01588439941406,
+        51.598541259765625,
+        -155.61695861816406,
+        11.282670021057129
+      ],
+      "triangles": 11708
+    },
+    {
+      "solid_index": 17,
+      "file": "solid_17.stl",
+      "semantic_label_inferred": "index proximal inner shell",
+      "bounds_mm": [
+        18.283554077148438,
+        -175.72080993652344,
+        -35.51773452758789,
+        32.90431213378906,
+        -155.61695861816406,
+        12.138787269592285
+      ],
+      "triangles": 11708
+    },
+    {
+      "solid_index": 18,
+      "file": "solid_18.stl",
+      "semantic_label_inferred": "ring proximal inner shell",
+      "bounds_mm": [
+        56.11258316040039,
+        -175.72080993652344,
+        -35.42809295654297,
+        70.46900939941406,
+        -155.61695861816406,
+        12.144364356994629
+      ],
+      "triangles": 11708
+    },
+    {
+      "solid_index": 19,
+      "file": "solid_19.stl",
+      "semantic_label_inferred": "little proximal inner shell",
+      "bounds_mm": [
+        74.09323120117188,
+        -175.72080993652344,
+        -34.56982421875,
+        88.97720336914062,
+        -155.61695861816406,
+        13.167133331298828
+      ],
+      "triangles": 11708
+    },
+    {
+      "solid_index": 20,
+      "file": "solid_20.stl",
+      "semantic_label_inferred": "back cover",
+      "bounds_mm": [
+        15.903995513916016,
+        -180.25978088378906,
+        -2.9271585941314697,
+        91.06385803222656,
+        -166.93740844726562,
+        84.6283950805664
+      ],
+      "triangles": 1926
+    },
+    {
+      "solid_index": 21,
+      "file": "solid_21.stl",
+      "semantic_label_inferred": "back cover inner",
+      "bounds_mm": [
+        19.832733154296875,
+        -181.7566375732422,
+        -4.7258148193359375,
+        86.9993896484375,
+        -169.90020751953125,
+        84.62841796875
+      ],
+      "triangles": 1580
+    }
+  ],
+  "joints": [
+    {
+      "name": "index_proximal",
+      "parent": null,
+      "pivot": [
+        0.02578,
+        -0.16638,
+        -0.00527
+      ],
+      "axis": [
+        0.999390827,
+        0.0,
+        -0.034899497
+      ],
+      "solids": [
+        8,
+        17
+      ],
+      "closed": 0.31851285404686475
+    },
+    {
+      "name": "index_distal",
+      "parent": "index_proximal",
+      "pivot": [
+        0.0258,
+        -0.16183,
+        -0.0324
+      ],
+      "axis": [
+        0.999390827,
+        0.0,
+        -0.034899497
+      ],
+      "solids": [
+        14
+      ],
+      "closed": 0.9448745883268763
+    },
+    {
+      "name": "middle_proximal",
+      "parent": null,
+      "pivot": [
+        0.04457,
+        -0.16638,
+        -0.00592
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "solids": [
+        10,
+        16
+      ],
+      "closed": 0.195318604227427
+    },
+    {
+      "name": "middle_distal",
+      "parent": "middle_proximal",
+      "pivot": [
+        0.04457,
+        -0.16183,
+        -0.03304
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "solids": [
+        7
+      ],
+      "closed": 1.0701414233246747
+    },
+    {
+      "name": "thumb_flexion",
+      "parent": null,
+      "pivot": [
+        0.019,
+        -0.1325,
+        0.059
+      ],
+      "axis": [
+        0.8899,
+        0.4562,
+        0.0
+      ],
+      "solids": [
+        5,
+        6
+      ],
+      "closed": -0.05
+    }
+  ],
+  "grasp_center_local_m": [
+    0.02740858647129991,
+    -0.11300997052055234,
+    -0.009511006050662199
+  ],
+  "fingertip_sites_local_m": {
+    "index": [
+      "index_distal",
+      [
+        0.0243,
+        -0.1625,
+        -0.067
+      ]
+    ],
+    "middle": [
+      "middle_distal",
+      [
+        0.04457,
+        -0.1625,
+        -0.0695
+      ]
+    ],
+    "thumb": [
+      "thumb_flexion",
+      [
+        0.001,
+        -0.084,
+        0.024
+      ]
+    ]
+  },
+  "known_limitations": [
+    "No manufacturer H1 joint coupling or joint-limit data was supplied.",
+    "Thumb component is fused; one approximate base rotation moves the original thumb CAD rigidly.",
+    "Closed angles and pad landmarks are approximate visual geometry.",
+    "Small per-part inertias are only MJCF compilation placeholders; no contact/friction/force success is claimed.",
+    "Separate proximal shell solids overlap in source CAD and are retained, preserving appearance."
+  ],
+  "visual_fit_evidence": {
+    "center_local_m": [
+      0.02740858647129991,
+      -0.11300997052055234,
+      -0.009511006050662199
+    ],
+    "closed_angles_rad": [
+      0.31851285404686475,
+      0.9448745883268763,
+      0.195318604227427,
+      1.0701414233246747,
+      -0.05
+    ],
+    "distances_m": [
+      0.048288522575283974,
+      0.05360878010829072,
+      0.03438450171057808,
+      0.006703453736518236,
+      0.02905698473565357,
+      0.011958070175709573,
+      0.0009992801445952485,
+      0.0009999933888056812,
+      0.004692735662119298,
+      0.061943536191118996,
+      0.00456266069791242,
+      0.01454045138401235,
+      0.03037081254282888,
+      0.015666995549625758,
+      0.0009999932487926026,
+      0.01925134857844273,
+      0.004562660732439034,
+      0.004692735771047633,
+      0.014540451490942085,
+      0.030370812312180057,
+      0.025211211616913927,
+      0.027740261553165665
+    ],
+    "cube_quat": [
+      0.9983184714677967,
+      0.0,
+      0.0,
+      0.057967486802535
+    ],
+    "hand_R": [
+      [
+        -0.24542288999934772,
+        -0.42375987614144944,
+        -0.871891720592042
+      ],
+      [
+        0.967323667539711,
+        -0.16611147365994372,
+        -0.1915513000113665
+      ],
+      [
+        -0.06365946341189777,
+        -0.8904125704925248,
+        0.4506805154729945
+      ]
+    ],
+    "cost": 1.0471560255804854e-10,
+    "nfev": 184,
+    "method": "Local mesh-convex-hull distance fit at authentic manual endpoint FK; upright 50 mm cube with conveyor rotation; all 22 parts constrained above horizontal belt plane at 11 closure fractions",
+    "cube_minimum_clearance_m": 0.0009992801445952485,
+    "plane_minimum_clearance_m": 0.004200020333151165,
+    "plane_closed_clearance_m": 0.004801263700595658,
+    "physical_contact_verified": false
+  }
+}

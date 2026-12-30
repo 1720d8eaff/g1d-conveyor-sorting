@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "provenance": "hardware",
+  "snapshots": {},
+  "observations": {},
+  "note": "Unfilled template; input real exported observations and identities. Empty records fail closed; file input is never a live sensor."
+}

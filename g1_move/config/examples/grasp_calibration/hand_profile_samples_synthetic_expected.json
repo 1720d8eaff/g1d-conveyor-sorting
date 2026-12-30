@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "kind": "hand_profile_candidate",
+  "candidate": {
+    "status": "inferred",
+    "verified": false,
+    "execution_allowed": false,
+    "binding": {
+      "hand": "left_RH56H1",
+      "profile_id": "legacy_two_finger",
+      "grasp_frame": "graspnet_parallel_jaw"
+    },
+    "applicable_range": {
+      "aperture_m": [
+        0.025,
+        0.075
+      ],
+      "depth_m": [
+        0.02,
+        0.022
+      ]
+    },
+    "active_for_offline_preview": false,
+    "aperture_knots_m": [
+      0.025,
+      0.05,
+      0.075
+    ],
+    "angle_knots": {
+      "3": [
+        1100.0,
+        1200.0,
+        1300.0
+      ],
+      "4": [
+        1100.0,
+        1200.0,
+        1300.0
+      ],
+      "5": [
+        1350.0,
+        1350.0,
+        1350.0
+      ],
+      "6": [
+        880.0,
+        880.0,
+        880.0
+      ]
+    },
+    "channel_directions": {
+      "3": "increasing",
+      "4": "increasing",
+      "5": "constant",
+      "6": "constant"
+    },
+    "unchanged_channels": [
+      1,
+      2
+    ],
+    "angle_unit": "0.1_degree",
+    "command_domain": "rh56h1_angle_0_1_degree",
+    "interpolation": "piecewise_linear_no_extrapolation",
+    "safe_intersection_deci_degree": [
+      [
+        870,
+        1600
+      ],
+      [
+        870,
+        1600
+      ],
+      [
+        870,
+        1600
+      ],
+      [
+        870,
+        1600
+      ],
+      [
+        950,
+        1350
+      ],
+      [
+        700,
+        1700
+      ]
+    ]
+  },
+  "training": {
+    "count": 3,
+    "evaluated_count": 3,
+    "within_training_range": true,
+    "angle_rmse_deci_degree": 0.0,
+    "angle_max_abs_deci_degree": 0.0,
+    "samples": [
+      {
+        "sample_id": "s0",
+        "evidence_id": "e0",
+        "acquisition_id": "a0",
+        "provenance": "synthetic",
+        "within_training_range": true,
+        "angle_residuals_deci_degree": {
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        }
+      },
+      {
+        "sample_id": "s1",
+        "evidence_id": "e1",
+        "acquisition_id": "a1",
+        "provenance": "synthetic",
+        "within_training_range": true,
+        "angle_residuals_deci_degree": {
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        }
+      },
+      {
+        "sample_id": "s2",
+        "evidence_id": "e2",
+        "acquisition_id": "a2",
+        "provenance": "synthetic",
+        "within_training_range": true,
+        "angle_residuals_deci_degree": {
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        }
+      }
+    ]
+  },
+  "holdout": {
+    "count": 1,
+    "evaluated_count": 1,
+    "within_training_range": true,
+    "angle_rmse_deci_degree": 0.0,
+    "angle_max_abs_deci_degree": 0.0,
+    "samples": [
+      {
+        "sample_id": "s3",
+        "evidence_id": "e3",
+        "acquisition_id": "a3",
+        "provenance": "synthetic",
+        "within_training_range": true,
+        "angle_residuals_deci_degree": {
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.0
+        }
+      }
+    ]
+  },
+  "queries": [
+    {
+      "aperture_m": 0.04,
+      "angles": {
+        "3": 1160.0,
+        "4": 1160.0,
+        "5": 1350.0,
+        "6": 880.0
+      },
+      "depth_m": 0.021,
+      "depth_applicability": "within_training_range",
+      "unchanged_channels": [
+        1,
+        2
+      ],
+      "execution_allowed": false
+    }
+  ],
+  "method": "weighted_isotonic_piecewise_linear",
+  "blockers": [
+    "offline_only",
+    "physical_aperture_contact_unverified",
+    "independent_physical_validation_required",
+    "contains_synthetic_evidence"
+  ],
+  "execution_allowed": false
+}

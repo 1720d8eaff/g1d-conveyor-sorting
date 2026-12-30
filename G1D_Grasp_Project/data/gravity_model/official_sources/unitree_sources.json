@@ -1,0 +1,76 @@
+{
+  "researched_at": "2026-10-13",
+  "official_urdf": {
+    "repository": "unitreerobotics/unitree_ros",
+    "ref": "5994d4faef0a9cadd3287f8de0199a67eeb2a259",
+    "path": "robots/g1_d_description/g1_d.urdf",
+    "url": "https://github.com/unitreerobotics/unitree_ros/blob/5994d4faef0a9cadd3287f8de0199a67eeb2a259/robots/g1_d_description/g1_d.urdf",
+    "raw_url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/5994d4faef0a9cadd3287f8de0199a67eeb2a259/robots/g1_d_description/g1_d.urdf",
+    "local_file": "g1_d.urdf",
+    "sha256": "46527573a7140c7129c3587ba5591f269974deb893a0b095ebca500028b8bf40",
+    "blob_sha": "aea19368b8c1e415c753d2449c66adafd3134baa",
+    "file_last_change_commit": "2fc4f3087920f4c309676e5389f6ede13e2448a8",
+    "file_last_change_date": "2026-03-09T11:45:20Z",
+    "license": "BSD-3-Clause",
+    "license_local_file": "LICENSE.unitree_ros",
+    "license_url": "https://github.com/unitreerobotics/unitree_ros/blob/5994d4faef0a9cadd3287f8de0199a67eeb2a259/LICENSE"
+  },
+  "official_sdk_mapping": {
+    "repository": "unitreerobotics/unitree_sdk2",
+    "ref": "63096d0ac0c5d2dec9d6e0c22cd5233410ca2f36",
+    "path": "example/g1/g1d/g1d_arm_example.cpp",
+    "url": "https://github.com/unitreerobotics/unitree_sdk2/blob/63096d0ac0c5d2dec9d6e0c22cd5233410ca2f36/example/g1/g1d/g1d_arm_example.cpp",
+    "local_file": "g1d_arm_example.cpp",
+    "sha256": "1046e9f5614adf1e88d0789afc59d3b1cd1d4cc0c639675233b9a362e37aba93",
+    "blob_sha": "05441f20f3cbe1367293428e61c169238cdb0eed",
+    "license": "BSD-3-Clause",
+    "license_local_file": "LICENSE.unitree_sdk2",
+    "license_url": "https://github.com/unitreerobotics/unitree_sdk2/blob/63096d0ac0c5d2dec9d6e0c22cd5233410ca2f36/LICENSE"
+  },
+  "findings": {
+    "official_links": 41,
+    "official_joints": 40,
+    "local_laptop_urdf_byte_identical": true,
+    "local_live_urdf_same_existing_inertial_and_joint_kinematic_data": true,
+    "live_added_links": [
+      "left_grasp_tcp",
+      "left_rh56h1_collision_link"
+    ],
+    "all_official_inertials_complete_finite_positive_mass_and_positive_definite": true,
+    "old_hand_mass_kg_per_side": 0.69654599,
+    "arm_terminal_links": [
+      "left_wrist_yaw_link",
+      "right_wrist_yaw_link"
+    ],
+    "remove_each_side_suffixes": [
+      "hand_palm",
+      "hand_thumb_0",
+      "hand_thumb_1",
+      "hand_thumb_2",
+      "hand_middle_0",
+      "hand_middle_1",
+      "hand_index_0",
+      "hand_index_1"
+    ],
+    "old_hand_palm_origins_m": {
+      "left": [
+        0.0415,
+        0.003,
+        0
+      ],
+      "right": [
+        0.0415,
+        -0.003,
+        0
+      ]
+    },
+    "old_hand_palm_rpy_rad": [
+      0,
+      0,
+      0
+    ],
+    "rh56h1_mounting_transform_officially_verified": false,
+    "extra_mount_mass_user_reported_kg": 0
+  },
+  "scope": "Frozen official source evidence for offline G1-D/RH56H1 preparation. No robot execution."
+}

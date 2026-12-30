@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+case "${1:-}" in
+  plan|teach-calibrate) source "$PROJECT_DIR/tools/ros_environment.sh" laptop ;;
+esac
+exec /usr/bin/python3 "$PROJECT_DIR/tools/g1dctl.py" "$@"

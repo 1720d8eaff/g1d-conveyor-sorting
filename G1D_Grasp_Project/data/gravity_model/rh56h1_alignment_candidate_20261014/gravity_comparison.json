@@ -1,0 +1,478 @@
+{
+  "description": "Eight synthetic arm cases, upright torso; old fingers at zero. Offline force-model comparison, not measured accuracy.",
+  "alignment_assumptions": [
+    "The production-V5 mass-report default frame is assumed identical to the right 4.1 STEP root frame; not established by the supplied files.",
+    "The selected hand terminal plane is assumed coincident with the G1-D wrist disk plane, with zero insertion overlap. Direct attachment does not prove this depth.",
+    "STEP finger extension is approximately -Z and thumb side -X. Left orientation follows historical approach +X / thumb -Y; right thumb +Y uses a bilateral orientation hypothesis.",
+    "Both hands use the right report mass, COM and inertia without handedness changes, as requested; per-side proper rotations position that shared payload template."
+  ],
+  "cases": [
+    {
+      "side": "left",
+      "pose": "zero_reference",
+      "joint_positions_rad": {
+        "left_shoulder_pitch_joint": 0,
+        "left_shoulder_roll_joint": 0,
+        "left_shoulder_yaw_joint": 0,
+        "left_elbow_joint": 0,
+        "left_wrist_roll_joint": 0,
+        "left_wrist_pitch_joint": 0,
+        "left_wrist_yaw_joint": 0
+      },
+      "old_total_gravity_nm": {
+        "left_shoulder_pitch_joint": -3.6420367950264723,
+        "left_shoulder_roll_joint": 0.20163551480983347,
+        "left_shoulder_yaw_joint": 0.0002269537701191784,
+        "left_elbow_joint": -3.4111622457963544,
+        "left_wrist_roll_joint": -0.03879537719792372,
+        "left_wrist_pitch_joint": -1.2186380997543678,
+        "left_wrist_yaw_joint": 4.356024736648332e-05
+      },
+      "new_total_gravity_nm": {
+        "left_shoulder_pitch_joint": -3.0111168000120787,
+        "left_shoulder_roll_joint": 0.19465625114159174,
+        "left_shoulder_yaw_joint": 0.00018794515416974318,
+        "left_elbow_joint": -2.789598544733995,
+        "left_wrist_roll_joint": -0.027819023048267014,
+        "left_wrist_pitch_joint": -0.9014979286512066,
+        "left_wrist_yaw_joint": 3.122347161304627e-05
+      },
+      "old_hand_contribution_nm": {
+        "left_shoulder_pitch_joint": -2.0219198817731776,
+        "left_shoulder_roll_joint": 0.021244410466427194,
+        "left_shoulder_yaw_joint": 0.00012503175365344304,
+        "left_elbow_joint": -1.9957011339315176,
+        "left_wrist_roll_joint": -0.03435497136584219,
+        "left_wrist_pitch_joint": -1.0530568733671755,
+        "left_wrist_yaw_joint": 4.2442680848141806e-05
+      },
+      "new_hand_contribution_nm": {
+        "left_shoulder_pitch_joint": -1.390999886758784,
+        "left_shoulder_roll_joint": 0.014265146798185468,
+        "left_shoulder_yaw_joint": 8.602313770400784e-05,
+        "left_elbow_joint": -1.3741374328691582,
+        "left_wrist_roll_joint": -0.023378617216185484,
+        "left_wrist_pitch_joint": -0.7359167022640143,
+        "left_wrist_yaw_joint": 3.0105905094704758e-05
+      },
+      "new_minus_old_nm": {
+        "left_shoulder_pitch_joint": 0.6309199950143936,
+        "left_shoulder_roll_joint": -0.006979263668241725,
+        "left_shoulder_yaw_joint": -3.900861594943522e-05,
+        "left_elbow_joint": 0.6215637010623594,
+        "left_wrist_roll_joint": 0.010976354149656704,
+        "left_wrist_pitch_joint": 0.3171401711031612,
+        "left_wrist_yaw_joint": -1.2336775753437045e-05
+      }
+    },
+    {
+      "side": "left",
+      "pose": "elbow_bent",
+      "joint_positions_rad": {
+        "left_shoulder_pitch_joint": 0,
+        "left_shoulder_roll_joint": 0,
+        "left_shoulder_yaw_joint": 0,
+        "left_elbow_joint": 1.5707963267948966,
+        "left_wrist_roll_joint": 0,
+        "left_wrist_pitch_joint": 0,
+        "left_wrist_yaw_joint": 0
+      },
+      "old_total_gravity_nm": {
+        "left_shoulder_pitch_joint": -0.1729120764274839,
+        "left_shoulder_roll_joint": 0.20182832690947602,
+        "left_shoulder_yaw_joint": 1.0425096573376147e-05,
+        "left_elbow_joint": 0.19782555616971098,
+        "left_wrist_roll_joint": 2.490774524589176e-06,
+        "left_wrist_pitch_joint": 0.006050499250843234,
+        "left_wrist_yaw_joint": -0.03389917845057466
+      },
+      "new_total_gravity_nm": {
+        "left_shoulder_pitch_joint": -0.19331183495510446,
+        "left_shoulder_roll_joint": 0.19481512808573148,
+        "left_shoulder_yaw_joint": 1.2069338469201725e-05,
+        "left_elbow_joint": 0.14181054890999856,
+        "left_wrist_roll_joint": -1.4774233140734917e-07,
+        "left_wrist_pitch_joint": -0.027888016251843582,
+        "left_wrist_yaw_joint": -0.022933729062858864
+      },
+      "old_hand_contribution_nm": {
+        "left_shoulder_pitch_joint": -0.03670815065596439,
+        "left_shoulder_roll_joint": 0.02135998649609655,
+        "left_shoulder_yaw_joint": 1.1231890992568772e-06,
+        "left_elbow_joint": 0.06954745261368617,
+        "left_wrist_roll_joint": 1.9555728635703406e-06,
+        "left_wrist_pitch_joint": 0.0011878279455621622,
+        "left_wrist_yaw_joint": -0.03431070870775288
+      },
+      "new_hand_contribution_nm": {
+        "left_shoulder_pitch_joint": -0.05710790918358494,
+        "left_shoulder_roll_joint": 0.014346787672352007,
+        "left_shoulder_yaw_joint": 2.767430995082455e-06,
+        "left_elbow_joint": 0.013532445353973743,
+        "left_wrist_roll_joint": -6.829439924261846e-07,
+        "left_wrist_pitch_joint": -0.03275068755712465,
+        "left_wrist_yaw_joint": -0.02334525932003708
+      },
+      "new_minus_old_nm": {
+        "left_shoulder_pitch_joint": -0.02039975852762055,
+        "left_shoulder_roll_joint": -0.007013198823744543,
+        "left_shoulder_yaw_joint": 1.644241895825578e-06,
+        "left_elbow_joint": -0.056015007259712424,
+        "left_wrist_roll_joint": -2.638516855996525e-06,
+        "left_wrist_pitch_joint": -0.03393851550268682,
+        "left_wrist_yaw_joint": 0.010965449387715799
+      }
+    },
+    {
+      "side": "left",
+      "pose": "shoulder_raised",
+      "joint_positions_rad": {
+        "left_shoulder_pitch_joint": -1.5707963267948966,
+        "left_shoulder_roll_joint": 0,
+        "left_shoulder_yaw_joint": 0,
+        "left_elbow_joint": 0.7853981633974483,
+        "left_wrist_roll_joint": 0,
+        "left_wrist_pitch_joint": 0,
+        "left_wrist_yaw_joint": 0
+      },
+      "old_total_gravity_nm": {
+        "left_shoulder_pitch_joint": -7.7050456568070365,
+        "left_shoulder_roll_joint": 2.062711737251145,
+        "left_shoulder_yaw_joint": 0.711181725709333,
+        "left_elbow_joint": -2.6257156061585785,
+        "left_wrist_roll_joint": -0.026870156563383252,
+        "left_wrist_pitch_joint": -0.8975851249399328,
+        "left_wrist_yaw_joint": 0.22187442155228126
+      },
+      "new_total_gravity_nm": {
+        "left_shoulder_pitch_joint": -6.8566795109950665,
+        "left_shoulder_roll_joint": 1.8278255249355144,
+        "left_shoulder_yaw_joint": 0.5894252593020854,
+        "left_elbow_joint": -2.134772166600933,
+        "left_wrist_roll_joint": -0.027806800283728436,
+        "left_wrist_pitch_joint": -0.6437373059726903,
+        "left_wrist_yaw_joint": 0.15785140631698713
+      },
+      "old_hand_contribution_nm": {
+        "left_shoulder_pitch_joint": -2.6053875661727535,
+        "left_shoulder_roll_joint": 0.7211348395501096,
+        "left_shoulder_yaw_joint": 0.41014406502472867,
+        "left_elbow_joint": -1.507261460102187,
+        "left_wrist_roll_joint": -0.024899096814080205,
+        "left_wrist_pitch_joint": -0.7730973631795909,
+        "left_wrist_yaw_joint": 0.21729505956023346
+      },
+      "new_hand_contribution_nm": {
+        "left_shoulder_pitch_joint": -1.7570214203607835,
+        "left_shoulder_roll_joint": 0.4862486272344788,
+        "left_shoulder_yaw_joint": 0.2883875986174811,
+        "left_elbow_joint": -1.0163180205445415,
+        "left_wrist_roll_joint": -0.02583574053442539,
+        "left_wrist_pitch_joint": -0.5192495442123484,
+        "left_wrist_yaw_joint": 0.15327204432493932
+      },
+      "new_minus_old_nm": {
+        "left_shoulder_pitch_joint": 0.84836614581197,
+        "left_shoulder_roll_joint": -0.23488621231563078,
+        "left_shoulder_yaw_joint": -0.12175646640724758,
+        "left_elbow_joint": 0.4909434395576455,
+        "left_wrist_roll_joint": -0.0009366437203451837,
+        "left_wrist_pitch_joint": 0.2538478189672425,
+        "left_wrist_yaw_joint": -0.06402301523529413
+      }
+    },
+    {
+      "side": "left",
+      "pose": "oblique",
+      "joint_positions_rad": {
+        "left_shoulder_pitch_joint": -0.6,
+        "left_shoulder_roll_joint": 0.4,
+        "left_shoulder_yaw_joint": 0.3,
+        "left_elbow_joint": 1.0,
+        "left_wrist_roll_joint": 0.2,
+        "left_wrist_pitch_joint": -0.3,
+        "left_wrist_yaw_joint": 0.2
+      },
+      "old_total_gravity_nm": {
+        "left_shoulder_pitch_joint": -6.23583521515216,
+        "left_shoulder_roll_joint": 3.646835120602073,
+        "left_shoulder_yaw_joint": 0.4056803766180337,
+        "left_elbow_joint": -3.187042844299991,
+        "left_wrist_roll_joint": -0.03309783823517483,
+        "left_wrist_pitch_joint": -1.1217685283995722,
+        "left_wrist_yaw_joint": 0.2830285015817074
+      },
+      "new_total_gravity_nm": {
+        "left_shoulder_pitch_joint": -5.444041741363904,
+        "left_shoulder_roll_joint": 3.197240670807544,
+        "left_shoulder_yaw_joint": 0.3427093458099552,
+        "left_elbow_joint": -2.5982555288682176,
+        "left_wrist_roll_joint": -0.03857222514272874,
+        "left_wrist_pitch_joint": -0.8305232095071908,
+        "left_wrist_yaw_joint": 0.2023360733498693
+      },
+      "old_hand_contribution_nm": {
+        "left_shoulder_pitch_joint": -2.5251407708334628,
+        "left_shoulder_roll_joint": 1.3987536762011539,
+        "left_shoulder_yaw_joint": 0.22465786965310292,
+        "left_elbow_joint": -1.8922798624464756,
+        "left_wrist_roll_joint": -0.0158374603976505,
+        "left_wrist_pitch_joint": -0.9688026406162422,
+        "left_wrist_yaw_joint": 0.2762698563292577
+      },
+      "new_hand_contribution_nm": {
+        "left_shoulder_pitch_joint": -1.7333472970452068,
+        "left_shoulder_roll_joint": 0.9491592264066249,
+        "left_shoulder_yaw_joint": 0.16168683884502444,
+        "left_elbow_joint": -1.303492547014702,
+        "left_wrist_roll_joint": -0.021311847305204412,
+        "left_wrist_pitch_joint": -0.6775573217238609,
+        "left_wrist_yaw_joint": 0.19557742809741965
+      },
+      "new_minus_old_nm": {
+        "left_shoulder_pitch_joint": 0.7917934737882559,
+        "left_shoulder_roll_joint": -0.449594449794529,
+        "left_shoulder_yaw_joint": -0.06297103080807848,
+        "left_elbow_joint": 0.5887873154317735,
+        "left_wrist_roll_joint": -0.005474386907553912,
+        "left_wrist_pitch_joint": 0.29124531889238137,
+        "left_wrist_yaw_joint": -0.08069242823183809
+      }
+    },
+    {
+      "side": "right",
+      "pose": "zero_reference",
+      "joint_positions_rad": {
+        "right_shoulder_pitch_joint": 0,
+        "right_shoulder_roll_joint": 0,
+        "right_shoulder_yaw_joint": 0,
+        "right_elbow_joint": 0,
+        "right_wrist_roll_joint": 0,
+        "right_wrist_pitch_joint": 0,
+        "right_wrist_yaw_joint": 0
+      },
+      "old_total_gravity_nm": {
+        "right_shoulder_pitch_joint": -3.6420367950264723,
+        "right_shoulder_roll_joint": -0.20163551480983347,
+        "right_shoulder_yaw_joint": -0.0002269537701191784,
+        "right_elbow_joint": -3.4111622457963544,
+        "right_wrist_roll_joint": 0.03879537719792372,
+        "right_wrist_pitch_joint": -1.2186380997543678,
+        "right_wrist_yaw_joint": -4.356024736648332e-05
+      },
+      "new_total_gravity_nm": {
+        "right_shoulder_pitch_joint": -3.01111333593073,
+        "right_shoulder_roll_joint": -0.19466018607663788,
+        "right_shoulder_yaw_joint": -0.00018794515416974315,
+        "right_elbow_joint": -2.789594941054892,
+        "right_wrist_roll_joint": 0.02781508811322088,
+        "right_wrist_pitch_joint": -0.9014943249721035,
+        "right_wrist_yaw_joint": -3.1223471613046287e-05
+      },
+      "old_hand_contribution_nm": {
+        "right_shoulder_pitch_joint": -2.0219198817731776,
+        "right_shoulder_roll_joint": -0.021244410466427194,
+        "right_shoulder_yaw_joint": -0.00012503175365344304,
+        "right_elbow_joint": -1.9957011339315176,
+        "right_wrist_roll_joint": 0.03435497136584219,
+        "right_wrist_pitch_joint": -1.0530568733671755,
+        "right_wrist_yaw_joint": -4.2442680848141806e-05
+      },
+      "new_hand_contribution_nm": {
+        "right_shoulder_pitch_joint": -1.3909964226774352,
+        "right_shoulder_roll_joint": -0.014269081733231603,
+        "right_shoulder_yaw_joint": -8.602313770400781e-05,
+        "right_elbow_joint": -1.3741338291900551,
+        "right_wrist_roll_joint": 0.02337468228113935,
+        "right_wrist_pitch_joint": -0.7359130985849112,
+        "right_wrist_yaw_joint": -3.010590509470477e-05
+      },
+      "new_minus_old_nm": {
+        "right_shoulder_pitch_joint": 0.6309234590957424,
+        "right_shoulder_roll_joint": 0.0069753287331955904,
+        "right_shoulder_yaw_joint": 3.9008615949435245e-05,
+        "right_elbow_joint": 0.6215673047414625,
+        "right_wrist_roll_joint": -0.01098028908470284,
+        "right_wrist_pitch_joint": 0.3171437747822643,
+        "right_wrist_yaw_joint": 1.2336775753437032e-05
+      }
+    },
+    {
+      "side": "right",
+      "pose": "elbow_bent",
+      "joint_positions_rad": {
+        "right_shoulder_pitch_joint": 0,
+        "right_shoulder_roll_joint": 0,
+        "right_shoulder_yaw_joint": 0,
+        "right_elbow_joint": 1.5707963267948966,
+        "right_wrist_roll_joint": 0,
+        "right_wrist_pitch_joint": 0,
+        "right_wrist_yaw_joint": 0
+      },
+      "old_total_gravity_nm": {
+        "right_shoulder_pitch_joint": -0.1729120764274839,
+        "right_shoulder_roll_joint": -0.20182832690947602,
+        "right_shoulder_yaw_joint": -1.0425096573376147e-05,
+        "right_elbow_joint": 0.19782555616971098,
+        "right_wrist_roll_joint": -2.490774524589176e-06,
+        "right_wrist_pitch_joint": 0.006050499250843234,
+        "right_wrist_yaw_joint": 0.03389917845057466
+      },
+      "new_total_gravity_nm": {
+        "right_shoulder_pitch_joint": -0.13027116558645846,
+        "right_shoulder_roll_joint": -0.19481512808573154,
+        "right_shoulder_yaw_joint": -8.134403423066085e-06,
+        "right_elbow_joint": 0.20739279960020168,
+        "right_wrist_roll_joint": -3.7871927147282895e-06,
+        "right_wrist_pitch_joint": 0.03769423443835954,
+        "right_wrist_yaw_joint": 0.02293372906285883
+      },
+      "old_hand_contribution_nm": {
+        "right_shoulder_pitch_joint": -0.03670815065596439,
+        "right_shoulder_roll_joint": -0.02135998649609655,
+        "right_shoulder_yaw_joint": -1.1231890992568772e-06,
+        "right_elbow_joint": 0.06954745261368617,
+        "right_wrist_roll_joint": -1.9555728635703406e-06,
+        "right_wrist_pitch_joint": 0.0011878279455621622,
+        "right_wrist_yaw_joint": 0.03431070870775288
+      },
+      "new_hand_contribution_nm": {
+        "right_shoulder_pitch_joint": 0.005932760185061059,
+        "right_shoulder_roll_joint": -0.014346787672352063,
+        "right_shoulder_yaw_joint": 1.1675040510531842e-06,
+        "right_elbow_joint": 0.07911469604417687,
+        "right_wrist_roll_joint": -3.251991053709454e-06,
+        "right_wrist_pitch_joint": 0.03283156313307847,
+        "right_wrist_yaw_joint": 0.023345259320037046
+      },
+      "new_minus_old_nm": {
+        "right_shoulder_pitch_joint": 0.04264091084102545,
+        "right_shoulder_roll_joint": 0.0070131988237444876,
+        "right_shoulder_yaw_joint": 2.2906931503100614e-06,
+        "right_elbow_joint": 0.009567243430490702,
+        "right_wrist_roll_joint": -1.2964181901391134e-06,
+        "right_wrist_pitch_joint": 0.03164373518751631,
+        "right_wrist_yaw_joint": -0.010965449387715834
+      }
+    },
+    {
+      "side": "right",
+      "pose": "shoulder_raised",
+      "joint_positions_rad": {
+        "right_shoulder_pitch_joint": -1.5707963267948966,
+        "right_shoulder_roll_joint": 0,
+        "right_shoulder_yaw_joint": 0,
+        "right_elbow_joint": 0.7853981633974483,
+        "right_wrist_roll_joint": 0,
+        "right_wrist_pitch_joint": 0,
+        "right_wrist_yaw_joint": 0
+      },
+      "old_total_gravity_nm": {
+        "right_shoulder_pitch_joint": -7.7050456568070365,
+        "right_shoulder_roll_joint": -2.062711737251145,
+        "right_shoulder_yaw_joint": -0.711181725709333,
+        "right_elbow_joint": -2.6257156061585785,
+        "right_wrist_roll_joint": 0.026870156563383252,
+        "right_wrist_pitch_joint": -0.8975851249399328,
+        "right_wrist_yaw_joint": -0.22187442155228126
+      },
+      "new_total_gravity_nm": {
+        "right_shoulder_pitch_joint": -6.8995266631207945,
+        "right_shoulder_roll_joint": -1.8401144345374707,
+        "right_shoulder_yaw_joint": -0.5771363497001292,
+        "right_elbow_joint": -2.175822248049771,
+        "right_wrist_roll_joint": 0.010427657657864839,
+        "right_wrist_pitch_joint": -0.684787387421528,
+        "right_wrist_yaw_joint": -0.1578514063169872
+      },
+      "old_hand_contribution_nm": {
+        "right_shoulder_pitch_joint": -2.6053875661727535,
+        "right_shoulder_roll_joint": -0.7211348395501096,
+        "right_shoulder_yaw_joint": -0.41014406502472867,
+        "right_elbow_joint": -1.507261460102187,
+        "right_wrist_roll_joint": 0.024899096814080205,
+        "right_wrist_pitch_joint": -0.7730973631795909,
+        "right_wrist_yaw_joint": -0.21729505956023346
+      },
+      "new_hand_contribution_nm": {
+        "right_shoulder_pitch_joint": -1.7998685724865116,
+        "right_shoulder_roll_joint": -0.4985375368364351,
+        "right_shoulder_yaw_joint": -0.2760986890155248,
+        "right_elbow_joint": -1.0573681019933796,
+        "right_wrist_roll_joint": 0.008456597908561791,
+        "right_wrist_pitch_joint": -0.5602996256611861,
+        "right_wrist_yaw_joint": -0.15327204432493938
+      },
+      "new_minus_old_nm": {
+        "right_shoulder_pitch_joint": 0.8055189936862419,
+        "right_shoulder_roll_joint": 0.2225973027136745,
+        "right_shoulder_yaw_joint": 0.13404537600920385,
+        "right_elbow_joint": 0.4498933581088074,
+        "right_wrist_roll_joint": -0.016442498905518414,
+        "right_wrist_pitch_joint": 0.2127977375184048,
+        "right_wrist_yaw_joint": 0.06402301523529408
+      }
+    },
+    {
+      "side": "right",
+      "pose": "oblique",
+      "joint_positions_rad": {
+        "right_shoulder_pitch_joint": -0.6,
+        "right_shoulder_roll_joint": 0.4,
+        "right_shoulder_yaw_joint": 0.3,
+        "right_elbow_joint": 1.0,
+        "right_wrist_roll_joint": 0.2,
+        "right_wrist_pitch_joint": -0.3,
+        "right_wrist_yaw_joint": 0.2
+      },
+      "old_total_gravity_nm": {
+        "right_shoulder_pitch_joint": -5.17792236032733,
+        "right_shoulder_roll_joint": 2.6829614165809996,
+        "right_shoulder_yaw_joint": 0.2077819430978312,
+        "right_elbow_joint": -3.1807643058681823,
+        "right_wrist_roll_joint": 0.06605430403137252,
+        "right_wrist_pitch_joint": -1.141183210757264,
+        "right_wrist_yaw_joint": 0.22742175730166198
+      },
+      "new_total_gravity_nm": {
+        "right_shoulder_pitch_joint": -4.520565351422379,
+        "right_shoulder_roll_joint": 2.331661062231417,
+        "right_shoulder_yaw_joint": 0.17291517754019164,
+        "right_elbow_joint": -2.5912246948081847,
+        "right_wrist_roll_joint": 0.054072830257054595,
+        "right_wrist_pitch_joint": -0.8429485170621714,
+        "right_wrist_yaw_joint": 0.16263661012820213
+      },
+      "old_hand_contribution_nm": {
+        "right_shoulder_pitch_joint": -2.0646300841766188,
+        "right_shoulder_roll_joint": 1.1415762904361546,
+        "right_shoulder_yaw_joint": 0.08976687694993218,
+        "right_elbow_joint": -1.8912018682350646,
+        "right_wrist_roll_joint": 0.07184784565562344,
+        "right_wrist_pitch_joint": -0.9838098088874047,
+        "right_wrist_yaw_joint": 0.221940666975474
+      },
+      "new_hand_contribution_nm": {
+        "right_shoulder_pitch_joint": -1.4072730752716671,
+        "right_shoulder_roll_joint": 0.7902759360865719,
+        "right_shoulder_yaw_joint": 0.054900111392292616,
+        "right_elbow_joint": -1.3016622571750671,
+        "right_wrist_roll_joint": 0.0598663718813055,
+        "right_wrist_pitch_joint": -0.6855751151923122,
+        "right_wrist_yaw_joint": 0.15715551980201414
+      },
+      "new_minus_old_nm": {
+        "right_shoulder_pitch_joint": 0.6573570089049516,
+        "right_shoulder_roll_joint": -0.35130035434958273,
+        "right_shoulder_yaw_joint": -0.03486676555763957,
+        "right_elbow_joint": 0.5895396110599975,
+        "right_wrist_roll_joint": -0.011981473774317929,
+        "right_wrist_pitch_joint": 0.2982346936950925,
+        "right_wrist_yaw_joint": -0.06478514717345984
+      }
+    }
+  ],
+  "max_abs_new_minus_old_nm": 0.84836614581197,
+  "per_hand_com_shift_10mm_torque_bound_nm": 0.0462480633335,
+  "bound_scope": "Per revolute joint, one hand: m*g*|delta_COM|. Does not bound unknown coordinate registration or convert torque to position error."
+}

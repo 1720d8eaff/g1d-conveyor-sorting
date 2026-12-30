@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "model_id": "g1d_rh56h1_left7_mount_clocking_20261019_candidate_v2",
+  "urdf_path": "models/g1_move.urdf",
+  "collision_geometry_path": "models/collision_geometry.json",
+  "station_path": "config/station.json",
+  "base_link": "torso_link",
+  "tool_link": "left_grasp_tcp",
+  "joint_names": [
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint"
+  ],
+  "joint_limits": {
+    "left_shoulder_pitch_joint": [
+      -3.0892,
+      2.6704
+    ],
+    "left_shoulder_roll_joint": [
+      -1.5882,
+      2.2515
+    ],
+    "left_shoulder_yaw_joint": [
+      -2.618,
+      2.618
+    ],
+    "left_elbow_joint": [
+      -1.0472,
+      2.0944
+    ],
+    "left_wrist_roll_joint": [
+      -1.972222054,
+      1.972222054
+    ],
+    "left_wrist_pitch_joint": [
+      -1.614429558,
+      1.614429558
+    ],
+    "left_wrist_yaw_joint": [
+      -1.614429558,
+      1.614429558
+    ]
+  },
+  "velocity_limits": {
+    "left_shoulder_pitch_joint": 0.25,
+    "left_shoulder_roll_joint": 0.25,
+    "left_shoulder_yaw_joint": 0.25,
+    "left_elbow_joint": 0.25,
+    "left_wrist_roll_joint": 0.25,
+    "left_wrist_pitch_joint": 0.25,
+    "left_wrist_yaw_joint": 0.25
+  },
+  "urdf_velocity_limits": {
+    "left_shoulder_pitch_joint": 37.0,
+    "left_shoulder_roll_joint": 37.0,
+    "left_shoulder_yaw_joint": 37.0,
+    "left_elbow_joint": 37.0,
+    "left_wrist_roll_joint": 37.0,
+    "left_wrist_pitch_joint": 22.0,
+    "left_wrist_yaw_joint": 22.0
+  },
+  "planning_acceleration_limit": 0.5,
+  "planning_jerk_limit": 2.0,
+  "default_joint_position": [
+    -0.45,
+    0.8,
+    0.0,
+    0.8,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fixed_joint_defaults": {
+    "Left_Wheel_Joint": 0.0,
+    "Right_Wheel_Joint": 0.0,
+    "LZ_mt_Joint": 0.075,
+    "LZ_it_Joint": 0.075
+  },
+  "observed_fixed_joint_names": [
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint",
+    "Yaw_Joint",
+    "torso_Joint"
+  ],
+  "measured_required_joints": [
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint",
+    "Yaw_Joint",
+    "torso_Joint"
+  ],
+  "model_verified": false,
+  "tcp_verified": false,
+  "station_verified": false,
+  "collision_verified": false,
+  "tcp": {
+    "parent": "left_hand_palm_link",
+    "xyz_m": [
+      0.142,
+      -0.066,
+      0.026
+    ],
+    "rpy_rad": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "status": "inherited_unverified"
+  },
+  "hand_geometry": "fixed supplied RH56H1 CAD posture plus 15 mm padding; onsite finger-posture envelope confirmation required",
+  "dynamics": {
+    "candidate_path": "models/inertial_candidate.urdf",
+    "model_verified": false,
+    "gravity_frame_verified": false,
+    "load_dynamics": false,
+    "torque_compensation_enabled": false
+  },
+  "limits_note": "URDF position bounds preserved. 0.25 rad/s velocity, 0.5 rad/s^2 acceleration and 2 rad/s^3 jerk are conservative planning caps, not measured actuator guarantees.",
+  "geometry_revision": "rh56h1_mount_clocking_20261019"
+}

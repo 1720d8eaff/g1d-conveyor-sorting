@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+unset PYTHONPATH PYTHONHOME CYCLONEDDS_URI
+export PYTHONNOUSERSITE=1 ROS_DOMAIN_ID=91 ROS_LOCALHOST_ONLY=1 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+set +u
+source /opt/ros/humble/setup.bash
+source /home/user/g1_ws/install/setup.bash
+set -u
+case "${1:-}" in
+ start) exec /opt/ros/humble/bin/ros2 launch "$root/tools/offline/graspnet.launch.py" ;;
+ anygrasp-plan) shift; exec /usr/bin/python3 "$root/tools/offline/anygrasp_plan.py" "$@" ;;
+ full-plan) shift; exec /usr/bin/python3 "$root/tools/offline/full_plan.py" "$@" ;;
+ replay) shift; exec /usr/bin/python3 "$root/tools/offline/replay.py" "$@" ;;
+ rviz) exec /opt/ros/humble/lib/rviz2/rviz2 -d "$root/config/offline_graspnet.rviz" --ros-args -r __ns:=/offline_graspnet -r /tf:=/offline_graspnet/tf -r /tf_static:=/offline_graspnet/tf_static ;;
+ *) echo 'Usage: g1d-offline-moveit {start|anygrasp-plan|full-plan|replay|rviz}' >&2; exit 2 ;;
+esac

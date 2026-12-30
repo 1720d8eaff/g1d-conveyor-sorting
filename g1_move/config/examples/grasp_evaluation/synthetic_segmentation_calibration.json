@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "T_torso_camera": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.5
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.65
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_status": "inferred",
+  "camera_serial": null,
+  "T_grasp_tcp": null,
+  "tcp_status": "missing",
+  "tcp_source_frame": "graspnet_parallel_jaw",
+  "hand": "left_RH56H1",
+  "allow_inferred_preview": false,
+  "execution_allowed": false,
+  "provenance": "artificial_tabletop_frame_for_segmentation_only_not_robot_calibration"
+}

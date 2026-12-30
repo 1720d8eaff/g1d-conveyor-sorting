@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "catalog_id": "registered-four-objects-unmeasured-v1",
+  "objects": [
+    {
+      "id": "object_01",
+      "label": "现有方块（尺寸、质量待测）",
+      "verified": false,
+      "geometry_measured": false,
+      "reference_point_id": null,
+      "reference_point_m": null,
+      "symmetry": null,
+      "payload_id": null
+    },
+    {
+      "id": "object_02",
+      "label": "日常物品 2（待选、待测）",
+      "verified": false,
+      "geometry_measured": false,
+      "reference_point_id": null,
+      "reference_point_m": null,
+      "symmetry": null,
+      "payload_id": null
+    },
+    {
+      "id": "object_03",
+      "label": "日常物品 3（待选、待测）",
+      "verified": false,
+      "geometry_measured": false,
+      "reference_point_id": null,
+      "reference_point_m": null,
+      "symmetry": null,
+      "payload_id": null
+    },
+    {
+      "id": "object_04",
+      "label": "日常物品 4（待选、待测）",
+      "verified": false,
+      "geometry_measured": false,
+      "reference_point_id": null,
+      "reference_point_m": null,
+      "symmetry": null,
+      "payload_id": null
+    }
+  ],
+  "regions": [
+    {
+      "id": "region_1",
+      "label": "待测放置区域 1",
+      "frame_id": null,
+      "target_pose": null,
+      "verified": false,
+      "table_frame_quaternion_xyzw": null
+    },
+    {
+      "id": "region_2",
+      "label": "待测放置区域 2",
+      "frame_id": null,
+      "target_pose": null,
+      "verified": false,
+      "table_frame_quaternion_xyzw": null
+    },
+    {
+      "id": "region_3",
+      "label": "待测放置区域 3",
+      "frame_id": null,
+      "target_pose": null,
+      "verified": false,
+      "table_frame_quaternion_xyzw": null
+    }
+  ],
+  "payloads": {
+    "empty": null
+  },
+  "stations": {
+    "default": {
+      "station_config": "config/station.json",
+      "scene_config": "config/scene.json",
+      "verified": false
+    }
+  },
+  "note": "Registration placeholders only. No physical dimensions, mass, inertia, safe load range, symmetry or object reference point have been invented.",
+  "waist_postures": [
+    {
+      "id": "waist_pose_1",
+      "label": "待测腰姿态 1",
+      "verified": false,
+      "joint_positions": null
+    },
+    {
+      "id": "waist_pose_2",
+      "label": "待测腰姿态 2",
+      "verified": false,
+      "joint_positions": null
+    }
+  ],
+  "lift_status": "pending_native_interface"
+}

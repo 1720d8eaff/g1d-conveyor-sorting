@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "source_urdf": "/home/user/G1D_Grasp_Project/laptop/ros_packages/g1_d_description/g1_d_ros.urdf",
+  "mesh_source": "/home/user/g1_ws/install/g1_d_description/share/g1_d_description/meshes",
+  "copied_mesh_files": [
+    "AGV_link.STL",
+    "Left_Wheel_Link.STL",
+    "RIght_Wheel_Link.STL",
+    "LZ_ot_Link.STL",
+    "LZ_mt_Link.STL",
+    "LZ_it_Link.STL",
+    "Pitching_Link.STL",
+    "Yaw_Link.STL",
+    "torso_link.STL",
+    "logo_link.STL",
+    "head_link.STL",
+    "left_shoulder_pitch_link.STL",
+    "left_shoulder_roll_link.STL",
+    "left_shoulder_yaw_link.STL",
+    "left_elbow_link.STL",
+    "left_wrist_roll_link.STL",
+    "left_wrist_pitch_link.STL",
+    "left_wrist_yaw_link.STL",
+    "right_shoulder_pitch_link.STL",
+    "right_shoulder_roll_link.STL",
+    "right_shoulder_yaw_link.STL",
+    "right_elbow_link.STL",
+    "right_wrist_roll_link.STL",
+    "right_wrist_pitch_link.STL",
+    "right_wrist_yaw_link.STL",
+    "rh56h1_left.stl",
+    "rh56h1_right.stl"
+  ],
+  "hands": {
+    "left": {
+      "stl_source": "/home/user/Documents/MuJoCo/models/rh56h1_left.stl",
+      "visual_mount": {
+        "xyz": [
+          0.1448284,
+          -0.15758427,
+          0.053338619999999996
+        ],
+        "rotation": [
+          [
+            6.123233995736766e-17,
+            -6.123233995736766e-17,
+            -1.0
+          ],
+          [
+            6.123233995736766e-17,
+            -1.0,
+            6.123233995736766e-17
+          ],
+          [
+            -1.0,
+            -6.123233995736766e-17,
+            -6.123233995736766e-17
+          ]
+        ],
+        "rpy": [
+          -2.356194490192345,
+          1.5707963267948966,
+          0.7853981633974483
+        ]
+      },
+      "envelope_center_in_wrist_m": [
+        0.130764004095459,
+        -0.028228740214843742,
+        0.014261749558563238
+      ],
+      "envelope_size_m": [
+        0.2085280075073242,
+        0.1348022155761719,
+        0.13407895565032957
+      ],
+      "padding_per_side_m": 0.015,
+      "scope": "Supplied fixed CAD posture plus 15 mm padding; not certified to cover arbitrary finger articulation.",
+      "verified": false,
+      "visual_mount_before_clocking": {
+        "xyz": [
+          0.1448284,
+          -0.05033862,
+          -0.16058427
+        ],
+        "rotation": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0,
+          1.5707963267948966
+        ]
+      },
+      "mount_orientation_status": "user_confirmed_visual_clocking; not external metrology calibration"
+    },
+    "right": {
+      "stl_source": "/home/user/Documents/MuJoCo/models/rh56h1_right.stl",
+      "visual_mount": {
+        "xyz": [
+          0.1448283988661,
+          0.05758426996810002,
+          0.0533386224298
+        ],
+        "rotation": [
+          [
+            6.123233995736766e-17,
+            6.123233995736766e-17,
+            -1.0
+          ],
+          [
+            -6.123233995736766e-17,
+            -1.0,
+            -6.123233995736766e-17
+          ],
+          [
+            -1.0,
+            6.123233995736766e-17,
+            -6.123233995736766e-17
+          ]
+        ],
+        "rpy": [
+          2.356194490192345,
+          1.5707963267948966,
+          -0.7853981633974483
+        ]
+      },
+      "envelope_center_in_wrist_m": [
+        0.130764002961559,
+        0.028228736368246504,
+        0.014261751988363235
+      ],
+      "envelope_size_m": [
+        0.20852800750732425,
+        0.1348022232055664,
+        0.13407895565032957
+      ],
+      "padding_per_side_m": 0.015,
+      "scope": "Supplied fixed CAD posture plus 15 mm padding; not certified to cover arbitrary finger articulation.",
+      "verified": false,
+      "visual_mount_before_clocking": {
+        "xyz": [
+          0.1448283988661,
+          0.05033862242980001,
+          -0.06058426996810002
+        ],
+        "rotation": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "rpy": [
+          1.5707963267948966,
+          0,
+          -1.5707963267948966
+        ]
+      },
+      "mount_orientation_status": "user_confirmed_visual_clocking; not external metrology calibration"
+    }
+  },
+  "licenses": {
+    "unitree_upstream": "Local evidence identifies BSD-3-Clause; preserved LICENSE.unitree_ros.",
+    "local_ros_wrapper": "Local package.xml declares Apache-2.0, copied as source_package.xml.",
+    "rh56h1_cad": "User-provided STEP-derived STL; redistribution permission not established. Local use only pending rights review."
+  },
+  "changes": [
+    "Removed legacy three-finger links/visuals; kept palm/TCP frames unchanged.",
+    "Added both RH56H1 CAD visuals and padded AABB collision envelopes.",
+    "Restored collision meshes for LZ_mt_Link and LZ_it_Link.",
+    "Retained full robot link geometry; no torso/right-arm collision omission.",
+    "Mass candidate separate; not used by planner or torque control.",
+    "Applied user-confirmed wrist-disk clocking to hand visual, full-mesh envelope, palm/TCP chain and separate inertial mount; verification flags remain false."
+  ],
+  "collision_links": 27,
+  "collision_spheres": 891,
+  "model_verified": false,
+  "tcp_verified": false,
+  "station_verified": false,
+  "hand_mount_correction": {
+    "revision": "rh56h1_mount_clocking_20261019",
+    "configuration": {
+      "schema_version": 1,
+      "revision": "rh56h1_mount_clocking_20261019",
+      "basis": "User confirmed the second (thumbs-forward) comparison on 2026-10-19: hand installation differs by 90 degrees; arm and wrist joint mapping unchanged.",
+      "orientation_confirmed_by_user": true,
+      "physical_calibration_verified": false,
+      "scope": "Fixed attachment correction relative to original supplied CAD mounts, about the flange center in each wrist_yaw_link. No encoder offsets; no motion command.",
+      "sides": {
+        "left": {
+          "parent": "left_wrist_yaw_link",
+          "axis": "x",
+          "angle_deg": -90,
+          "pivot_m": [
+            0.0415,
+            0.003,
+            0
+          ]
+        },
+        "right": {
+          "parent": "right_wrist_yaw_link",
+          "axis": "x",
+          "angle_deg": 90,
+          "pivot_m": [
+            0.0415,
+            -0.003,
+            0
+          ]
+        }
+      },
+      "limitations": [
+        "Visual installation direction confirmed; precise attachment translation, mass properties and TCP remain uncalibrated.",
+        "Fixed supplied finger posture does not reproduce the curled fingers in the photograph."
+      ]
+    },
+    "basis": "User confirmed thumbs-forward visual candidate: left -90 deg, right +90 deg around wrist +X at mating disk.",
+    "verified": false,
+    "scope": "fixed installation correction only; joint readings/zero offsets and mass/inertia numbers unchanged"
+  }
+}

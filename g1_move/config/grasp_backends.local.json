@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "execution_allowed": false,
+  "backends": {
+    "graspnet": {
+      "python": "/home/user/.local/share/g1d-graspnet/venv310/bin/python",
+      "repo": "/home/user/.local/share/g1d-graspnet/graspnet-baseline",
+      "checkpoint": "/home/user/.local/share/g1d-graspnet/checkpoint-rs.tar",
+      "num_points": 20000
+    },
+    "graspgenx": {
+      "python": "/home/user/.local/share/g1d-graspgenx/venv310/bin/python",
+      "repo": "/home/user/.local/share/g1d-graspgenx/GraspGenX",
+      "checkpoint_dir": "/home/user/.local/share/g1d-graspgenx/checkpoints",
+      "gripper_assets_root": "/home/user/.local/share/g1d-graspgenx/gripper_descriptions",
+      "gripper_name": "inspire_hand",
+      "max_input_points": 3500
+    }
+  }
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/python3 -E
+"""Select the restored runtime's configured AnyGrasp environment."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent / "runtime" / "tools"))
+from anygrasp_runtime import main
+raise SystemExit(main())

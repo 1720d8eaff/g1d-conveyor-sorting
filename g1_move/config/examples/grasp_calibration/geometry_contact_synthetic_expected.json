@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "kind": "hand_geometry_review",
+  "frame": "torso_link",
+  "hand": "left_RH56H1",
+  "units": "metres",
+  "hand_frame": "left_rh56h1_raw_cad",
+  "target_id": "synthetic_object",
+  "geometry_source": {
+    "kind": "existing_static_STL",
+    "mesh_path": "/home/user/Documents/MuJoCo/models/rh56h1_left.stl",
+    "triangle_count": 185555,
+    "mesh_file_size_bytes": 9277834,
+    "native_units": "millimetres",
+    "scale_to_metres": 0.001,
+    "mesh_bounds_m": {
+      "min_m": [
+        -0.012962607383728028,
+        -0.1817566375732422,
+        -0.0751996078491211
+      ],
+      "max_m": [
+        0.09111634826660156,
+        -0.07695442199707031,
+        0.10332839965820313
+      ]
+    },
+    "source_scene": "/home/user/Documents/MuJoCo/models/g1d/scene_both_hands.xml",
+    "source_scene_role": "visual_only_not_physical_calibration",
+    "construction": "Clip source triangles at raw CAD z=0; bound each clipped half. Palm/upper thumb pooled conservatively.",
+    "extraction_date": "2026-10-22"
+  },
+  "provenance": "synthetic_scene_fixture",
+  "geometry_verified": false,
+  "articulation_complete": false,
+  "execution_allowed": false,
+  "collision_free_for_proxy": true,
+  "collision_count": 0,
+  "collisions": [],
+  "allowed_contacts": [
+    {
+      "check": "pose",
+      "pose_ids": [
+        "grasp"
+      ],
+      "component_id": "distal_fingers_envelope",
+      "component_kind": "finger",
+      "obstacle_id": "synthetic_object",
+      "obstacle_role": "target",
+      "obstacle_kind": "points",
+      "reason": "explicit_target_contact",
+      "point_count": 1,
+      "sample_points_scene": [
+        [
+          0.05,
+          -0.167,
+          -0.04
+        ]
+      ]
+    },
+    {
+      "check": "swept",
+      "pose_ids": [
+        "pregrasp",
+        "grasp"
+      ],
+      "component_id": "distal_fingers_envelope",
+      "component_kind": "finger",
+      "obstacle_id": "synthetic_object",
+      "obstacle_role": "target",
+      "obstacle_kind": "points",
+      "reason": "explicit_target_contact",
+      "point_count": 1,
+      "sample_points_scene": [
+        [
+          0.05,
+          -0.167,
+          -0.04
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check": "pose",
+      "pose_ids": [
+        "pregrasp"
+      ],
+      "component_id": "palm_and_thumb_envelope",
+      "bounds_scene_m": {
+        "min_m": [
+          -0.01596260738372803,
+          -0.1847566375732422,
+          0.047
+        ],
+        "max_m": [
+          0.09411634826660156,
+          -0.07395442199707031,
+          0.15632839965820314
+        ]
+      }
+    },
+    {
+      "check": "pose",
+      "pose_ids": [
+        "grasp"
+      ],
+      "component_id": "palm_and_thumb_envelope",
+      "bounds_scene_m": {
+        "min_m": [
+          -0.01596260738372803,
+          -0.1847566375732422,
+          -0.003000000000000001
+        ],
+        "max_m": [
+          0.09411634826660156,
+          -0.07395442199707031,
+          0.10632839965820313
+        ]
+      }
+    },
+    {
+      "check": "swept",
+      "pose_ids": [
+        "pregrasp",
+        "grasp"
+      ],
+      "component_id": "palm_and_thumb_envelope",
+      "bounds_scene_m": {
+        "min_m": [
+          -0.01596260738372803,
+          -0.1847566375732422,
+          -0.003000000000000001
+        ],
+        "max_m": [
+          0.09411634826660156,
+          -0.07395442199707031,
+          0.15632839965820314
+        ]
+      }
+    },
+    {
+      "check": "pose",
+      "pose_ids": [
+        "pregrasp"
+      ],
+      "component_id": "distal_fingers_envelope",
+      "bounds_scene_m": {
+        "min_m": [
+          0.013868356704711916,
+          -0.18189055091926526,
+          -0.028199607849121094
+        ],
+        "max_m": [
+          0.09337380981445313,
+          -0.15261695861816407,
+          0.053000000000000005
+        ]
+      }
+    },
+    {
+      "check": "pose",
+      "pose_ids": [
+        "grasp"
+      ],
+      "component_id": "distal_fingers_envelope",
+      "bounds_scene_m": {
+        "min_m": [
+          0.013868356704711916,
+          -0.18189055091926526,
+          -0.0781996078491211
+        ],
+        "max_m": [
+          0.09337380981445313,
+          -0.15261695861816407,
+          0.003000000000000001
+        ]
+      }
+    },
+    {
+      "check": "swept",
+      "pose_ids": [
+        "pregrasp",
+        "grasp"
+      ],
+      "component_id": "distal_fingers_envelope",
+      "bounds_scene_m": {
+        "min_m": [
+          0.013868356704711916,
+          -0.18189055091926526,
+          -0.0781996078491211
+        ],
+        "max_m": [
+          0.09337380981445313,
+          -0.15261695861816407,
+          0.053000000000000005
+        ]
+      }
+    }
+  ],
+  "pose_count": 2,
+  "segment_count": 1,
+  "padding_m": 0.003,
+  "sweep_model": "linear_declared_origin_translation_and_shortest_SO3_rotation_conservative_AABB",
+  "interpolation_origin": "hand",
+  "scene_obstacle_count": 2,
+  "blockers": [
+    "offline_only",
+    "geometry_unverified",
+    "static_source_posture_only",
+    "articulation_incomplete",
+    "tcp_mesh_registration_unverified",
+    "scene_coverage_unverified"
+  ]
+}

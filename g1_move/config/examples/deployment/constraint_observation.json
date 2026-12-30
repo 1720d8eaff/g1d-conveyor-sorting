@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "kind": "constraint_observation_example",
+  "provenance": "synthetic",
+  "execution_allowed": false,
+  "description": "教学示例：63毫秒的合成更新间隔触发50毫秒阈值；不是新的硬件实验。",
+  "diagnosis": {
+    "title": "合成示例：更新间隔超过阈值",
+    "constraints": [{"name": "更新间隔", "actual": 0.063, "limit": 0.05, "unit": "s", "relation": "<=", "delta": 0.013, "source": "synthetic tutorial example", "assessment": "触发阈值不代表已经证实阈值过严"}]
+  }
+}

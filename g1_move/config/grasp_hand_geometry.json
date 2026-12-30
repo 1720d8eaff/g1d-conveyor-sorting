@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "hand": "left_RH56H1",
+  "frame": "left_rh56h1_raw_cad",
+  "units": "metres",
+  "verified": false,
+  "articulation_complete": false,
+  "execution_allowed": false,
+  "source": {
+    "kind": "existing_static_STL",
+    "mesh_path": "/home/user/Documents/MuJoCo/models/rh56h1_left.stl",
+    "triangle_count": 185555,
+    "mesh_file_size_bytes": 9277834,
+    "native_units": "millimetres",
+    "scale_to_metres": 0.001,
+    "mesh_bounds_m": {
+      "min_m": [
+        -0.012962607383728028,
+        -0.1817566375732422,
+        -0.0751996078491211
+      ],
+      "max_m": [
+        0.09111634826660156,
+        -0.07695442199707031,
+        0.10332839965820313
+      ]
+    },
+    "source_scene": "/home/user/Documents/MuJoCo/models/g1d/scene_both_hands.xml",
+    "source_scene_role": "visual_only_not_physical_calibration",
+    "construction": "Clip source triangles at raw CAD z=0; bound each clipped half. Palm/upper thumb pooled conservatively.",
+    "extraction_date": "2026-10-22"
+  },
+  "components": [
+    {
+      "id": "palm_and_thumb_envelope",
+      "kind": "palm_thumb",
+      "min_m": [
+        -0.012962607383728028,
+        -0.1817566375732422,
+        -8.673617379884035e-19
+      ],
+      "max_m": [
+        0.09111634826660156,
+        -0.07695442199707031,
+        0.10332839965820313
+      ]
+    },
+    {
+      "id": "distal_fingers_envelope",
+      "kind": "finger",
+      "min_m": [
+        0.016868356704711915,
+        -0.17889055091926526,
+        -0.0751996078491211
+      ],
+      "max_m": [
+        0.09037380981445313,
+        -0.15561695861816408,
+        8.673617379884035e-19
+      ]
+    }
+  ],
+  "limitations": [
+    "One source CAD posture; no actuator-to-joint relation or moving-finger sweep.",
+    "Raw left CAD frame differs from shared load-report frame; supply explicit T_tcp_hand.",
+    "Distal region is a conservative long-finger aggregate, not individually calibrated fingertips.",
+    "Palm and upper thumb are pooled and never target-contact exempt.",
+    "Bounds enclose the tessellated STL; CAD tessellation error and physical part variation are unmeasured."
+  ]
+}

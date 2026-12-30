@@ -1,0 +1,61 @@
+{
+  "schema": "g1d_rh56h1_load_model/v1",
+  "purpose": "Offline static-load model preparation; source-verified G1-D with RH56H1 parameters still incomplete",
+  "source": {
+    "local_path": "../data/gravity_model/official_sources/g1_d.urdf",
+    "repository": "unitreerobotics/unitree_ros",
+    "commit": "5994d4faef0a9cadd3287f8de0199a67eeb2a259",
+    "url": "https://github.com/unitreerobotics/unitree_ros/blob/5994d4faef0a9cadd3287f8de0199a67eeb2a259/robots/g1_d_description/g1_d.urdf",
+    "sha256": "46527573a7140c7129c3587ba5591f269974deb893a0b095ebca500028b8bf40",
+    "license": "BSD-3-Clause"
+  },
+  "direct_mount": true,
+  "additional_mount_mass_kg": 0.0,
+  "mount_basis": "User stated on 2026-10-13 that the hand connects directly to the arm with no additional connecting component. This does not establish the coordinate transform.",
+  "hand_mass_source": "https://en.inspire-robots.com/product/rh56h1/",
+  "hand_mass_status": "manufacturer nominal specification, not individually weighed",
+  "hand_model_representation": "equivalent rigid payload at a documented fixed finger posture; not a finger dynamics model",
+  "hands": {
+    "left": {
+      "family": "RH56H1",
+      "exact_variant": null,
+      "mass_kg": 0.47,
+      "mass_tolerance_kg": 0.01,
+      "com_in_hand_base_m": null,
+      "inertia_at_com_kg_m2": null,
+      "wrist_to_hand": null,
+      "hand_base_frame_definition": null,
+      "finger_posture": null,
+      "mass_properties_source": null,
+      "mount_transform_source": null
+    },
+    "right": {
+      "family": "RH56H1",
+      "exact_variant": null,
+      "mass_kg": 0.47,
+      "mass_tolerance_kg": 0.01,
+      "com_in_hand_base_m": null,
+      "inertia_at_com_kg_m2": null,
+      "wrist_to_hand": null,
+      "hand_base_frame_definition": null,
+      "finger_posture": null,
+      "mass_properties_source": null,
+      "mount_transform_source": null
+    }
+  },
+  "inertia_components": [
+    "ixx",
+    "ixy",
+    "ixz",
+    "iyy",
+    "iyz",
+    "izz"
+  ],
+  "inertia_frame": "about the COM, expressed in the hand-base axes",
+  "wrist_to_hand_convention": "T_wrist_hand: p_wrist = Rz(yaw) Ry(pitch) Rx(roll) p_hand + xyz; translation in meters, angles in radians",
+  "grasped_object_mass_kg": null,
+  "scope": "unloaded hands; future grasped objects and finger posture changes require a separate load declaration",
+  "model_verified": false,
+  "gravity_frame_verified": false,
+  "execution_allowed": false
+}

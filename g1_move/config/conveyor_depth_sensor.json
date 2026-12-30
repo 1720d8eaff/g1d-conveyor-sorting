@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "calibrated": false,
+  "description": "Image-only engineering stress model; not an identified D435 sensor model.",
+  "references": [
+    "https://dev.realsenseai.com/docs/tuning-depth-cameras-for-best-performance/",
+    "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/transfer-policies-from-simulation-to-reality/03-bridging-the-gap-simulation-enhancement/02-depth-camera-randomization.html"
+  ],
+  "measured_evidence": {
+    "source": "runs/vision_only_20261023_101557/live_recordings/20261023T084345_fda02b2e",
+    "frames": 150,
+    "scope": "Stationary scene, aligned depth 640x480; no independent pose truth or labelled reflection intervals.",
+    "depth_scale_m_per_unit": 0.0010000000474974513,
+    "centroid_repeatability_sigma_xyz_mm": [0.9485972034102111, 0.7376324762524846, 1.1868787612536427],
+    "centroid_repeatability_p95_radius_mm": 2.954302659021821,
+    "workspace_rectangle_xyxy": [200, 145, 440, 280],
+    "workspace_rectangle_zero_depth_fraction_median": 0.21814814814814815,
+    "target_evaluation_rectangle_xyxy": [275, 150, 355, 240],
+    "target_evaluation_rectangle_zero_depth_fraction_median": 0.04659722222222222,
+    "limitations": [
+      "Centroid repeatability is not per-pixel depth noise or absolute accuracy.",
+      "Rectangle zero-depth rates include background and are not object-mask dropout rates.",
+      "No measured 1-2 second reflective dropout distribution is available.",
+      "The numeric profile parameters below are engineering assumptions, not fitted to these statistics."
+    ]
+  },
+  "profiles": {
+    "ideal": {
+      "noise_std_at_1m_m": 0.0,
+      "quantization_m": 0.0,
+      "random_hole_probability": 0.0,
+      "edge_hole_probability": 0.0,
+      "edge_threshold_m": 0.02,
+      "reflection_enabled": false
+    },
+    "stereo_mild": {
+      "noise_std_at_1m_m": 0.001,
+      "quantization_m": 0.001,
+      "random_hole_probability": 0.005,
+      "edge_hole_probability": 0.15,
+      "edge_threshold_m": 0.02,
+      "reflection_enabled": false
+    },
+    "reflection_stress": {
+      "noise_std_at_1m_m": 0.001,
+      "quantization_m": 0.001,
+      "random_hole_probability": 0.005,
+      "edge_hole_probability": 0.15,
+      "edge_threshold_m": 0.02,
+      "reflection_enabled": true,
+      "burst_period_s": 6.0,
+      "burst_start_offset_range_s": [1.0, 3.0],
+      "burst_duration_range_s": [1.0, 2.0],
+      "patch_width_fraction_range": [0.15, 0.40],
+      "patch_height_fraction_range": [0.15, 0.40],
+      "patch_hole_probability": 0.85,
+      "patch_outlier_probability": 0.10,
+      "outlier_magnitude_range_m": [0.04, 0.15]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+GraspGenX sample-data attribution
+
+Source: github.com/NVlabs/GraspGenX.git
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+License: Apache License 2.0; see LICENSE.GraspGenX.
+
+The three public_*.npz files are derived from the official assets/sample_data/object_pc JSON examples.
+Local changes: translation-only placement in a synthetic camera frame and conversion to NPZ; scale remains 1.0.
+Exact source filenames, translations and limitations are recorded per case in manifest.json.
+Upstream grasp poses/confidences were not retained. These are evaluation samples, not physical grasp evidence.

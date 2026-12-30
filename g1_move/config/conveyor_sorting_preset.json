@@ -1,0 +1,22 @@
+{
+  "grasp_backend": "anygrasp",
+  "cube_color": "yellow",
+  "spawn_mode": "random_left",
+  "sensor_profile": "stereo_mild",
+  "shoulder_gap_m": 0.25,
+  "column_raise_m": 0.15,
+  "belt_speed_m_s": 0.04,
+  "direction": 1,
+  "observation_side": "left",
+  "arrival_delay_s": 12.0,
+  "automatic_spawn": true,
+  "occlusion_prediction_max_s": 20.0,
+  "lane_offset_m": 0,
+  "mode": "coordinated",
+  "profile": "geometric",
+  "phase": "follow",
+  "motion_speed_scale": 3,
+  "waist_speed_scale": 2,
+  "grasp_tcp_height_m": 0.08,
+  "belt_height_offset_m": 0.085
+}

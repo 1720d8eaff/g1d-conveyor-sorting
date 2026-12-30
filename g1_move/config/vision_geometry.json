@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "matching_enabled": true,
+  "boundary_enabled": true,
+  "models": [
+    {
+      "id": "cube_5cm",
+      "name": "5 cm 立方体",
+      "shape": "cube",
+      "dimensions_cm": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "tolerance_mm": 8.0
+    }
+  ],
+  "detail_enabled": true,
+  "support_mode": "scene_reference"
+}

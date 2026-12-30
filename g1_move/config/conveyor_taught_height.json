@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "frame_id": "AGV_link",
+  "tcp_link": "left_grasp_tcp",
+  "rotation": [
+    [
+      0.7163288902805428,
+      0.5525520599304107,
+      -0.42609757335158166
+    ],
+    [
+      -0.46429540743139086,
+      -0.07839411128009012,
+      -0.8822041362149261
+    ],
+    [
+      -0.5208672533261862,
+      0.8297834563205422,
+      0.20039141705464802
+    ]
+  ],
+  "height_m": 0.815,
+  "provenance": {
+    "source": "operator_requested_direct_terminal",
+    "height_input_cm": 81.5,
+    "height_source": "approximate_terminal_from_recent_closing_feedback",
+    "selection_note": "Operator requested direct arrival at the previously corrected enclosure height, without first visiting the lower target. 81.5 cm is an approximate starting value, not a new physical calibration.",
+    "source_runs": [
+      "web_grasp_20261030_151644_0741a763",
+      "web_grasp_20261030_151950_6fb597df",
+      "web_grasp_20261030_152626_2db9a4b9"
+    ],
+    "rotation_source": {
+      "kind": "last_completed_height_teaching",
+      "path": "/home/user/g1_move/runs/hardware_baseline_20261026/web_preaction_20261030_112312_606d762d/last_height_teach_hold.json",
+      "field": "after_pose.rotation",
+      "source_pose_height_m": 0.8608879518398855
+    },
+    "physical_grasp_verified": false,
+    "previous_height_m": 0.785,
+    "previous_height_source": "explicit_user_value"
+  }
+}

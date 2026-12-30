@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Laptop entry; interaction and zero state belong to the robot.
+set -euo pipefail
+COLUMN_HOST="${G1D_ROBOT_SSH:-unitree@192.168.123.164}"
+COLUMN_REMOTE="${G1D_REMOTE_RUNTIME:-/home/unitree/G1D_Grasp_Project/tracks/predecessor_anygrasp/runtime}/column_height/run"
+printf -v COLUMN_COMMAND '%q ' "$COLUMN_REMOTE" "$@"
+exec ssh -t -o ControlPath=/tmp/g1d-legacy-ssh.sock "$COLUMN_HOST" "$COLUMN_COMMAND"

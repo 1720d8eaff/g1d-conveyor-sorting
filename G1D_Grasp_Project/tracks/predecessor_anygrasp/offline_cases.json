@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {"id":"yellow-001","snapshot":"/home/user/photo/d435_20261013_090348_135059_001","bbox":[128,290,198,347],"roi_source":"existing yellow HSV component bounding box; algorithmic ROI, not ground truth"},
+    {"id":"yellow-010","snapshot":"/home/user/photo/d435_20261013_090553_840503_010","bbox":[265,343,338,435],"roi_source":"same manual bbox as first service validation; retained for exact baseline comparison"},
+    {"id":"yellow-020","snapshot":"/home/user/photo/d435_20261013_090739_496854_020","bbox":[252,278,326,366],"roi_source":"existing yellow HSV component bounding box; algorithmic ROI, not ground truth"},
+    {"id":"yellow-030","snapshot":"/home/user/photo/d435_20261013_090908_333437_030","bbox":[326,336,388,421],"roi_source":"existing yellow HSV component bounding box; algorithmic ROI, not ground truth"},
+    {"id":"green-base","snapshot":"/home/user/G1D_Grasp_Project/runs/g1d_green_calib_20261012_161310","bbox":[294,349,361,376],"roi_source":"bbox of runs/graspnet-offline-20261012-184419/00_g1d_green_calib_20261012_161310/target_mask.png; inherited unverified plane and color segmentation"},
+    {"id":"green-shift","snapshot":"/home/user/G1D_Grasp_Project/runs/g1d_green_shift_20261012_162148","bbox":[464,349,537,387],"roi_source":"bbox of runs/graspnet-offline-20261012-184419/01_g1d_green_shift_20261012_162148/target_mask.png; inherited unverified plane and color segmentation"}
+  ]
+}

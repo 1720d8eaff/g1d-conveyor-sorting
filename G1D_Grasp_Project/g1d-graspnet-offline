@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+runtime="${G1D_GRASPNET_RUNTIME:-$HOME/.local/share/g1d-graspnet}"
+python="$runtime/venv310/bin/python"
+if [[ ! -x "$python" ]]; then
+    echo "Missing isolated environment: $python" >&2
+    exit 1
+fi
+# Do not inherit ROS/Conda Python paths into the model environment.
+unset PYTHONPATH PYTHONHOME
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+case "${1:-}" in
+  calibrate-tcp)
+    shift
+    exec "$python" "$root/tools/graspnet_tcp_calibration.py" "$@"
+    ;;
+  dataset)
+    shift
+    exec "$python" "$root/tools/graspnet_dataset.py" "$@"
+    ;;
+  prepare-plan)
+    shift
+    exec "$python" "$root/tools/graspnet_plan_prepare.py" "$@"
+    ;;
+  adapt-rh56h1)
+    shift
+    exec "$python" "$root/tools/graspnet_rh56h1_adapter.py" "$@"
+    ;;
+  collision-audit)
+    shift
+    exec "$python" "$root/tools/graspnet_collision_audit.py" --runtime "$runtime" "$@"
+    ;;
+  complete-cube)
+    shift
+    exec "$python" "$root/tools/graspnet_completion.py" --runtime "$runtime" "$@"
+    ;;
+  refit)
+    shift
+    exec "$python" "$root/tools/graspnet_refit.py" --runtime "$runtime" "$@"
+    ;;
+  shortlist)
+    shift
+    exec "$python" "$root/tools/graspnet_shortlist.py" "$@"
+    ;;
+  register)
+    shift
+    exec "$python" "$root/tools/register_graspnet_checkpoint.py" --runtime "$runtime" "$@"
+    ;;
+  *) exec "$python" "$root/tools/graspnet_offline.py" --runtime "$runtime" "$@" ;;
+esac

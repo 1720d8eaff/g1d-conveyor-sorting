@@ -1,0 +1,182 @@
+{
+  "purpose": "Independent pre-layout-sweep conveyor baseline; current workspace files unchanged",
+  "created_at_utc": "2026-10-26T01:24:56.757348+00:00",
+  "source_root": "/home/user/g1_move",
+  "source_rollout": "/home/user/.codex/sessions/2026/10/25/rollout-2026-10-25T13-04-34-01a17172-3d87-71b1-90e4-9575b584080c.jsonl",
+  "excluded_request": {
+    "user_message_line": 3789,
+    "time_utc": "2026-10-25T17:04:29.138Z",
+    "description": "Robot/table distance and column-height simulation layout sweep requested after 00:55 reopen"
+  },
+  "baseline_snapshot": "/home/user/g1_move/runs/conveyor-sim-20261025-230746-29149d.json",
+  "matching_post_reopen_snapshot": "/home/user/g1_move/runs/conveyor-sim-20261026-005750-e475e0.json",
+  "files": [
+    {
+      "path": "config/conveyor_web_preset.json",
+      "source": "/home/user/g1_move/config/conveyor_web_preset.json",
+      "method": "Copy current file then exactly reverse recorded layout-sweep patches",
+      "bytes": 528
+    },
+    {
+      "path": "src/g1_move/conveyor_sim.py",
+      "source": "/home/user/g1_move/src/g1_move/conveyor_sim.py",
+      "method": "Copy current file then exactly reverse recorded layout-sweep patches",
+      "bytes": 33584
+    },
+    {
+      "path": "tests/test_conveyor_sim.py",
+      "source": "/home/user/g1_move/tests/test_conveyor_sim.py",
+      "method": "Copy current file then exactly reverse recorded layout-sweep patches",
+      "bytes": 5755
+    },
+    {
+      "path": "tools/validate_conveyor_network.py",
+      "source": "/home/user/g1_move/tools/validate_conveyor_network.py",
+      "method": "Copy current file then exactly reverse recorded layout-sweep patches",
+      "bytes": 11438
+    }
+  ],
+  "reverse_patch_evidence": [
+    {
+      "line": 3907,
+      "timestamp_utc": "2026-10-25T17:07:35.868Z",
+      "path": "tools/validate_conveyor_network.py",
+      "patch": "*** Begin Patch\n*** Update File: /home/user/g1_move/tools/validate_conveyor_network.py\n@@\n     parser.add_argument('--speed', type=float)\n+    parser.add_argument('--shoulder-gap-m', type=float, help='Offline station geometry: shoulder to near belt edge')\n+    parser.add_argument('--column-raise-m', type=float, help='Offline column lift above its base pose')\n+    parser.add_argument('--fixed-lateral-offset-m', type=float,\n+                        help='Reproduce one environmental draw; never exposed to the visual controller')\n+    parser.add_argument('--network-screen-only', action='store_true',\n+                        help='Stop after real network, hand-profile and static scene screening; no action approval')\n@@\n     if args.speed is not None:\n         config['belt_speed_m_s'] = args.speed\n+    if args.shoulder_gap_m is not None:\n+        config['shoulder_gap_m'] = args.shoulder_gap_m\n+    if args.column_raise_m is not None:\n+        config['column_raise_m'] = args.column_raise_m\n@@\n-                ('speed', 'arrival_delay_s', 'spawn_mode', 'sensor_profile', 'environment_seed', 'sensor_seed')):\n+                ('speed', 'shoulder_gap_m', 'column_raise_m', 'fixed_lateral_offset_m',\n+                 'arrival_delay_s', 'spawn_mode', 'sensor_profile', 'environment_seed', 'sensor_seed')):\n             parser.error('Replay uses recorded conditions and cannot be combined with overrides')\n@@\n     sim = NetworkConveyorSequence(root, config, **sequence_options)\n+    if args.fixed_lateral_offset_m is not None:\n+        if args.environment_seed is not None:\n+            parser.error('Use either a fixed lateral offset or an environment seed')\n+        sim._spawn_sampler._rng = RecordedLateralSample(\n+            args.fixed_lateral_offset_m-config['lane_offset_m'])\n@@\n             if state['status'] == 'awaiting_approval':\n-                if args.perception_only:\n+                if args.perception_only or args.network_screen_only:\n                     break\n@@\n-        result = dict(state=state, transitions=transitions, approvals=approvals,\n-                      success=(bool(state['vision']['track_confirmed']) if args.perception_only\n-                               else state['terminal_reason'] == 'lifted_contact'),\n+        result = dict(state=state, transitions=transitions, approvals=approvals,\n+                      success=(bool(state['vision']['track_confirmed']) if args.perception_only\n+                               else state['status'] == 'awaiting_approval' and state['network_grasp']['status'] == 'ready'\n+                               if args.network_screen_only else state['terminal_reason'] == 'lifted_contact'),\n@@\n-                      conditions=dict(perception_only=args.perception_only, environment_test_seed=args.environment_seed,\n+                      conditions=dict(perception_only=args.perception_only,\n+                                      network_screen_only=args.network_screen_only,\n+                                      fixed_lateral_offset_m=args.fixed_lateral_offset_m,\n+                                      environment_test_seed=args.environment_seed,\n@@\n-                             if args.perception_only else\n+                             if args.perception_only else\n+                             'Real network profile and static scene screening only; no tracking approval or hardware'\n+                             if args.network_screen_only else\n@@\n         if args.perception_only:\n             assert result['success'] and state['status'] == 'awaiting_approval'\n             assert approvals == 0 and not state['approval']['approved']\n             return\n+        if args.network_screen_only:\n+            assert approvals == 0 and not state['approval']['approved']\n+            assert result['success'], f\"Network screen not passed: {state['terminal_reason']}\"\n+            return\n*** End Patch"
+    },
+    {
+      "line": 4027,
+      "timestamp_utc": "2026-10-25T17:10:16.356Z",
+      "path": "tests/test_conveyor_sim.py",
+      "patch": "*** Begin Patch\n*** Update File: /home/user/g1_move/tests/test_conveyor_sim.py\n@@\n     def test_shoulder_gap_and_world_tables_stay_fixed_while_waist_moves(self):\n@@\n         before = geometry['boxes']\n*** End Patch"
+    },
+    {
+      "line": 4034,
+      "timestamp_utc": "2026-10-25T17:10:23.176Z",
+      "path": "tests/test_conveyor_sim.py",
+      "patch": "*** Begin Patch\n*** Update File: /home/user/g1_move/tests/test_conveyor_sim.py\n@@\n     def setUp(self):\n         from g1_move.conveyor_sim import ConveyorSimulation\n         self.sim = ConveyorSimulation(ROOT)\n         self.addCleanup(self.sim.close)\n+\n+    def test_column_raise_moves_robot_relative_to_fixed_world_tables(self):\n+        baseline = self.sim.reset({'column_raise_m': .15})['geometry']\n+        baseline_surface = baseline['belt_surface_height_m']\n+        baseline_shoulder = baseline['initial_shoulder_position_m'][2]\n+        baseline_boxes = [box['position'] for box in baseline['boxes']]\n+        for column, shoulder_shift in ((.10, -.05), (.20, .05)):\n+            with self.subTest(column_raise_m=column):\n+                geometry = self.sim.reset({'column_raise_m': column})['geometry']\n+                self.assertAlmostEqual(geometry['initial_shoulder_position_m'][2],\n+                                       baseline_shoulder + shoulder_shift, places=9)\n+                self.assertAlmostEqual(geometry['belt_surface_height_m'], baseline_surface, places=9)\n+                for expected, actual in zip(baseline_boxes, geometry['boxes']):\n+                    np.testing.assert_allclose(actual, expected, atol=1e-9, rtol=0)\n*** End Patch"
+    },
+    {
+      "line": 4094,
+      "timestamp_utc": "2026-10-25T17:11:37.975Z",
+      "path": "src/g1_move/conveyor_sim.py",
+      "patch": "*** Begin Patch\n*** Update File: /home/user/g1_move/src/g1_move/conveyor_sim.py\n@@\n         torso = self.model.body('torso_link').id\n         origin, rotation = self.data.xpos[torso].copy(), self.data.xmat[torso].reshape(3, 3).copy()\n         self.initial_torso_origin = origin\n         self.initial_waist = float(self.data.qpos[self.waist_qpos])\n         shoulder = self.data.xanchor[self.model.joint('left_shoulder_pitch_joint').id].copy()\n+        # The tables are stationary in the world. scene.json was measured in\n+        # the torso frame at the nominal 150 mm column height; recover that\n+        # one reference pose before placing them, then restore the requested\n+        # robot height. Otherwise changing column_raise_m moves both together.\n+        station_origin, station_rotation = origin, rotation\n+        if proposed['column_raise_m'] != DEFAULT_CONFIG['column_raise_m']:\n+            for name in ('LZ_mt_Joint', 'LZ_it_Joint'):\n+                self.data.qpos[self.model.jnt_qposadr[self.model.joint(name).id]] = (\n+                    DEFAULT_CONFIG['column_raise_m'] / 2)\n+            self._forward()\n+            station_origin = self.data.xpos[torso].copy()\n+            station_rotation = self.data.xmat[torso].reshape(3, 3).copy()\n+            for name in ('LZ_mt_Joint', 'LZ_it_Joint'):\n+                self.data.qpos[self.model.jnt_qposadr[self.model.joint(name).id]] = proposed['column_raise_m'] / 2\n+            self._forward()\n         scene = json.loads((self.root / 'config/scene.json').read_text())\n@@\n         self.boxes = copy.deepcopy(scene['boxes'])\n         for box in self.boxes:\n-            box['position'] = (origin + rotation @ np.array(box['position'])).tolist()\n-            box['quaternion_xyzw'] = quaternion_xyzw(rotation @ _quat_rotation(box['quaternion_xyzw']))\n+            box['position'] = (station_origin + station_rotation @ np.array(box['position'])).tolist()\n+            box['quaternion_xyzw'] = quaternion_xyzw(station_rotation @ _quat_rotation(box['quaternion_xyzw']))\n*** End Patch"
+    },
+    {
+      "line": 4102,
+      "timestamp_utc": "2026-10-25T17:11:46.293Z",
+      "path": "tests/test_conveyor_sim.py",
+      "patch": "*** Begin Patch\n*** Update File: /home/user/g1_move/tests/test_conveyor_sim.py\n@@\n                 self.assertAlmostEqual(geometry['belt_surface_height_m'], baseline_surface, places=9)\n                 for expected, actual in zip(baseline_boxes, geometry['boxes']):\n-                    np.testing.assert_allclose(actual, expected, atol=1e-9, rtol=0)\n+                    np.testing.assert_allclose(actual['position'], expected, atol=1e-9, rtol=0)\n*** End Patch"
+    },
+    {
+      "line": 4365,
+      "timestamp_utc": "2026-10-25T17:17:46.856Z",
+      "path": "src/g1_move/conveyor_sim.py",
+      "patch": "*** Begin Patch\n*** Update File: /home/user/g1_move/src/g1_move/conveyor_sim.py\n@@\n-        # The tables are stationary in the world. scene.json was measured in\n-        # the torso frame at the nominal 150 mm column height; recover that\n-        # one reference pose before placing them, then restore the requested\n-        # robot height. Otherwise changing column_raise_m moves both together.\n+        # Keep the simulated tables fixed at the current preset's nominal\n+        # 150 mm column height. The source scene uses the torso frame, so use\n+        # its nominal world pose for placement and restore the requested robot\n+        # height afterward. Otherwise both robot and tables move together.\n*** End Patch"
+    },
+    {
+      "line": 5144,
+      "timestamp_utc": "2026-10-25T17:42:34.262Z",
+      "path": "config/conveyor_web_preset.json",
+      "patch": "*** Begin Patch\n*** Update File: /home/user/g1_move/config/conveyor_web_preset.json\n@@\n-  \"shoulder_gap_m\": 0.25,\n+  \"shoulder_gap_m\": 0.30,\n*** End Patch"
+    }
+  ],
+  "reverse_match_checks": [
+    {
+      "line": 5144,
+      "hunk": 1,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 4365,
+      "hunk": 1,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 4102,
+      "hunk": 1,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 4094,
+      "hunk": 2,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 4094,
+      "hunk": 1,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 4034,
+      "hunk": 1,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 4027,
+      "hunk": 2,
+      "status": "no-op original patch; skipped"
+    },
+    {
+      "line": 4027,
+      "hunk": 1,
+      "status": "no-op original patch; skipped"
+    },
+    {
+      "line": 3907,
+      "hunk": 9,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 3907,
+      "hunk": 8,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 3907,
+      "hunk": 7,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 3907,
+      "hunk": 6,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 3907,
+      "hunk": 5,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 3907,
+      "hunk": 4,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 3907,
+      "hunk": 3,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 3907,
+      "hunk": 2,
+      "status": "exact unique reverse match"
+    },
+    {
+      "line": 3907,
+      "hunk": 1,
+      "status": "exact unique reverse match"
+    }
+  ],
+  "validations": {
+    "python_ast_parse": "passed for all three Python files",
+    "config_equals_oct25_snapshot": true,
+    "all_nontrivial_reverse_hunks_exactly_once": true
+  },
+  "import_notes": "Only four restored files are copied. Reuse remaining preexisting conveyor workbench source with explicit import-path composition; this directory is not a standalone installation.",
+  "limits": [
+    "No robot connection or commands",
+    "No source workspace files edited",
+    "No simulation runtime or physical behavior validation in this reconstruction",
+    "These historical simulation parameters are not newly measured hardware geometry"
+  ]
+}

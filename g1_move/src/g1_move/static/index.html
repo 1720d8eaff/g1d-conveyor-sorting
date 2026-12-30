@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>G1 Move · 上半身工作台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><span class="brand-mark">G1</span><div><strong>G1 MOVE</strong><span class="subtitle">上半身运动工作台</span></div></div><div class="top-status"><span class="status-dot"></span><span id="modeBadge">离线预览</span><span class="divider"></span><span>本地连接</span></div><a class="control-link" href="http://127.0.0.1:8772/" target="_blank" rel="noopener">部署向导 ↗</a><a class="control-link" href="http://127.0.0.1:8767/" target="_blank" rel="noopener">实时控制（仿真） ↗</a><a class="control-link" href="/precision">分拣精度 ↗</a><button id="refresh" class="quiet">刷新状态 ↻</button></header>
+<main>
+<aside class="left panel">
+  <div class="section-title"><span class="eyebrow">01 / WORKSPACE</span><h1>目标与场景</h1><p>选择手臂、负载和工位后设置目标。</p></div>
+  <div class="tabs"><button id="targetTab" class="active">末端目标</button><button id="sceneTab">障碍物</button></div>
+  <section id="targetEditor">
+    <label class="field-label">控制部位<select id="planningGroup"><option value="left_arm">左臂</option><option value="right_arm">右臂</option><option value="waist">腰部 · 分段调整</option><option value="upper_body">上半身 · 关节目标</option></select></label>
+    <div class="input-grid"><label class="field-label">负载<select id="payloadSelect"><option value="empty">空手 · 保留灵巧手负载</option></select></label><label class="field-label">工位<select id="stationSelect"><option value="default">当前工位</option></select></label></div>
+    <div id="jointGoalEditor" hidden><p class="muted">关节目标单位为弧度；调整后再规划，所有碰撞体参与检查。</p><div id="jointGoalFields"></div></div>
+    <div id="poseGoalEditor">
+    <div class="label-row"><h2>目标位置</h2><span>m · torso_link</span></div>
+    <div class="xyz input-grid"><label><span class="axis x">X</span><input id="px" type="number" step="0.005" value="0.3"></label><label><span class="axis y">Y</span><input id="py" type="number" step="0.005" value="0.25"></label><label><span class="axis z">Z</span><input id="pz" type="number" step="0.005" value="0.1"></label></div>
+    <div class="label-row"><h2>目标姿态</h2><span>四元数 · xyzw</span></div>
+    <div class="quat input-grid"><label><span>x</span><input id="qx" type="number" step="0.01" value="0"></label><label><span>y</span><input id="qy" type="number" step="0.01" value="0"></label><label><span>z</span><input id="qz" type="number" step="0.01" value="0"></label><label><span>w</span><input id="qw" type="number" step="0.01" value="1"></label></div>
+    <div class="inline-buttons"><button id="normalize" class="quiet small">归一化姿态</button><button id="useCurrent" class="quiet small">使用规划起点末端</button></div>
+    <div class="guide"><span class="guide-icon">↗</span><div><strong>直接拖动橙色目标</strong><p>XY 模式沿水平面移动；Z 模式单独调整高度。拖动空白区域旋转视图。</p></div></div>
+    </div>
+    <div class="label-row source-label"><h2>规划起点</h2></div><select id="stateMode"><option value="offline">离线参考姿态 · 仅预览与规划</option><option value="live">实时机器人状态 · 需网关在线</option></select>
+    <p class="muted" id="stateSource">正在加载本地模型…</p>
+    <button id="plan" class="primary full">生成轨迹 <span>→</span></button>
+    <p class="footnote">目标或障碍发生改变后，需要重新规划。</p>
+  </section>
+  <section id="sceneEditor" hidden>
+    <div class="label-row"><h2>环境盒体</h2><span id="sceneRevision">版本 0</span></div><div id="boxList" class="box-list"></div>
+    <button id="addBox" class="quiet full dashed">＋ 添加障碍物</button>
+    <div id="boxEditor" hidden><label class="field-label">名称 · 字母 / 数字 / 下划线<input id="boxName" maxlength="60"></label><div class="label-row"><h2>中心位置</h2><span>m</span></div><div class="xyz input-grid"><label><span>X</span><input id="bx" type="number" step="0.01"></label><label><span>Y</span><input id="by" type="number" step="0.01"></label><label><span>Z</span><input id="bz" type="number" step="0.01"></label></div><div class="label-row"><h2>尺寸</h2><span>m</span></div><div class="xyz input-grid"><label><span>X</span><input id="sx" type="number" min="0.001" step="0.01"></label><label><span>Y</span><input id="sy" type="number" min="0.001" step="0.01"></label><label><span>Z</span><input id="sz" type="number" min="0.001" step="0.01"></label></div><div class="inline-buttons"><button id="saveBox" class="secondary">保存盒体</button><button id="deleteBox" class="danger-text quiet">删除</button></div></div>
+    <div class="guide"><span class="guide-icon">□</span><div><strong>场景为规划碰撞体</strong><p>编辑会清除现场确认。盒体尺寸与真实工位仍需单独核验。</p></div></div>
+  </section>
+</aside>
+<section class="viewer panel">
+  <div class="viewer-head"><div><span class="eyebrow">02 / PREVIEW</span><h2>机器人与轨迹</h2></div><div class="view-badge" id="viewBadge">参考姿态</div></div>
+  <div class="canvas-wrap"><canvas id="viewport" aria-label="机器人三维包络、目标与障碍物视图"></canvas><div class="view-toolbar"><div class="segmented"><button id="dragXY" class="active">XY</button><button id="dragZ">Z</button></div><button id="resetView" class="floating">↺ 复位视角</button></div><div class="view-legend"><span><i class="legend-model"></i>模型包络</span><span><i class="legend-goal"></i>目标</span><span><i class="legend-tool"></i>画面末端</span></div><div class="geometry-note">URDF 几何包络预览 · RH56H1 保守包络</div></div>
+  <div class="replay"><div class="replay-title"><strong>轨迹回放</strong><span id="replayTime">等待规划</span></div><div class="timeline"><button id="play" class="play" disabled aria-label="播放轨迹">▶</button><input id="timeline" type="range" min="0" max="1000" value="0" disabled><select id="speed" aria-label="回放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div><p>回放仅更新画面，不改变规划起点。新规划使用左侧所选状态源。</p></div>
+</section>
+<aside class="right panel">
+  <div class="section-title"><span class="eyebrow">03 / REVIEW</span><h2>计划与执行</h2><p>审阅轨迹后，再决定是否执行。</p></div>
+  <div class="load-plan"><label for="loadPlanId">载入已有计划</label><div><input id="loadPlanId" placeholder="粘贴 CLI 输出的计划 ID" maxlength="36" spellcheck="false"><button id="loadPlan" class="quiet">载入</button></div><p>与 CLI、RViz 共用同一计划记录。</p></div>
+  <div class="state-card"><span class="small-label">当前阶段</span><strong id="stage">准备目标</strong><span id="stageDetail">加载状态中</span></div>
+  <div id="planFailure" class="guide" role="alert" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:15rem;overflow:auto;color:#9b4039"></div>
+  <div class="metric-grid"><div><span>轨迹时长</span><strong id="duration">—</strong></div><div><span>轨迹点数</span><strong id="pointCount">—</strong></div></div>
+  <div class="checks" id="checks"><div><span class="check amber">!</span><span>模型 / TCP / 工位待核验</span></div><div><span class="check neutral">○</span><span>规划检查尚未运行</span></div></div>
+  <details class="artifact"><summary>当前计划记录</summary><p id="planId">尚无计划</p><pre id="planDetail"></pre></details>
+  <div class="execution-block"><h3>真机执行</h3><p id="executeHint">离线计划不能执行真机。执行还需模型、工位、场景确认及板端 ARM。</p><label class="review-label"><input id="reviewed" type="checkbox" disabled><span>我已审阅当前计划、目标与障碍物</span></label><div id="reviewedPlan" class="reviewed-plan"></div><button id="execute" class="execute full" disabled>执行已审阅轨迹</button><button id="cancel" class="stop full" disabled>取消执行并请求保持</button><p class="footnote">此页面不会自动 ARM，也不会重试运动。</p></div>
+  <details class="diagnostics"><summary>状态与诊断</summary><pre id="diagnostic">加载中</pre><div id="joints"></div></details>
+</aside>
+</main>
+<footer><div><span class="footer-dot"></span><span id="message" role="status">正在连接本地工作台…</span></div><span>G1-D · 双臂与腰部 · RH56H1</span></footer>
+<script src="/app.js"></script>
+</body></html>

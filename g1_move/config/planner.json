@@ -1,0 +1,8 @@
+{
+  "backend": "cuRoboV2.MotionPlanner",
+  "num_ik_seeds": 16,
+  "num_trajopt_seeds": 2,
+  "max_attempts": 5,
+  "use_cuda_graph": true,
+  "note": "6GB GPU single problem; all robot collision bodies retained; internal planning attempts never execute hardware."
+}

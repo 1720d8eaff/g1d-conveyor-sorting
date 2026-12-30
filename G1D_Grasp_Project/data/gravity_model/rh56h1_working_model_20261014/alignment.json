@@ -1,0 +1,121 @@
+{
+  "transforms": {
+    "left": {
+      "rotation_wrist_from_report": [
+        [
+          1.1102230246251565e-16,
+          -1.1102230246251565e-16,
+          -1.0
+        ],
+        [
+          1.0,
+          1.232595164407831e-32,
+          1.1102230246251565e-16
+        ],
+        [
+          0.0,
+          -1.0,
+          1.1102230246251565e-16
+        ]
+      ],
+      "translation_m": [
+        0.1448283988661,
+        -0.05033862242980001,
+        0.06058426996809999
+      ],
+      "com_in_wrist_m": [
+        0.1131233988661,
+        -0.005054622429800003,
+        0.007090269968099999
+      ],
+      "wrist_disk_center_m": [
+        0.0415,
+        0.003,
+        0.0
+      ]
+    },
+    "right": {
+      "rotation_wrist_from_report": [
+        [
+          1.1102230246251565e-16,
+          1.1102230246251565e-16,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.232595164407831e-32,
+          -1.1102230246251565e-16
+        ],
+        [
+          0.0,
+          1.0,
+          1.1102230246251565e-16
+        ]
+      ],
+      "translation_m": [
+        0.1448283988661,
+        0.05033862242980001,
+        -0.06058426996810002
+      ],
+      "com_in_wrist_m": [
+        0.11312339886610001,
+        0.005054622429800003,
+        -0.007090269968100013
+      ],
+      "wrist_disk_center_m": [
+        0.0415,
+        -0.003,
+        0.0
+      ]
+    }
+  },
+  "basis": {
+    "status": "inferred_same_frame_accepted_for_working_model",
+    "conclusion": "Same report/STEP root frame is plausible and adopted under user instruction; no measured frame registration or calibrated probability is claimed.",
+    "evidence": {
+      "report_com_mm": [
+        45.284,
+        53.494,
+        31.705
+      ],
+      "step_main_palm_conservative_bounds_mm": [
+        15.829033859359058,
+        39.68733232372195,
+        -9.232714614278056,
+        91.22511538077956,
+        71.97798508077331,
+        85.08639343885737
+      ],
+      "com_inside_main_palm_bounds": true,
+      "com_minus_terminal_mm": [
+        -8.054622429781752,
+        -7.090269968148284,
+        -71.62339886614103
+      ],
+      "transverse_offset_toward_thumb": true,
+      "minimum_inertia_axis_angle_to_step_longitudinal_z_deg": 12.322130436754248,
+      "step_finger_direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "limitation": "Geometric and inertial consistency supports this working assumption but does not uniquely prove the assembly origin or axes; V5 report and STEP 4.1 versions differ.",
+    "installation": {
+      "terminal_planes_coincident_zero_insertion": {
+        "status": "user_confirmed",
+        "source": "User stated actual installation uses zero-insertion terminal-plane coincidence and small errors may be neglected."
+      },
+      "right_hand_symmetric_orientation": {
+        "status": "user_confirmed",
+        "source": "User confirmed normal humanoid bilateral symmetric installation."
+      }
+    },
+    "blocks_offline_model_use": false
+  },
+  "hand_terminal_center_in_report_frame_m": [
+    0.053338622429799996,
+    0.060584269968100006,
+    0.1033283988661
+  ]
+}

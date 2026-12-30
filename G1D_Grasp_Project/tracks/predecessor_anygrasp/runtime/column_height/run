@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eo pipefail
+COLUMN_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ "${1:-}" != "--help" && "${1:-}" != "-h" ]]; then
+  source "$COLUMN_DIR/../tools/ros_environment.sh" board
+fi
+exec /usr/bin/python3 "$COLUMN_DIR/height.py" "$@"

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "provenance": "offline",
+  "model_signature": "c2f26bc06603460437c352ce6fe12daadb6079813a38bfbc31309c573d4a89d6",
+  "start_report": {
+    "passed": true,
+    "self_collisions": [],
+    "world_collisions": [],
+    "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+    "model_verified": false,
+    "execution_clearance": false
+  },
+  "goal_report": {
+    "passed": false,
+    "self_collisions": [],
+    "world_collisions": [
+      {
+        "link": "left_rh56h1_collision_link",
+        "obstacle": "offline_goal_blocker",
+        "penetration_m": 0.05315713677050182
+      }
+    ],
+    "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+    "model_verified": false,
+    "execution_clearance": false
+  },
+  "reference_goal_joint_positions": [
+    -0.45,
+    1.1,
+    1.0,
+    0.8,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "note": "Blocker intersects a hand envelope rigidly fixed to the requested TCP pose. Every exact IK solution shares this distal geometry. Start remains clear; no hardware claims."
+}

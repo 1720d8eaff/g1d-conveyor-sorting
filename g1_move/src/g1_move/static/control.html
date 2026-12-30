@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G1 Move · 实时模型控制台</title>
+  <link rel="stylesheet" href="/control.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">G1</span><div><strong>G1 MOVE</strong><span id="consoleTitle">实时控制台</span></div></div>
+    <div class="header-badges"><span id="modeBadge" class="badge">正在确认模式</span><span id="backendBadge" class="backend-badge" hidden>状态未知</span><span id="connectionBadge" class="connection"><i></i>正在连接</span></div>
+    <a class="planning-link" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">运动规划 ↗</a>
+  </header>
+
+  <main>
+    <aside class="control-panel panel">
+      <div class="panel-heading"><span class="eyebrow">01 / CONTROL</span><h1>身体与双臂</h1><p>选择关节，按住按钮开始移动。</p></div>
+      <nav class="group-tabs" aria-label="控制部位">
+        <button class="active" data-group="body" aria-pressed="true">身体</button>
+        <button data-group="left" aria-pressed="false">左臂</button>
+        <button data-group="right" aria-pressed="false">右臂</button>
+      </nav>
+      <div class="axes-heading"><span>关节</span><span id="positionSource">模型当前位置</span></div>
+      <div id="axisList" class="axis-list" aria-label="关节列表"><p class="loading">正在读取模型…</p></div>
+
+      <section class="jog-section" aria-label="选中关节点动">
+        <div class="selected-heading"><div><span class="small-label">当前选择</span><h2 id="selectedName">—</h2></div><strong id="selectedValue">—</strong></div>
+        <div id="commandedRow" class="commanded-row" hidden><span>当前指令目标</span><strong id="commandedValue">—</strong></div>
+        <div class="range-track"><span id="rangeFill"></span><i id="rangeMarker"></i></div>
+        <div class="range-labels"><span id="rangeMin">—</span><span id="rangeMax">—</span></div>
+        <div class="jog-buttons"><button id="jogMinus" class="jog-button" disabled aria-label="按住减少选中关节"><span>−</span><small>按住减少</small></button><button id="jogPlus" class="jog-button" disabled aria-label="按住增加选中关节"><span>＋</span><small>按住增加</small></button></div>
+        <p class="keyboard-hint"><kbd>←</kbd> <kbd>↓</kbd> 减少 <span></span><kbd>↑</kbd> <kbd>→</kbd> 增加 · 松开即停</p>
+      </section>
+
+      <section class="home-section">
+        <div class="home-heading"><h2 id="homeTitle">回到仿真初始姿态</h2><select id="homeGroup" aria-label="复位范围"><option value="current">当前分组</option><option value="all">身体与双臂</option></select></div>
+        <button id="homeButton" class="home-button" disabled><span>↶</span> 按住复位</button>
+        <p id="homeNote">限速返回参考姿态；松开立即中断。</p>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div class="viewer panel">
+        <div class="viewer-heading"><div><span class="eyebrow">02 / LIVE VIEW</span><h2 id="viewerTitle">MuJoCo 机器人模型</h2></div><span id="motionBadge" class="motion-badge locked">已锁定</span></div>
+        <div id="viewSurface" class="view-surface" aria-label="拖动旋转模型视角，滚轮缩放">
+          <img id="frame" alt="G1-D 身体、双臂与 RH56H1 双手模型实时画面" draggable="false">
+          <div id="framePlaceholder" class="frame-placeholder"><div class="spinner"></div><strong>正在载入机器人模型</strong><span>复用现有 MuJoCo 场景</span></div>
+          <div class="view-tools"><span class="view-label"><i></i><span id="viewLabel">运动学预览</span></span><button id="resetCamera" class="camera-reset">↺ 复位视角</button></div>
+          <div class="view-caption"><span>拖动旋转 · 滚轮缩放</span><span id="frameRate">等待画面</span></div>
+        </div>
+        <div class="viewer-bottom"><span><i class="model-dot"></i>G1-D + RH56H1</span><span id="fixedParts">底盘固定 · 手部仅展示</span><span id="axisCount">正在读取控制轴</span></div>
+      </div>
+
+      <section id="hardwarePanel" class="hardware-panel panel" aria-label="真机控制接管" hidden>
+        <div class="hardware-heading"><div><span class="eyebrow">HARDWARE CONTROL</span><h2>真机接管</h2></div><span class="hardware-limit">低速 · 小范围 · 无自动避碰</span></div>
+        <div class="hardware-actions"><label class="physical-check"><input id="physicalReady" type="checkbox"><span>已确认现场空间、机器人支撑和实体停止装置，可以接管真机。</span></label><button id="armButton" class="arm-button" disabled>接管真机 · ARM</button><button id="disarmButton" class="disarm-button" disabled>释放控制 · DISARM</button></div>
+        <div class="hardware-facts"><div><span>目标保持</span><strong id="holdingState">待确认</strong></div><div><span>控制权释放</span><strong id="releaseState">待确认</strong></div><div><span>实测停止</span><strong id="measuredStopped">待确认</strong></div><div><span>机器人反馈</span><strong id="feedbackState">待确认</strong></div></div>
+        <p class="hardware-operation" id="hardwareOperation" role="status">接管后仍需单独启用点动；一键停止不会释放承重控制。</p>
+      </section>
+
+      <section id="precisionPanel" class="precision-panel panel" aria-label="手动承重切换试验" hidden>
+        <div class="precision-heading"><span class="eyebrow">MANUAL TRIAL</span><h2>分步精度试验</h2></div>
+        <p id="precisionDescription">本次仅左肩承重切换；由你手动开始。</p>
+        <p id="precisionLegacyParameters" class="precision-parameters">增加 0.5 Nm 承重，速率 0.2 Nm/s，至少 2.5 秒；位置参考配对反向调整最多约 0.716°，预期保持原位。A 完成后仅保持；B 需要单独开放并手动开始。不自动释放或重试。</p>
+        <p id="precisionLegacyLimits" class="precision-parameters">3 秒内未完成即锁定；任一关节原始速度超过约 4.3°/秒或离开起点超过 1°即锁定。A 完成后保持满 20 秒仍未开始 B 时，锁定更新并保持最后命令，不会自动 DISARM。</p>
+        <p id="precisionUpperParameters" class="precision-parameters" hidden>先准备重力进程，再手动承重接入；根据完整姿态计算前馈并配对调整位置参考。接入完成后，重新确认现场条件，才能手动恢复原目标。适用关节和限幅以当前已审阅方案为准。</p>
+        <label class="physical-check"><input id="precisionReady" type="checkbox" disabled><span>已确认双手空手、手臂和线缆无遮挡或牵拉，现场有人看护且实体停止装置可用。</span></label>
+        <button id="precisionHold" class="precision-begin" disabled>保持当前目标，准备精度试验</button>
+        <button id="precisionPrepare" class="precision-begin" hidden disabled>准备重力进程</button>
+        <p id="precisionRuntimeStatus" class="precision-status" hidden></p>
+        <button id="precisionBegin" class="precision-begin" disabled>开始一次承重切换 A</button>
+        <p id="precisionRestoreInfo" class="precision-parameters" hidden>B：保持 0.5 Nm 前馈，仅恢复 A 调整的约 0.716°位置参考，速率不超过约 0.286°/秒。B 最长 6 秒，完成后最多保持 20 秒；A/B 总时限 50 秒。仍使用 A 起点的 1°位移保护和约 4.3°/秒速度保护。</p>
+        <button id="precisionRestore" class="precision-begin" hidden disabled>开始 B · 恢复原位置参考</button>
+        <p id="precisionUseStatus" class="precision-status" hidden></p>
+        <p id="precisionStatus" class="precision-status" role="status">尚未开放试验。</p>
+        <p id="precisionProgress" class="precision-status">保持同步：待确认 · 补偿更新：待确认。</p>
+        <p id="precisionOutcomeReason" class="precision-status" hidden></p>
+      </section>
+
+      <section class="operation-panel panel">
+        <div class="operation-status"><span class="eyebrow">CONTROL STATUS</span><h2 id="statusTitle">等待连接</h2><p id="statusDetail" role="status">正在连接本地仿真服务…</p><p id="faultDetail" class="fault-detail" hidden></p></div>
+        <div class="speed-control"><span class="small-label">移动速度</span><div class="speed-buttons" aria-label="移动速度"><button data-speed="0.25" aria-pressed="false">慢速</button><button data-speed="0.5" class="active" aria-pressed="true">标准</button><button data-speed="1" aria-pressed="false">快速</button></div><p id="speedDetail">标准档 · 50% 上限速度</p></div>
+        <div class="operation-actions"><button id="enableButton" class="enable-button" disabled>启用仿真控制</button><button id="stopButton" class="stop-button"><span class="stop-icon">■</span><strong>一键停止</strong><small>Esc / 空格</small></button></div>
+      </section>
+      <div class="boundary-note"><span class="note-icon">i</span><p id="boundaryText">正在确认控制入口。软件停止不能替代实体急停。</p></div>
+    </section>
+  </main>
+  <footer><div><span class="footer-dot"></span><span id="footerMessage">页面失焦、连接中断或输入超时后，控制会停止并锁定。</span></div><span>双手控制 · 后续接入</span></footer>
+  <script src="/control.js"></script>
+</body>
+</html>

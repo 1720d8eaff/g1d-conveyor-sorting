@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "arms": {
+    "velocity_rad_s": 0.15,
+    "window_rad": 0.6
+  },
+  "waist": {
+    "velocity_rad_s": 0.075,
+    "window_rad": 0.25
+  },
+  "running_guards": {
+    "max_tracking_error_rad": 0.6,
+    "max_measured_speed_rad_s": 1.0,
+    "tracking_warning_rad": 0.15
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "role": "board",
+  "allows_arm": false,
+  "allows_real_execution": false,
+  "processes": [
+    {
+      "name": "control",
+      "startup_grace_sec": 2.0,
+      "ready_timeout_sec": 45.0,
+      "ready_patterns": [
+        "DISARMED",
+        "ENABLED"
+      ],
+      "command": "set -eo pipefail; export G1D_ENABLE_BOUNDED_ENDPOINT_FEEDBACK=1; exec @PROJECT_ROOT@/onboard/startup/start_g1_control.sh"
+    },
+    {
+      "name": "vision",
+      "startup_grace_sec": 2.0,
+      "ready_timeout_sec": 90.0,
+      "ready_patterns": [
+        "Pipeline V4 ready."
+      ],
+      "command": "set -eo pipefail; export G1D_VISION_SHOW_UI=0; exec \"$HOME/miniconda3/envs/tv_jetson/bin/python3\" @PROJECT_ROOT@/onboard/vision/detect_and_locate_d435_pipeline_v4_noalign.py"
+    }
+  ]
+}

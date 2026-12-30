@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "validation_id": "synthetic-holdout-v1",
+  "provenance": "synthetic",
+  "frame_id": "measurement_world",
+  "independent_of_robot_fk": true,
+  "source": {
+    "kind": "external_metrology",
+    "device_id": "synthetic-fixture",
+    "calibration_id": "synthetic-calibration",
+    "verified": false,
+    "robot_fk_used": false
+  },
+  "fit_point_ids": [
+    "fit-a",
+    "fit-b",
+    "fit-c"
+  ],
+  "checks": [
+    {
+      "point_id": "holdout-0",
+      "used_in_fit": false,
+      "reference_pose": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "measured_pose": {
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "point_id": "holdout-1",
+      "used_in_fit": false,
+      "reference_pose": {
+        "position_m": [
+          0.1,
+          0.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "measured_pose": {
+        "position_m": [
+          0.1,
+          0.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "point_id": "holdout-2",
+      "used_in_fit": false,
+      "reference_pose": {
+        "position_m": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "measured_pose": {
+        "position_m": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

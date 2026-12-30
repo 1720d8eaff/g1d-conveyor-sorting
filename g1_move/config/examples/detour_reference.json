@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "provenance": "offline",
+  "method": "41 uniformly spaced joint-linear interpolation samples with independent CPU sphere checks",
+  "model_signature": "c2f26bc06603460437c352ce6fe12daadb6079813a38bfbc31309c573d4a89d6",
+  "joint_names": [
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint"
+  ],
+  "start_joint_positions": [
+    -0.45,
+    0.8,
+    0.0,
+    0.8,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reference_goal_joint_positions": [
+    -0.45,
+    1.1,
+    1.0,
+    0.8,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "start_report": {
+    "passed": true,
+    "self_collisions": [],
+    "world_collisions": [],
+    "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+    "model_verified": false,
+    "execution_clearance": false
+  },
+  "goal_report": {
+    "passed": true,
+    "self_collisions": [],
+    "world_collisions": [],
+    "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+    "model_verified": false,
+    "execution_clearance": false
+  },
+  "straight_interpolation_collision_samples": [
+    {
+      "alpha": 0.125,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.0067712189991178465
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.15000000000000002,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.013640464638595657
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.17500000000000002,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.020289931306288915
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.2,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.02654568894154645
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.225,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.03189491017870649
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.25,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.03659692299019879
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.275,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.04120981768746179
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.30000000000000004,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.04573199310341414
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.325,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.0501619398447104
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.35000000000000003,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.05039491159969178
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.375,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.04927306723337488
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.4,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.04446524989138456
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.42500000000000004,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.039769576434914744
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.45,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.043976416687580566
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.47500000000000003,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.04824487978182723
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.5,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.05215973503677018
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.525,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.04805290167313264
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.55,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.04383904159144042
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.5750000000000001,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.04014741842954603
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.6000000000000001,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.044006752054842446
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.625,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.048206797787212374
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.65,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.05231972923464623
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.675,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.05634407437507094
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.7000000000000001,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.05230397597370151
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.7250000000000001,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.04804845828235932
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.75,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.043681803301196476
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.775,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.039004610511850044
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.8,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.03241040801136937
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.8250000000000001,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.027196917200232543
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.8500000000000001,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.023089725982937088
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.875,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.01860756588253853
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.9,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.013797019589292997
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.925,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.008790153323231596
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    },
+    {
+      "alpha": 0.9500000000000001,
+      "passed": false,
+      "self_collisions": [],
+      "world_collisions": [
+        {
+          "link": "left_rh56h1_collision_link",
+          "obstacle": "offline_detour_obstacle",
+          "penetration_m": 0.0036567205491817717
+        }
+      ],
+      "method": "CPU conservative sphere union; declared mechanical exclusions applied",
+      "model_verified": false,
+      "execution_clearance": false
+    }
+  ],
+  "note": "Synthetic diagnostic setup. A collision-free alternative trajectory still requires the actual planner. This is not hardware evidence."
+}

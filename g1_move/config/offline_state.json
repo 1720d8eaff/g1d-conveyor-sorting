@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "provenance": "offline",
+  "captured_at": "2026-10-19T00:00:00Z",
+  "joint_positions": {
+    "Left_Wheel_Joint": 0.0,
+    "Right_Wheel_Joint": 0.0,
+    "LZ_mt_Joint": 0.075,
+    "LZ_it_Joint": 0.075,
+    "left_shoulder_pitch_joint": -0.45,
+    "left_shoulder_roll_joint": 0.8,
+    "left_shoulder_yaw_joint": 0.0,
+    "left_elbow_joint": 0.8,
+    "left_wrist_roll_joint": 0.0,
+    "left_wrist_pitch_joint": 0.0,
+    "left_wrist_yaw_joint": 0.0,
+    "right_shoulder_pitch_joint": -0.45,
+    "right_shoulder_roll_joint": -0.8,
+    "right_shoulder_yaw_joint": 0.0,
+    "right_elbow_joint": 0.8,
+    "right_wrist_roll_joint": 0.0,
+    "right_wrist_pitch_joint": 0.0,
+    "right_wrist_yaw_joint": 0.0,
+    "Yaw_Joint": 0.0,
+    "torso_Joint": 0.0
+  },
+  "measured_joints": [],
+  "source": "Synthetic offline preview pose; arm and waist values are not robot measurements. Station joint defaults are explicit assumptions."
+}

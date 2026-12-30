@@ -1,0 +1,47 @@
+name: 测试
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    env:
+      MUJOCO_GL: egl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libgles2 libosmesa6
+      - run: PYTHON=python bash setup.sh
+      - name: g1_move 测试
+        working-directory: g1_move
+        run: |
+          files=$(ls tests/test_*.py | awk "NR % 4 == ${{ matrix.part }}")
+          PYTHONPATH=src ../.venv-offline/bin/python -m pytest -q --tb=line --continue-on-collection-errors $files
+  simulation:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      MUJOCO_GL: egl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libgles2
+      - run: PYTHON=python bash setup.sh
+      - name: 分拣仿真能启动并出图
+        run: |
+          bash start-simulation.sh --sorting --port 8776 &
+          curl -sf --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:8776/simulation -o page.html
+          curl -sf http://127.0.0.1:8776/api/state -o state.json
+          curl -sf --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8776/frame.jpg -o frame.jpg
+          file frame.jpg | grep JPEG
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frame
+          path: frame.jpg

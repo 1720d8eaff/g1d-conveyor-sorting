@@ -1,0 +1,245 @@
+{
+  "description": "Saved synthetic RGB-D from failed contact-only conveyor replay on 2026-10-25. These are sensor samples, not real-camera captures. RGB orange bounding ROI plus one-pixel halo retained exactly; reconstruction uses original 240x320 coordinates/intrinsics, neutral RGB and invalid depth outside ROI. No cube pose or other simulator truth is included. Priors extrapolate only an earlier visual detection using its measured velocity. Original successes are recorded detector fields from the pre-change trace. Tests require no runs directory, renderer or robot model.",
+  "cases": [
+    {
+      "key": "f116",
+      "capture_time_s": 11.6,
+      "source_file": "runs/touch_without_hold_20261025/replay_clearance/rgbd/11.60.npz",
+      "visual_prior": {
+        "position_m": [
+          0.3974783273859961,
+          0.28165970019345804,
+          0.8601530204870012
+        ],
+        "shape_yaw_rad": 0.10471975511965978,
+        "reference_age_s": 0.09999999999999964,
+        "full_shape_age_s": 0.09999999999999964
+      },
+      "prior_source": {
+        "capture_time_s": 11.5,
+        "position_m": [
+          0.39571690322619385,
+          0.2964551933899586,
+          0.8601655022713507
+        ],
+        "velocity_m_s": [
+          0.01761424159802235,
+          -0.14795493196500634,
+          -0.00012481784349582795
+        ],
+        "shape_yaw_rad": 0.10471975511965978,
+        "localization_status": "full_top"
+      },
+      "expected_original_detection": {
+        "position_m": [
+          0.3976031207056294,
+          0.28129521950270014,
+          0.8601655022713507
+        ],
+        "localization_status": "full_top",
+        "shape_yaw_rad": 0.12217304763960307,
+        "top_observed_span_m": [
+          0.048565050350913186,
+          0.04874188262605528
+        ],
+        "constrained_horizontal_axes": 2,
+        "velocity_update_allowed": true,
+        "partial_occlusion": false,
+        "pixel_count": 667,
+        "bbox_xyxy": [
+          90,
+          164,
+          119,
+          194
+        ],
+        "confidence": 1.0,
+        "method": "orange RGB component + depth + observed full square or prior-associated outer edges"
+      },
+      "expected_outcome": "unchanged"
+    },
+    {
+      "key": "f118",
+      "capture_time_s": 11.8,
+      "source_file": "runs/touch_without_hold_20261025/replay_clearance/rgbd/11.80.npz",
+      "visual_prior": {
+        "position_m": [
+          0.40542726960971026,
+          0.2516467965037199,
+          0.8629064254855154
+        ],
+        "shape_yaw_rad": 0.12217304763960307,
+        "reference_age_s": 0.09999999999999964,
+        "full_shape_age_s": 0.20000000000000107
+      },
+      "prior_source": {
+        "capture_time_s": 11.700000000000001,
+        "position_m": [
+          0.40366647197007915,
+          0.26645448826428053,
+          0.8629195026699622
+        ],
+        "velocity_m_s": [
+          0.017607976396311068,
+          -0.1480769176056067,
+          -0.00013077184446709734
+        ],
+        "shape_yaw_rad": 0.12217304763960307,
+        "localization_status": "partial_top_outer_edges"
+      },
+      "expected_original_detection": null,
+      "expected_outcome": "rejected"
+    },
+    {
+      "key": "f119",
+      "capture_time_s": 11.9,
+      "source_file": "runs/touch_without_hold_20261025/replay_clearance/rgbd/11.90.npz",
+      "visual_prior": {
+        "position_m": [
+          0.40718806724934137,
+          0.2368391047431593,
+          0.8628933483010688
+        ],
+        "shape_yaw_rad": 0.12217304763960307,
+        "reference_age_s": 0.1999999999999993,
+        "full_shape_age_s": 0.3000000000000007
+      },
+      "prior_source": {
+        "capture_time_s": 11.700000000000001,
+        "position_m": [
+          0.40366647197007915,
+          0.26645448826428053,
+          0.8629195026699622
+        ],
+        "velocity_m_s": [
+          0.017607976396311068,
+          -0.1480769176056067,
+          -0.00013077184446709734
+        ],
+        "shape_yaw_rad": 0.12217304763960307,
+        "localization_status": "partial_top_outer_edges"
+      },
+      "expected_original_detection": null,
+      "expected_outcome": "rejected"
+    },
+    {
+      "key": "f120",
+      "capture_time_s": 12.0,
+      "source_file": "runs/touch_without_hold_20261025/replay_clearance/rgbd/12.00.npz",
+      "visual_prior": {
+        "position_m": [
+          0.4089488648889725,
+          0.22203141298259868,
+          0.862880271116622
+        ],
+        "shape_yaw_rad": 0.12217304763960307,
+        "reference_age_s": 0.29999999999999893,
+        "full_shape_age_s": 0.40000000000000036
+      },
+      "prior_source": {
+        "capture_time_s": 11.700000000000001,
+        "position_m": [
+          0.40366647197007915,
+          0.26645448826428053,
+          0.8629195026699622
+        ],
+        "velocity_m_s": [
+          0.017607976396311068,
+          -0.1480769176056067,
+          -0.00013077184446709734
+        ],
+        "shape_yaw_rad": 0.12217304763960307,
+        "localization_status": "partial_top_outer_edges"
+      },
+      "expected_original_detection": null,
+      "expected_outcome": "rejected"
+    },
+    {
+      "key": "f130",
+      "capture_time_s": 13.0,
+      "source_file": "runs/touch_without_hold_20261025/replay_clearance/rgbd/13.00.npz",
+      "visual_prior": {
+        "position_m": [
+          0.4198671570803704,
+          0.07450273996482104,
+          0.85998018738182
+        ],
+        "shape_yaw_rad": 0.03490658503988659,
+        "reference_age_s": 0.09999999999999964,
+        "full_shape_age_s": 0.09999999999999964
+      },
+      "prior_source": {
+        "capture_time_s": 12.9,
+        "position_m": [
+          0.41810950621517645,
+          0.08933519003848119,
+          0.8599808185098515
+        ],
+        "velocity_m_s": [
+          0.017576508651939732,
+          -0.14832450073660203,
+          -6.311280314522579e-06
+        ],
+        "shape_yaw_rad": 0.03490658503988659,
+        "localization_status": "full_top"
+      },
+      "expected_original_detection": {
+        "position_m": [
+          0.41999769109972196,
+          0.0746735966799964,
+          0.8600029079909525
+        ],
+        "localization_status": "full_top",
+        "shape_yaw_rad": 0.05235987755982989,
+        "top_observed_span_m": [
+          0.04875176487150329,
+          0.0492641996359771
+        ],
+        "constrained_horizontal_axes": 2,
+        "velocity_update_allowed": true,
+        "partial_occlusion": false,
+        "pixel_count": 605,
+        "bbox_xyxy": [
+          153,
+          180,
+          177,
+          210
+        ],
+        "confidence": 1.0,
+        "method": "orange RGB component + depth + observed full square or prior-associated outer edges"
+      },
+      "expected_outcome": "unchanged"
+    },
+    {
+      "key": "f131",
+      "capture_time_s": 13.1,
+      "source_file": "runs/touch_without_hold_20261025/replay_clearance/rgbd/13.10.npz",
+      "visual_prior": {
+        "position_m": [
+          0.42175683783920287,
+          0.05984320588642488,
+          0.8600016457348896
+        ],
+        "shape_yaw_rad": 0.05235987755982989,
+        "reference_age_s": 0.09999999999999964,
+        "full_shape_age_s": 0.09999999999999964
+      },
+      "prior_source": {
+        "capture_time_s": 13.0,
+        "position_m": [
+          0.41999769109972196,
+          0.0746735966799964,
+          0.8600029079909525
+        ],
+        "velocity_m_s": [
+          0.017591467394809126,
+          -0.14830390793571574,
+          -1.2622560629013372e-05
+        ],
+        "shape_yaw_rad": 0.05235987755982989,
+        "localization_status": "full_top"
+      },
+      "expected_original_detection": null,
+      "expected_outcome": "recovered"
+    }
+  ]
+}

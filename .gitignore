@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv*/
+.deps/
+*.log
+# 运行时产生的记录
+g1_move/runs/*
+!g1_move/runs/hardware_baseline_20261026/

@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "kind": "tcp_calibration_candidate",
+  "candidate": {
+    "status": "inferred",
+    "verified": false,
+    "execution_allowed": false,
+    "binding": {
+      "hand": "left_RH56H1",
+      "profile_id": "legacy_two_finger",
+      "grasp_frame": "graspnet_parallel_jaw"
+    },
+    "applicable_range": {
+      "aperture_m": [
+        0.025,
+        0.075
+      ],
+      "depth_m": [
+        0.02,
+        0.022
+      ]
+    },
+    "active_for_offline_preview": false,
+    "T_grasp_tcp": [
+      [
+        0.9800665778412421,
+        -0.19866933079506122,
+        0.0,
+        0.030000000000000016
+      ],
+      [
+        0.19866933079506122,
+        0.9800665778412416,
+        0.0,
+        0.01
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.020000000000000018
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "tcp_source_frame": "graspnet_parallel_jaw",
+    "tcp_target_frame": "left_grasp_tcp"
+  },
+  "camera_status": "inherited_unverified",
+  "camera_evidence_id": "camera-file",
+  "T_torso_camera": [
+    [
+      0.9210609940028851,
+      -0.3894183423086505,
+      0.0,
+      0.2
+    ],
+    [
+      0.3894183423086505,
+      0.9210609940028851,
+      0.0,
+      -0.1
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.4
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "training": {
+    "count": 3,
+    "evaluated_count": 3,
+    "position_rmse_m": 2.0525524970989365e-17,
+    "position_max_m": 3.1031676915590914e-17,
+    "angular_rmse_deg": 0.0,
+    "angular_max_deg": 0.0,
+    "within_training_range": true,
+    "samples": [
+      {
+        "sample_id": "s0",
+        "evidence_id": "e0",
+        "acquisition_id": "a0",
+        "provenance": "synthetic",
+        "position_error_m": 3.1031676915590914e-17,
+        "angular_error_deg": 0.0,
+        "within_training_range": true
+      },
+      {
+        "sample_id": "s1",
+        "evidence_id": "e1",
+        "acquisition_id": "a1",
+        "provenance": "synthetic",
+        "position_error_m": 1.0408340855860843e-17,
+        "angular_error_deg": 0.0,
+        "within_training_range": true
+      },
+      {
+        "sample_id": "s2",
+        "evidence_id": "e2",
+        "acquisition_id": "a2",
+        "provenance": "synthetic",
+        "position_error_m": 1.3877787807814457e-17,
+        "angular_error_deg": 0.0,
+        "within_training_range": true
+      }
+    ]
+  },
+  "holdout": {
+    "count": 1,
+    "evaluated_count": 1,
+    "position_rmse_m": 0.0,
+    "position_max_m": 0.0,
+    "angular_rmse_deg": 0.0,
+    "angular_max_deg": 0.0,
+    "within_training_range": true,
+    "samples": [
+      {
+        "sample_id": "s3",
+        "evidence_id": "e3",
+        "acquisition_id": "a3",
+        "provenance": "synthetic",
+        "position_error_m": 0.0,
+        "angular_error_deg": 0.0,
+        "within_training_range": true
+      }
+    ]
+  },
+  "method": "grasp_frame_translation_mean_and_SO3_chordal_rotation_mean",
+  "transform_convention": "T_A_B maps B into A",
+  "blockers": [
+    "offline_only",
+    "physical_tcp_unverified",
+    "independent_physical_validation_required",
+    "camera_transform_unverified",
+    "contains_synthetic_evidence"
+  ],
+  "execution_allowed": false
+}

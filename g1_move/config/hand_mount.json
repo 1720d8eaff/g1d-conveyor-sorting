@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "revision": "rh56h1_mount_clocking_20261019",
+  "basis": "User confirmed the second (thumbs-forward) comparison on 2026-10-19: hand installation differs by 90 degrees; arm and wrist joint mapping unchanged.",
+  "orientation_confirmed_by_user": true,
+  "physical_calibration_verified": false,
+  "scope": "Fixed attachment correction relative to original supplied CAD mounts, about the flange center in each wrist_yaw_link. No encoder offsets; no motion command.",
+  "sides": {
+    "left": {"parent": "left_wrist_yaw_link", "axis": "x", "angle_deg": -90, "pivot_m": [0.0415, 0.003, 0]},
+    "right": {"parent": "right_wrist_yaw_link", "axis": "x", "angle_deg": 90, "pivot_m": [0.0415, -0.003, 0]}
+  },
+  "limitations": [
+    "Visual installation direction confirmed; precise attachment translation, mass properties and TCP remain uncalibrated.",
+    "Fixed supplied finger posture does not reproduce the curled fingers in the photograph."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "calibration_id": "g1d_d435_rh56h1_onsite_pending",
+  "verified": false,
+  "camera_serial": "000000000001",
+  "camera_to_torso_status": "inherited_unverified",
+  "work_surface": {
+    "width_m": 0.20,
+    "collision_thickness_m": 0.07,
+    "collision_length_m": 1.40,
+    "collision_padding_m": 0.01
+  },
+  "support_surface": {
+    "near_edge_extension_m": 0.047,
+    "top_below_work_m": 0.07,
+    "collision_depth_m": 0.70,
+    "collision_thickness_m": 0.10,
+    "collision_length_m": 1.40,
+    "collision_padding_m": 0.01
+  },
+  "verification_note": "These are onsite estimates, not an approved camera or table calibration. Observation is allowed; planning requires verified=true and camera_to_torso_status=verified; the left grasp TCP is separately approved through a measured contact template."
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "laptop": {
+    "g1_workspace": "~/.local/share/g1d-predecessor/ros_ws",
+    "cyclonedds_xml": "~/cyclonedds_ws/cyclonedds.xml",
+    "anygrasp_sdk_root": "/home/user/anygrasp_sdk/grasp_detection",
+    "anygrasp_checkpoint": "/home/user/checkpoint_detection.tar",
+    "anygrasp_python": "/home/user/.local/share/g1d-anygrasp/venv310/bin/python",
+    "mesh_directory": "~/g1_ws/src/g1_d_description/meshes"
+  },
+  "onboard": {
+    "host": "unitree@192.168.123.164",
+    "ros_workspace": "~/.local/share/g1d-predecessor/ros_ws",
+    "cyclonedds_xml": "~/cyclonedds_ws/cyclonedds.xml"
+  }
+}

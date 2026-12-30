@@ -1,0 +1,39 @@
+{
+  "T_torso_camera": [
+    [
+      -0.018012825,
+      -0.734779856,
+      0.678066443,
+      0.084031145
+    ],
+    [
+      -0.999829739,
+      0.010521744,
+      -0.01515868,
+      0.028936626
+    ],
+    [
+      0.004003851,
+      -0.678224045,
+      -0.734844278,
+      0.353826536
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "camera_status": "inherited_unverified",
+  "camera_serial": "000000000001",
+  "T_grasp_tcp": null,
+  "tcp_status": "missing",
+  "tcp_source_frame": "graspgenx_inspire",
+  "allow_inferred_preview": false,
+  "calibration_source": "/home/user/G1D_Grasp_Project/config/rh56h1_candidate_adapter.json",
+  "schema_version": 1,
+  "execution_allowed": false,
+  "hand": "left_RH56H1",
+  "evidence_status": "inherited_camera_missing_grasp_tcp"
+}

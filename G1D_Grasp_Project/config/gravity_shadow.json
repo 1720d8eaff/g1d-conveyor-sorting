@@ -1,0 +1,41 @@
+{
+  "schema": "g1d_gravity_shadow_v1",
+  "mode": "disabled",
+  "execution_allowed": false,
+  "model_verified": false,
+  "model_path": "../data/gravity_model/g1d_live_20261013.urdf",
+  "model_sha256": "d3a855dedb1f90db3347296f061b56aa4d14d8440c5014ebea7cefa9f89d02fb",
+  "root_link": "torso_link",
+  "gravity_torso_m_s2": [
+    0,
+    0,
+    -9.80665
+  ],
+  "gravity_frame_verified": false,
+  "assumed_joint_positions": {
+    "left_hand_thumb_0_joint": 0.0,
+    "left_hand_thumb_1_joint": 0.0,
+    "left_hand_thumb_2_joint": 0.0,
+    "left_hand_middle_0_joint": 0.0,
+    "left_hand_middle_1_joint": 0.0,
+    "left_hand_index_0_joint": 0.0,
+    "left_hand_index_1_joint": 0.0
+  },
+  "shadow_abs_torque_caps_nm": {
+    "left_shoulder_pitch_joint": 10.0,
+    "left_shoulder_roll_joint": 10.0,
+    "left_shoulder_yaw_joint": 5.0,
+    "left_elbow_joint": 6.0,
+    "left_wrist_roll_joint": 2.0,
+    "left_wrist_pitch_joint": 2.0,
+    "left_wrist_yaw_joint": 2.0
+  },
+  "shadow_rate_nm_s": 0.25,
+  "limits_status": "simulation only; not approved hardware limits",
+  "warnings": [
+    "URDF hand mass/COM not verified against installed RH56H1",
+    "gravity direction assumes upright torso",
+    "estimated motor torque includes dynamics and friction; not a pure gravity measurement",
+    "no torque publishing, no ARM, no backend integration"
+  ]
+}

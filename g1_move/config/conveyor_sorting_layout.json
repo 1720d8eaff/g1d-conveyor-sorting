@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "frame": "fixed_station_from_belt",
+  "physical_layout_verified": false,
+  "zone_side_m": 0.08,
+  "belt_edge_gap_m": 0.04,
+  "zone_gap_m": 0.01,
+  "zone_side": "opposite_robot",
+  "zone_centers_longitudinal_m": {
+    "yellow": 0.02,
+    "green": -0.07
+  },
+  "release_cube_bottom_clearance_m": 0.07,
+  "release_height_policy": "maintain_lift_or_minimum_clearance"
+}

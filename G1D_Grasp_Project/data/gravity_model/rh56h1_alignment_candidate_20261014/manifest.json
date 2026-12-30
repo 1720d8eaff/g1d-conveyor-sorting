@@ -1,0 +1,141 @@
+{
+  "schema": "g1d_rh56h1_load_model/v1",
+  "purpose": "Provisional offline CAD alignment candidate; see alignment_assumptions; not an installed mounting calibration",
+  "source": {
+    "local_path": "/home/user/G1D_Grasp_Project/data/gravity_model/official_sources/g1_d.urdf",
+    "repository": "unitreerobotics/unitree_ros",
+    "commit": "5994d4faef0a9cadd3287f8de0199a67eeb2a259",
+    "url": "https://github.com/unitreerobotics/unitree_ros/blob/5994d4faef0a9cadd3287f8de0199a67eeb2a259/robots/g1_d_description/g1_d.urdf",
+    "sha256": "46527573a7140c7129c3587ba5591f269974deb893a0b095ebca500028b8bf40",
+    "license": "BSD-3-Clause"
+  },
+  "direct_mount": true,
+  "additional_mount_mass_kg": 0.0,
+  "mount_basis": "User stated on 2026-10-13 that the hand connects directly to the arm with no additional connecting component. This does not establish the coordinate transform.",
+  "hand_mass_source": "User-provided right-hand SolidWorks mass-property report, 066总装2026.7.8（生产V5版）.SLDASM, recorded 2026-10-14",
+  "hand_mass_status": "CAD-reported 0.471599 kg; right-hand value used identically for both hands; not a measured mass tolerance",
+  "bilateral_mass_properties_policy": "User confirmed on 2026-10-14: the report is for the right hand; copy its mass, COM and inertia numbers directly to the left, without mirroring or changing signs for handedness.",
+  "mass_properties_report": {
+    "reported_hand": "right",
+    "assembly": "066总装2026.7.8（生产V5版）.SLDASM",
+    "configuration": "默认",
+    "coordinate_system": "默认",
+    "includes_hidden_components": true,
+    "screenshots": [
+      "/tmp/codex-clipboard-7cec7d1d-4fc4-4231-b6a0-dfacf50d6962.jpg",
+      "/tmp/codex-clipboard-3f1f16b0-af7e-4411-853c-6c3267b44f34.jpg"
+    ],
+    "mass_g": 471.599,
+    "com_mm": [
+      45.284,
+      53.494,
+      31.705
+    ],
+    "com_inertia_positive_product_g_mm2": [
+      987529.801,
+      141287.071,
+      -59196.927,
+      1061595.505,
+      -76848.007,
+      464830.2
+    ],
+    "inertia_conversion": "Multiply g*mm^2 by 1e-9; negate the report's positive-product off-diagonals to obtain URDF tensor components. Use the COM tensor, not the assembly-origin tensor.",
+    "inertia_precision_note": "Lzz is clipped after 464830.2 in the screenshot; use that visible value as an approximation. Lxz and Lyz use the fully visible symmetric Lzx and Lzy entries.",
+    "geometry_version_note": "Mass report is production V5; supplied geometry files are RH56H1-Left/Right-4.1.STEP. Their reference-frame alignment has not yet been established."
+  },
+  "hand_model_representation": "equivalent rigid payload at a documented fixed finger posture; not a finger dynamics model",
+  "hands": {
+    "left": {
+      "family": "RH56H1",
+      "exact_variant": null,
+      "mass_kg": 0.471599,
+      "mass_tolerance_kg": null,
+      "com_in_hand_base_m": [
+        0.045284,
+        0.053494,
+        0.031705
+      ],
+      "inertia_at_com_kg_m2": [
+        0.000987529801,
+        -0.000141287071,
+        5.9196927e-05,
+        0.001061595505,
+        7.6848007e-05,
+        0.0004648302
+      ],
+      "wrist_to_hand": {
+        "xyz_m": [
+          0.1448283988661,
+          -0.05033862242980001,
+          0.06058426996809999
+        ],
+        "rpy_rad": [
+          -1.5707963267948966,
+          0.0,
+          1.5707963267948966
+        ]
+      },
+      "hand_base_frame_definition": "Payload reference frame defined here as the SolidWorks report's default assembly frame; left uses the same numerical frame convention as right by user instruction. This is not a wrist or mating-face frame; its installed transform is pending.",
+      "finger_posture": "Thumb lateral swing at its limit, as clarified by user; remaining fingers in the photographed report pose. Left uses the same fixed-posture approximation as right.",
+      "mass_properties_source": "Direct numerical copy of the right-hand SolidWorks report under the user's 2026-10-14 instruction; see mass_properties_report. No handedness sign changes; Lzz approximated from visible screenshot digits.",
+      "mount_transform_source": "Offline hypothesis combining right-mount-geometry-detail.json, official wrist disk geometry and historical left TCP axes; see alignment_assumptions. Not measured mounting."
+    },
+    "right": {
+      "family": "RH56H1",
+      "exact_variant": null,
+      "mass_kg": 0.471599,
+      "mass_tolerance_kg": null,
+      "com_in_hand_base_m": [
+        0.045284,
+        0.053494,
+        0.031705
+      ],
+      "inertia_at_com_kg_m2": [
+        0.000987529801,
+        -0.000141287071,
+        5.9196927e-05,
+        0.001061595505,
+        7.6848007e-05,
+        0.0004648302
+      ],
+      "wrist_to_hand": {
+        "xyz_m": [
+          0.1448283988661,
+          0.05033862242980001,
+          -0.06058426996810002
+        ],
+        "rpy_rad": [
+          1.5707963267948966,
+          0.0,
+          -1.5707963267948966
+        ]
+      },
+      "hand_base_frame_definition": "Payload reference frame defined here as the SolidWorks report's default assembly frame. This is not a wrist or mating-face frame; its installed transform is pending.",
+      "finger_posture": "Thumb lateral swing at its limit, as clarified by user; remaining fingers in the photographed report pose.",
+      "mass_properties_source": "Right-hand SolidWorks report supplied by user, 066总装2026.7.8（生产V5版）.SLDASM; see mass_properties_report. Lzz approximated from visible screenshot digits.",
+      "mount_transform_source": "Offline hypothesis combining right-mount-geometry-detail.json, official wrist disk geometry and historical left TCP axes; see alignment_assumptions. Not measured mounting."
+    }
+  },
+  "inertia_components": [
+    "ixx",
+    "ixy",
+    "ixz",
+    "iyy",
+    "iyz",
+    "izz"
+  ],
+  "inertia_frame": "about the COM, expressed in the hand-base axes",
+  "wrist_to_hand_convention": "T_wrist_hand: p_wrist = Rz(yaw) Ry(pitch) Rx(roll) p_hand + xyz; translation in meters, angles in radians",
+  "grasped_object_mass_kg": null,
+  "scope": "unloaded hands; future grasped objects and finger posture changes require a separate load declaration",
+  "model_verified": false,
+  "gravity_frame_verified": false,
+  "execution_allowed": false,
+  "alignment_assumptions": [
+    "The production-V5 mass-report default frame is assumed identical to the right 4.1 STEP root frame; not established by the supplied files.",
+    "The selected hand terminal plane is assumed coincident with the G1-D wrist disk plane, with zero insertion overlap. Direct attachment does not prove this depth.",
+    "STEP finger extension is approximately -Z and thumb side -X. Left orientation follows historical approach +X / thumb -Y; right thumb +Y uses a bilateral orientation hypothesis.",
+    "Both hands use the right report mass, COM and inertia without handedness changes, as requested; per-side proper rotations position that shared payload template."
+  ],
+  "mounting_status": "assumption_based_offline_candidate"
+}

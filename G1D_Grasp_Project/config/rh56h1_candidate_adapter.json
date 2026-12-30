@@ -1,0 +1,55 @@
+{
+  "schema": "g1d_rh56h1_adapter_calibration_v1",
+  "calibration_id": "left_rh56h1_pending",
+  "version": 1,
+  "transform_convention": "T_A_B maps coordinates in B into A; column vectors; metres",
+  "camera": {
+    "parent_frame": "torso_link",
+    "child_frame": "color_optical_frame",
+    "serial": "000000000001",
+    "status": "inherited_unverified",
+    "evidence": null,
+    "T_parent_child": [
+      [
+        -0.018012825,
+        -0.734779856,
+        0.678066443,
+        0.084031145
+      ],
+      [
+        -0.999829739,
+        0.010521744,
+        -0.01515868,
+        0.028936626
+      ],
+      [
+        0.004003851,
+        -0.678224045,
+        -0.734844278,
+        0.353826536
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "tcp": {
+    "parent_frame": "parallel_jaw_grasp",
+    "child_frame": "left_grasp_tcp",
+    "hand": "left_RH56H1",
+    "status": "missing",
+    "evidence": null,
+    "T_parent_child": null,
+    "candidate_width_range_m": null,
+    "candidate_depth_range_m": null,
+    "note": "Measure from the GraspNet origin, not object centre. A constant transform is only valid within the explicitly calibrated aperture/depth ranges. No historical centimetre offsets."
+  },
+  "hand_geometry": {
+    "status": "unverified",
+    "evidence": null,
+    "note": "Parallel-jaw collision results do not validate the palm, thumb and fingers."
+  }
+}

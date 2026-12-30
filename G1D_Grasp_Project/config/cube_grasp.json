@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "description": "Color cube v1: inherited camera/table/hand calibration; no AnyGrasp model or license",
+  "T_torso_color_optical": [
+    [-0.018012825, -0.734779856, 0.678066443, 0.084031145],
+    [-0.999829739, 0.010521744, -0.015158680, 0.028936626],
+    [0.004003851, -0.678224045, -0.734844278, 0.353826536],
+    [0, 0, 0, 1]
+  ],
+  "network": {"destination_ip": "192.168.123.222", "source_ip": "192.168.123.164", "port": 5012},
+  "camera": {"width": 640, "height": 480, "fps": 30, "stride": 2, "serial": ""},
+  "colors": {
+    "red": [[0, 9], [170, 179]],
+    "orange": [[10, 21]],
+    "yellow": [[22, 37]],
+    "green": [[38, 84]],
+    "cyan": [[85, 99]],
+    "blue": [[100, 129]],
+    "purple": [[130, 169]]
+  },
+  "measured_cube_edges_m": {"yellow": 0.0495},
+  "perception": {
+    "saturation_min": 90, "value_min": 55,
+    "min_component_pixels": 160, "min_points": 70, "min_top_points": 40,
+    "edge_range_m": [0.025, 0.085], "square_ratio_min": 0.80,
+    "top_slab_m": 0.004, "top_plane_residual_m": 0.003,
+    "top_normal_tilt_rad": 0.12, "table_height_tolerance_m": 0.015,
+    "min_depth_m": 0.20, "max_depth_m": 1.20,
+    "minimum_top_coverage": 0.65,
+    "measured_edge_height_tolerance_m": 0.006,
+    "measured_edge_min_visible_fraction": 0.65,
+    "measured_edge_max_footprint_excess_m": 0.005
+  },
+  "tracking": {
+    "sample_count": 10, "min_window_s": 0.25, "max_gap_s": 0.25,
+    "max_age_s": 0.70, "future_tolerance_s": 0.10,
+    "position_spread_m": 0.006, "yaw_spread_rad": 0.06, "edge_spread_m": 0.004,
+    "execute_position_change_m": 0.006, "execute_yaw_change_rad": 0.08,
+    "acquire_timeout_s": 30.0
+  },
+  "grasp": {
+    "template_size_tolerance_m": 0.005,
+    "width_min_m": 0.025, "width_max_m": 0.078,
+    "inherited_preopen_m": 0.070, "preopen_clearance_m": 0.004,
+    "hand_settle_s": 1.0, "max_approach_reversal_rad": 0.30,
+    "tcp_position_tolerance_m": 0.006, "tcp_orientation_tolerance_rad": 0.06,
+    "touch_links": ["left_hand_palm", "left_grasp_tcp", "left_rh56h1_collision_link"]
+  }
+}

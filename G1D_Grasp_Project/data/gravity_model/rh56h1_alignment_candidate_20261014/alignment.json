@@ -1,0 +1,83 @@
+{
+  "hand_terminal_center_in_assumed_report_frame_m": [
+    0.053338622429799996,
+    0.060584269968100006,
+    0.1033283988661
+  ],
+  "transforms": {
+    "left": {
+      "rotation_wrist_from_report": [
+        [
+          1.1102230246251565e-16,
+          -1.1102230246251565e-16,
+          -1.0
+        ],
+        [
+          1.0,
+          1.232595164407831e-32,
+          1.1102230246251565e-16
+        ],
+        [
+          0.0,
+          -1.0,
+          1.1102230246251565e-16
+        ]
+      ],
+      "translation_m": [
+        0.1448283988661,
+        -0.05033862242980001,
+        0.06058426996809999
+      ],
+      "assumed_wrist_disk_center_m": [
+        0.0415,
+        0.003,
+        0.0
+      ],
+      "com_in_wrist_m": [
+        0.1131233988661,
+        -0.005054622429800003,
+        0.007090269968099999
+      ]
+    },
+    "right": {
+      "rotation_wrist_from_report": [
+        [
+          1.1102230246251565e-16,
+          1.1102230246251565e-16,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.232595164407831e-32,
+          -1.1102230246251565e-16
+        ],
+        [
+          0.0,
+          1.0,
+          1.1102230246251565e-16
+        ]
+      ],
+      "translation_m": [
+        0.1448283988661,
+        0.05033862242980001,
+        -0.06058426996810002
+      ],
+      "assumed_wrist_disk_center_m": [
+        0.0415,
+        -0.003,
+        0.0
+      ],
+      "com_in_wrist_m": [
+        0.11312339886610001,
+        0.005054622429800003,
+        -0.007090269968100013
+      ]
+    }
+  },
+  "assumptions": [
+    "The production-V5 mass-report default frame is assumed identical to the right 4.1 STEP root frame; not established by the supplied files.",
+    "The selected hand terminal plane is assumed coincident with the G1-D wrist disk plane, with zero insertion overlap. Direct attachment does not prove this depth.",
+    "STEP finger extension is approximately -Z and thumb side -X. Left orientation follows historical approach +X / thumb -Y; right thumb +Y uses a bilateral orientation hypothesis.",
+    "Both hands use the right report mass, COM and inertia without handedness changes, as requested; per-side proper rotations position that shared payload template."
+  ]
+}

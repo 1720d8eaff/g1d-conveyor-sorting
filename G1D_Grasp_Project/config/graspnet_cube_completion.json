@@ -1,0 +1,20 @@
+{
+  "schema": "g1d_offline_known_cube_v1",
+  "execution_allowed": false,
+  "edge_m": {"yellow": 0.0495, "green": 0.0495},
+  "edge_provenance": {"yellow": "user measured 49-50 mm", "green": "user stated same dimensions as yellow; not separately measured"},
+  "assumption": "isolated rigid cube resting flat on observed tabletop",
+  "depth_growth_radius_m": 0.080,
+  "minimum_height_m": 0.006,
+  "height_excess_m": 0.010,
+  "surface_inlier_distance_m": 0.004,
+  "minimum_inlier_fraction": 0.85,
+  "minimum_top_points": 40,
+  "minimum_side_points": 30,
+  "minimum_top_coverage": 0.55,
+  "fit_center_spread_m": 0.006,
+  "fit_yaw_spread_rad": 0.08,
+  "fit_bootstrap_repeats": 3,
+  "per_side_jaw_clearance_m": 0.002,
+  "synthetic_surface_spacing_m": 0.0025
+}

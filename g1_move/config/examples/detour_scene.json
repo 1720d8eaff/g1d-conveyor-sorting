@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "revision": 101,
+  "frame": "torso_link",
+  "onsite_verified": false,
+  "source": "Synthetic offline detour example, retains inherited two-table geometry",
+  "boxes": [
+    {
+      "name": "work_table",
+      "position": [
+        0.364,
+        0.0,
+        -0.169
+      ],
+      "size": [
+        0.2,
+        1.0,
+        0.07
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.057967486802534995,
+        0.9983184714677966
+      ]
+    },
+    {
+      "name": "support_table",
+      "position": [
+        0.565,
+        0.0,
+        -0.254
+      ],
+      "size": [
+        0.7,
+        1.0,
+        0.1
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.057967486802534995,
+        0.9983184714677966
+      ]
+    },
+    {
+      "name": "offline_detour_obstacle",
+      "position": [
+        0.2997121790131155,
+        0.5228199379624425,
+        0.17429591382978085
+      ],
+      "size": [
+        0.055,
+        0.055,
+        0.07
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

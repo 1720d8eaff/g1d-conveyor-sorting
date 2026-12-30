@@ -1,0 +1,43 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Global Options:
+    Fixed Frame: world
+    Background Color: 40; 40; 40
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 20
+    - Class: moveit_rviz_plugin/PlanningScene
+      Name: Offline scene
+      Enabled: true
+      Robot Description: robot_description
+      Planning Scene Topic: /offline_graspnet/review_scene
+      Scene Robot:
+        Robot Alpha: 0.25
+      Scene Geometry:
+        Scene Alpha: 0.7
+    - Class: moveit_rviz_plugin/Trajectory
+      Name: Saved path only
+      Enabled: true
+      Robot Description: robot_description
+      Trajectory Topic: /offline_graspnet/review_trajectory
+      Loop Animation: false
+      Interrupt Display: true
+      State Display Time: REALTIME
+      Robot Alpha: 0.8
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.5
+      Pitch: 0.35
+      Yaw: 0.8
+      Focal Point: {X: 0.2, Y: 0.0, Z: 0.9}
+Window Geometry:
+  Width: 1100
+  Height: 800

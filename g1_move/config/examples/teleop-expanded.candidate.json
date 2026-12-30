@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "active": false,
+  "requires_explicit_approval": true,
+  "description": "参数提案留档；用户已明确批准这些具体上限，已应用版本见 config/teleop.json。当前程序不读取此候选文件。",
+  "approval_status": "approved_by_user_2026-10-19",
+  "arms": {
+    "velocity_rad_s": 0.15,
+    "window_rad": 0.6
+  },
+  "waist": {
+    "velocity_rad_s": 0.075,
+    "window_rad": 0.25
+  },
+  "activation_conditions": [
+    "用户明确批准双臂与腰部的具体速度和相对接管姿态范围",
+    "停止旧会话并确认控制权已释放后，才可部署受限配置",
+    "现场确认后由用户显式接管；首次运动采用单轴低速度比例点动",
+    "保留机械限位、状态新鲜度、速度反馈、跟踪误差、指令有效期及停止恢复检查"
+  ]
+}

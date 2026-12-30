@@ -1,0 +1,11 @@
+# Optional saved-image YOLO loader, installed into the existing venv310.
+# Install with --no-deps; retain torch==2.2.2+cu121 and numpy==1.23.5.
+# torchvision wheel source: https://download.pytorch.org/whl/cu121
+# Other wheels: PyPI (psutil reused the local pip cache).
+# This pinned loader imports/preprocesses successfully; the robot's original
+# best.pt and training ultralytics version are still required for compatibility.
+ultralytics==8.3.0
+torchvision==0.17.2+cu121
+psutil==7.2.2
+seaborn==0.13.2
+ultralytics-thop==2.0.9

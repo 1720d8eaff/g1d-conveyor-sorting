@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "kind": "cube_center_fixed_offset",
+  "experimental": true,
+  "physical_calibration_verified": false,
+  "frame_id": "AGV_link",
+  "tcp_link": "left_grasp_tcp",
+  "center_definition": "cube_geometric_center",
+  "offset_semantics": "total_tcp_minus_cube_center_includes_existing_bias",
+  "offset_agv_xy_m": [
+    -0.005659086547071465,
+    0.007701052664955086
+  ],
+  "context": {
+    "taught_profile": {
+      "schema_version": 1,
+      "enabled": true,
+      "frame_id": "AGV_link",
+      "tcp_link": "left_grasp_tcp",
+      "rotation": [
+        [
+          0.7163288902805428,
+          0.5525520599304107,
+          -0.42609757335158166
+        ],
+        [
+          -0.46429540743139086,
+          -0.07839411128009012,
+          -0.8822041362149261
+        ],
+        [
+          -0.5208672533261862,
+          0.8297834563205422,
+          0.20039141705464802
+        ]
+      ],
+      "height_m": 0.815,
+      "provenance": {
+        "source": "operator_requested_direct_terminal",
+        "height_input_cm": 81.5,
+        "height_source": "approximate_terminal_from_recent_closing_feedback",
+        "selection_note": "Operator requested direct arrival at the previously corrected enclosure height, without first visiting the lower target. 81.5 cm is an approximate starting value, not a new physical calibration.",
+        "source_runs": [
+          "web_grasp_20261030_151644_0741a763",
+          "web_grasp_20261030_151950_6fb597df",
+          "web_grasp_20261030_152626_2db9a4b9"
+        ],
+        "rotation_source": {
+          "kind": "last_completed_height_teaching",
+          "path": "/home/user/g1_move/runs/hardware_baseline_20261026/web_preaction_20261030_112312_606d762d/last_height_teach_hold.json",
+          "field": "after_pose.rotation",
+          "source_pose_height_m": 0.8608879518398855
+        },
+        "physical_grasp_verified": false,
+        "previous_height_m": 0.785,
+        "previous_height_source": "explicit_user_value"
+      }
+    },
+    "bias_frame": "AGV_link",
+    "bias_agv_m": [
+      -0.0155,
+      0.04,
+      0.02
+    ],
+    "camera_serial": "000000000001",
+    "T_torso_camera": [
+      [
+        -0.018012825,
+        -0.734779856,
+        0.678066443,
+        0.084031145
+      ],
+      [
+        -0.999829739,
+        0.010521744,
+        -0.01515868,
+        0.028936626
+      ],
+      [
+        0.004003851,
+        -0.678224045,
+        -0.734844278,
+        0.353826536
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "recognition_roi": {
+      "roi": null,
+      "image_size": null,
+      "camera_serial": null,
+      "revision": 0
+    },
+    "object_width_m": 0.0495,
+    "object_widths_by_color_m": {"yellow": 0.0495, "green": 0.0500},
+    "lift_reference_m": 0.14930255792114622,
+    "T_grasp_tcp": [
+      [
+        0.8848685208925191,
+        -0.4529069547844272,
+        0.10900913283474085,
+        0.04370890866391025
+      ],
+      [
+        0.42277385069348156,
+        0.8790347283196256,
+        0.22036383001265805,
+        -0.005187800916977819
+      ],
+      [
+        -0.1956271246614106,
+        -0.14890680547221063,
+        0.9693073771414155,
+        0.008372872420176536
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "provenance": {
+    "green_cube": "50.0 mm edge measured on site 2026-11-23. Uses the same experimental geometric-center XY offset as yellow; green placement accuracy has not been verified.",
+    "method": "component_median_plus_operator_adjustments",
+    "source_audit": "/home/user/g1_move/runs/static_thumb_review_20261113/reference_selection_audit.json",
+    "source_runs": [
+      "web_grasp_20261113_143055_1b604100",
+      "web_grasp_20261113_143219_8444240a",
+      "web_grasp_20261113_143440_c482b332",
+      "web_grasp_20261113_143646_f9b37cc7",
+      "web_grasp_20261113_143840_2c6bcd48",
+      "web_grasp_20261113_145930_429256f5",
+      "web_grasp_20261113_150048_b520a28b",
+      "web_grasp_20261113_150256_9b8eea69",
+      "web_grasp_20261113_153731_1e58d769",
+      "web_grasp_20261113_153907_321d9229",
+      "web_grasp_20261113_154042_56b5a033"
+    ],
+    "source_run_count": 11,
+    "physical_success_reference": false,
+    "physical_grasp_verified": false,
+    "purpose": "Remove candidate-origin variation while retaining recent planned target distribution; not an enclosure-center calibration",
+    "historic_transform_limit": "Reconstructed from saved centroid and planning torso; exact capture-frame torso absent in these historic static logs",
+    "known_systematic_bias": "Median may retain the operator-observed leftward bias; validate repeatability before changing this fixed offset",
+    "activation": "Only conveyor_localization_mode=cube_center_fixed_offset enables this profile; baseline network_candidate remains available",
+    "operator_adjustment": {
+      "source": "user_instruction_2026-11-13",
+      "reason": "防止拇指从上方下降时戳到方块",
+      "frame_id": "AGV_link",
+      "direction": "toward_robot_negative_X",
+      "delta_agv_xy_m": [
+        -0.015,
+        0.0
+      ],
+      "before_total_offset_agv_xy_m": [
+        0.009340913452928534,
+        0.017701052664955086
+      ],
+      "after_total_offset_agv_xy_m": [
+        -0.005659086547071465,
+        0.017701052664955086
+      ],
+      "applies_to": "future_grasp_attempts_only",
+      "physical_grasp_verified": false
+    },
+    "operator_adjustment_right": {
+      "source": "user_instruction_2026-11-13",
+      "reason": "现场充分测试后要求最终落点再向机器人右侧偏移1cm",
+      "frame_id": "AGV_link",
+      "direction": "robot_right_negative_Y",
+      "delta_agv_xy_m": [
+        0.0,
+        -0.01
+      ],
+      "before_total_offset_agv_xy_m": [
+        -0.005659086547071465,
+        0.017701052664955086
+      ],
+      "after_total_offset_agv_xy_m": [
+        -0.005659086547071465,
+        0.007701052664955086
+      ],
+      "applies_to": "future_grasp_attempts_only",
+      "physical_grasp_verified": false
+    }
+  }
+}

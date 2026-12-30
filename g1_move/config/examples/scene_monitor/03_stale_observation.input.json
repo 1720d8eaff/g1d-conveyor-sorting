@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic",
+  "clock_source": "local_monotonic_recording",
+  "description": "A fresh observation arriving at 0.3 s cannot undo expiry of the previous capture at its 0.2 s age deadline.",
+  "plan": {
+    "plan_id": "synthetic-plan-a",
+    "binding": {
+      "scene_id": "synthetic-table-scene-a",
+      "camera_id": "synthetic-camera-a",
+      "camera_transform_id": "synthetic-extrinsics-a",
+      "target_id": "synthetic-prism-a",
+      "T_torso_camera_used": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.1
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.2
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.3
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "events": [
+    {
+      "type": "observation",
+      "receipt_time_s": 0.0,
+      "captured_time_s": 0.0,
+      "frame_sequence": 1,
+      "binding": {
+        "scene_id": "synthetic-table-scene-a",
+        "camera_id": "synthetic-camera-a",
+        "camera_transform_id": "synthetic-extrinsics-a",
+        "target_id": "synthetic-prism-a",
+        "T_torso_camera_used": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.1
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "scene_changed": false
+    },
+    {
+      "type": "observation",
+      "receipt_time_s": 0.3,
+      "captured_time_s": 0.3,
+      "frame_sequence": 2,
+      "binding": {
+        "scene_id": "synthetic-table-scene-a",
+        "camera_id": "synthetic-camera-a",
+        "camera_transform_id": "synthetic-extrinsics-a",
+        "target_id": "synthetic-prism-a",
+        "T_torso_camera_used": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.1
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "scene_changed": false
+    }
+  ],
+  "expected": {
+    "status": "waiting_for_stop",
+    "simulated_cancel_count": 1,
+    "simulated_stop_confirmed": false
+  },
+  "policy": {
+    "max_observation_age_s": 0.2
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "g1d_rh56h1_offline_screening_v1",
+  "execution_allowed": false,
+  "description": "Offline aperture and repeated-sampling screening; no TCP or physical hand validation",
+  "minimum_repeats": 3,
+  "position_tolerance_m": 0.010,
+  "rotation_tolerance_deg": 20.0,
+  "width_tolerance_m": 0.010,
+  "depth_tolerance_m": 0.010,
+  "require_all_repeats": true,
+  "allow_parallel_jaw_flip": false,
+  "T_grasp_left_tcp": null,
+  "tcp_mapping_status": "unverified",
+  "threshold_status": "offline_experiment_not_robot_acceptance"
+}

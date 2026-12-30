@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "board": "unitree@192.168.123.164",
+  "forwarded_url": "http://127.0.0.1:8878",
+  "conveyor_control_ssh_socket": "/tmp/g1d-conveyor-control.sock",
+  "token_file": ".tools/ssh/board.token",
+  "board_project": "/home/unitree/g1_move",
+  "automatic_arm": false,
+  "automatic_motion_retry": false,
+  "conveyor_preaction_speed_scale": 2.0,
+  "conveyor_grasp_speed_scale": 3.5,
+  "conveyor_tracking_speed_profile": "simulation_aligned",
+  "conveyor_grasp_execution_mode": "predictive_topdown",
+  "conveyor_predictive_visual_speed_correction": true,
+  "conveyor_predictive_overhead_height_m": 0.08,
+  "conveyor_intercept_validation_reserve_s": 2.0,
+  "conveyor_grasp_camera_right_offset_m": 0.02,
+  "conveyor_grasp_upward_offset_m": 0.02,
+  "lift_enabled": false,
+  "hardware_debug_request_received": false,
+  "lift_reference_m": 0.14940925008808595,
+  "lift_reference_source": {
+    "kind": "column_motion_result_snapshot",
+    "continuous_feedback": false,
+    "current_boot_verified": false,
+    "zero_confirmed_this_boot": false
+  },
+  "onsite_observations": {
+    "source": "operator_measurement",
+    "shoulder_gap_m": 0.23,
+    "belt_top_height_m": 0.82,
+    "rotation_clearance_confirmed": false,
+    "confirmation_scope": "rotation_only",
+    "stationary_right_shoulder_clearance_operator_confirmed": false,
+    "stationary_right_shoulder_scope": "current_pose_right_arm_fixed",
+    "full_path_verified": false,
+    "arm_table_clearance_operator_confirmed": false,
+    "arm_table_confirmation_scope": "operator_supervised_preaction_matches_animation",
+    "supervised_experiment": false
+  },
+  "conveyor_target_motion": {
+    "mode": "manual",
+    "manual_speed_cm_s": 1.5,
+    "manual_direction": "robot_right"
+  },
+  "conveyor_scene_settings": {
+    "shoulder_gap_m": 0.23,
+    "lateral_offset_m": 0.0,
+    "belt_height_adjust_m": 0.0
+  },
+  "conveyor_grasp_robot_left_offset_m": 0.068,
+  "conveyor_grasp_robot_forward_offset_m": -0.01,
+  "conveyor_grasp_bias_frame": "AGV_link",
+  "conveyor_grasp_base_forward_offset_m": -0.0155,
+  "conveyor_grasp_base_left_offset_m": 0.04,
+  "conveyor_grasp_bias_migration": {
+    "source": "runs/hardware_baseline_20261026/web_grasp_20261104_103533_c0e46b55/observation_0006/motion/dynamic_events.jsonl",
+    "method": "preserve_last_capture_frame_total_xy",
+    "legacy_camera_right_m": 0.02,
+    "legacy_robot_left_m": 0.068,
+    "legacy_robot_forward_m": -0.01,
+    "offset_agv_xy_m": [
+      -0.04548715328069976,
+      0.018508936054766653
+    ],
+    "legacy_xy_offsets_applied": false
+  },
+  "conveyor_localization_mode": "cube_center_fixed_offset",
+  "conveyor_sort_after_lift_default": true,
+  "conveyor_sorting_release_hold_s": 2.0
+}

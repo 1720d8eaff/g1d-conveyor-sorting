@@ -1,0 +1,58 @@
+{
+  "stage": "approach",
+  "trial": {
+    "arm": "left",
+    "goals": {
+      "approach": {
+        "position": [
+          0.44656741132250855,
+          0.3696911598575902,
+          0.06028353600616999
+        ],
+        "quaternion_xyzw": [
+          0.33921784376932923,
+          0.14562638897080551,
+          0.17248503861349176,
+          0.9132212879463076
+        ],
+        "frame": "torso_link"
+      }
+    },
+    "station_id": "default"
+  },
+  "snapshot": {
+    "state": {
+      "schema_version": 1,
+      "provenance": "offline",
+      "captured_at": "2026-10-19T00:00:00Z",
+      "joint_positions": {
+        "Left_Wheel_Joint": 0.0,
+        "Right_Wheel_Joint": 0.0,
+        "LZ_mt_Joint": 0.075,
+        "LZ_it_Joint": 0.075,
+        "left_shoulder_pitch_joint": -0.45,
+        "left_shoulder_roll_joint": 0.8,
+        "left_shoulder_yaw_joint": 0.0,
+        "left_elbow_joint": 0.8,
+        "left_wrist_roll_joint": 0.0,
+        "left_wrist_pitch_joint": 0.0,
+        "left_wrist_yaw_joint": 0.0,
+        "right_shoulder_pitch_joint": -0.45,
+        "right_shoulder_roll_joint": -0.8,
+        "right_shoulder_yaw_joint": 0.0,
+        "right_elbow_joint": 0.8,
+        "right_wrist_roll_joint": 0.0,
+        "right_wrist_pitch_joint": 0.0,
+        "right_wrist_yaw_joint": 0.0,
+        "Yaw_Joint": 0.0,
+        "torso_Joint": 0.0
+      },
+      "measured_joints": [],
+      "source": "Synthetic offline preview pose; arm and waist values are not robot measurements. Station joint defaults are explicit assumptions.",
+      "source_verified": false
+    },
+    "state_revision": "offline-reference-1",
+    "load_revision": "empty",
+    "payload_id": "empty"
+  }
+}

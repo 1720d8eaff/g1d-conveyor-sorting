@@ -1,0 +1,108 @@
+{
+  "schema": "g1d_rh56h1_load_audit/v1",
+  "status": "offline_working_model",
+  "source": {
+    "local_path": "/home/user/G1D_Grasp_Project/data/gravity_model/official_sources/g1_d.urdf",
+    "repository": "unitreerobotics/unitree_ros",
+    "commit": "5994d4faef0a9cadd3287f8de0199a67eeb2a259",
+    "url": "https://github.com/unitreerobotics/unitree_ros/blob/5994d4faef0a9cadd3287f8de0199a67eeb2a259/robots/g1_d_description/g1_d.urdf",
+    "sha256": "46527573a7140c7129c3587ba5591f269974deb893a0b095ebca500028b8bf40",
+    "license": "BSD-3-Clause"
+  },
+  "source_sha256": "46527573a7140c7129c3587ba5591f269974deb893a0b095ebca500028b8bf40",
+  "source_link_count": 41,
+  "source_joint_count": 40,
+  "source_mass_kg": 70.72323399999995,
+  "removed_links": {
+    "left": [
+      "left_hand_index_0_link",
+      "left_hand_index_1_link",
+      "left_hand_middle_0_link",
+      "left_hand_middle_1_link",
+      "left_hand_palm_link",
+      "left_hand_thumb_0_link",
+      "left_hand_thumb_1_link",
+      "left_hand_thumb_2_link"
+    ],
+    "right": [
+      "right_hand_index_0_link",
+      "right_hand_index_1_link",
+      "right_hand_middle_0_link",
+      "right_hand_middle_1_link",
+      "right_hand_palm_link",
+      "right_hand_thumb_0_link",
+      "right_hand_thumb_1_link",
+      "right_hand_thumb_2_link"
+    ]
+  },
+  "removed_mass_kg": {
+    "left": 0.6965459900000001,
+    "right": 0.6965459900000001
+  },
+  "robot_without_hands_mass_kg": 69.33014201999995,
+  "candidate_mass_kg": 70.27334001999999,
+  "additional_mount_mass_kg": 0.0,
+  "missing_fields": [],
+  "static_gravity_inputs_complete": true,
+  "dynamic_inputs_complete": true,
+  "model_verified": false,
+  "gravity_frame_verified": false,
+  "execution_allowed": false,
+  "warnings": [
+    "Numeric input completeness does not verify physical parameters or installed mounting.",
+    "The no-hand file is an incomplete assembly and underestimates installed arm load.",
+    "Static gravity requires mass, COM and mounting transform; inertia is additionally needed for a full URDF.",
+    "Equivalent rigid hand parameters apply only to their documented finger posture and payload.",
+    "Torso gravity direction, TCP, collision geometry and motor limits are not calibrated here.",
+    "Report/STEP frame identity is inferred and adopted; installed-robot gravity direction and control accuracy remain untested."
+  ],
+  "candidate_sha256": "958e2303cfa5c196429e1f52ef3f34f7372c88a0b56c67779f156ff06825264a",
+  "arm_only_sha256": "0abbfb29d958cfb23336713bd94723871088b43af70e1c570350e3bd617f9b33",
+  "mounting_status": "user_confirmed_installation_with_inferred_report_frame",
+  "coordinate_alignment": {
+    "status": "inferred_same_frame_accepted_for_working_model",
+    "conclusion": "Same report/STEP root frame is plausible and adopted under user instruction; no measured frame registration or calibrated probability is claimed.",
+    "evidence": {
+      "report_com_mm": [
+        45.284,
+        53.494,
+        31.705
+      ],
+      "step_main_palm_conservative_bounds_mm": [
+        15.829033859359058,
+        39.68733232372195,
+        -9.232714614278056,
+        91.22511538077956,
+        71.97798508077331,
+        85.08639343885737
+      ],
+      "com_inside_main_palm_bounds": true,
+      "com_minus_terminal_mm": [
+        -8.054622429781752,
+        -7.090269968148284,
+        -71.62339886614103
+      ],
+      "transverse_offset_toward_thumb": true,
+      "minimum_inertia_axis_angle_to_step_longitudinal_z_deg": 12.322130436754248,
+      "step_finger_direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "limitation": "Geometric and inertial consistency supports this working assumption but does not uniquely prove the assembly origin or axes; V5 report and STEP 4.1 versions differ.",
+    "installation": {
+      "terminal_planes_coincident_zero_insertion": {
+        "status": "user_confirmed",
+        "source": "User stated actual installation uses zero-insertion terminal-plane coincidence and small errors may be neglected."
+      },
+      "right_hand_symmetric_orientation": {
+        "status": "user_confirmed",
+        "source": "User confirmed normal humanoid bilateral symmetric installation."
+      }
+    },
+    "blocks_offline_model_use": false
+  },
+  "reused_numeric_artifact_from": "../rh56h1_alignment_candidate_20261014/g1d_rh56h1.candidate.urdf",
+  "verification_scope": "Unchanged numerical model reused; manifest-to-URDF parameters checked without new hashes or full regression."
+}
